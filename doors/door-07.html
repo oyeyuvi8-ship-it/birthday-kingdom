@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Door 7 — The Secret Garden 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ color:#fff4e8;font-family:Poppins,sans-serif;text-align:center;
+ background:radial-gradient(ellipse at top,#47664d,#193b36 48%,#102b2b);
+}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:5}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:1}
+.wrap{position:relative;z-index:2;max-width:650px;margin:auto;padding:25px 16px 45px}
+.tag{font-size:10px;letter-spacing:4px;color:#d8e6c2;margin:13px 0}
+h1{font-family:'Playfair Display',serif;font-size:clamp(38px,9vw,57px);color:#f9e7bc;margin:12px 0;text-shadow:0 0 20px #f8d99b55}
+.subtitle{font-size:13px;line-height:2;color:#e0ead8}
+.card{
+ background:linear-gradient(145deg,#355846ed,#203e38f5);
+ border:1px solid #d7c28a66;border-radius:25px;
+ padding:24px 17px;margin:22px auto;
+ box-shadow:0 14px 40px #071b1988;
+}
+.hidden{display:none!important}
+.script{font-family:'Great Vibes',cursive;font-size:43px;color:#f8dfb1}
+button{
+ border:1px solid #f4dca9;border-radius:30px;padding:13px 24px;
+ background:linear-gradient(120deg,#e7c78d,#f6e5bc);
+ color:#284137;font-family:Poppins,sans-serif;font-size:12px;
+ font-weight:600;letter-spacing:1px;cursor:pointer;
+ box-shadow:0 5px 22px #e8d29b55;
+}
+button:active{transform:scale(.96)}
+.gate{font-size:90px;filter:drop-shadow(0 0 22px #f4d49b);animation:sway 3s infinite ease-in-out}
+@keyframes sway{50%{transform:rotate(4deg) scale(1.05)}}
+.garden{
+ position:relative;height:380px;overflow:hidden;
+ border:1px solid #c7d99b66;border-radius:23px;
+ background:
+ radial-gradient(circle at 50% 30%,#7c986044,transparent 55%),
+ linear-gradient(#182e35,#274d3b 75%,#19362d);
+}
+.garden:before{
+ content:"";position:absolute;inset:0;
+ background-image:radial-gradient(#f9f0c9 1px,transparent 1px);
+ background-size:38px 38px;opacity:.22;
+}
+.flower{
+ position:absolute;z-index:2;background:transparent;border:0;
+ padding:7px;font-size:38px;box-shadow:none;
+ filter:drop-shadow(0 0 12px #f7e6a4);
+ animation:bloom 2s infinite alternate;
+}
+@keyframes bloom{to{transform:scale(1.2) rotate(8deg)}}
+.flower.found{animation:none;opacity:.55;filter:none}
+.progress{height:7px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:18px 0 8px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#a6d19a,#f5d9a2);transition:.4s}
+#message{min-height:58px;font-size:13px;line-height:1.8;color:#f5e6c9;padding:10px}
+#final{animation:reveal 1.3s ease}
+@keyframes reveal{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:20px 0}
+.unit{background:#ffffff12;border:1px solid #e8d7a555;border-radius:13px;padding:12px 3px}
+.unit strong{display:block;font-family:'Playfair Display',serif;font-size:23px;color:#ffe3ad}
+.unit small{font-size:9px;letter-spacing:1px;color:#e1e5ce}
+#daysBig{font-family:'Playfair Display',serif;font-size:38px;color:#ffe4b7}
+.home{display:inline-block;color:#dce7d4;text-decoration:none;font-size:12px;margin-top:25px}
+footer{font-size:10px;letter-spacing:2px;color:#b7c9b1;margin-top:25px}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<div id="particles"></div>
+
+<main class="wrap">
+ <div style="font-size:32px">🌿 ✨ 🌿</div>
+ <div class="tag">THE ROYAL BIRTHDAY KINGDOM · DAY 07</div>
+ <h1>The Secret Garden</h1>
+ <p class="subtitle">
+ Beyond the little golden gate lies a garden<br>
+ where every flower holds a secret.
+ </p>
+
+ <!-- GRAND ENTRANCE -->
+ <section class="card" id="entrance">
+  <div class="gate">🌷</div>
+  <div class="script">A garden of magic...</div>
+  <div class="tag">A SPECIAL PLACE IS WAITING FOR YOU</div>
+  <p class="subtitle">
+ A little celebration before we begin!<br>
+ Open the gate and let the garden lights shine.
+ </p>
+  <button onclick="enterGarden()">OPEN THE SECRET GARDEN 🌸</button>
+  <p style="font-size:10px;color:#cbd8bd;margin-top:15px">
+   ✨ Turn your sound on for the celebration.
+  </p>
+ </section>
+
+ <!-- GARDEN GAME -->
+ <section class="card hidden" id="game">
+  <div class="tag">THE ENCHANTED FLOWER COLLECTION</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#f6e5bc">Find the Six Flowers</h2>
+  <p class="subtitle">Tap each glowing flower to reveal its little secret.</p>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="progressText" class="tag">0 OF 6 FLOWERS FOUND</div>
+
+  <div class="garden">
+   <button class="flower" style="left:9%;top:12%" onclick="findFlower(0)">🌹</button>
+   <button class="flower" style="left:66%;top:10%" onclick="findFlower(1)">🌼</button>
+   <button class="flower" style="left:37%;top:34%" onclick="findFlower(2)">🌷</button>
+   <button class="flower" style="left:78%;top:55%" onclick="findFlower(3)">🌺</button>
+   <button class="flower" style="left:15%;top:66%" onclick="findFlower(4)">🌸</button>
+   <button class="flower" style="left:51%;top:76%" onclick="findFlower(5)">🪷</button>
+  </div>
+  <div id="message">Six flowers. Six little secrets. Your discovery begins here...</div>
+ </section>
+
+ <!-- FINAL REVEAL -->
+ <section class="card hidden" id="final">
+  <div style="font-size:60px">🌸🦋🌿</div>
+  <div class="tag">THE GARDEN HAS A MESSAGE</div>
+  <div class="script">A little something for you...</div>
+
+  <h2 style="font-family:'Playfair Display',serif;color:#ffe5b9;line-height:1.7">
+   Some people make the world feel like a beautiful garden.
+  </h2>
+
+  <p class="subtitle">
+   And this little garden was created to remind you<br>
+   that you deserve beautiful moments, lovely surprises<br>
+   and countless reasons to smile.
+  </p>
+
+  <div style="font-size:38px;margin:20px">🌷 🌹 🌼 🌸</div>
+  <div class="tag">THE NEXT MAGICAL DAY IS GETTING CLOSER</div>
+  <div id="daysBig">Loading...</div>
+
+  <div class="countdown">
+   <div class="unit"><strong id="days">00</strong><small>DAYS</small></div>
+   <div class="unit"><strong id="hours">00</strong><small>HOURS</small></div>
+   <div class="unit"><strong id="minutes">00</strong><small>MINUTES</small></div>
+   <div class="unit"><strong id="seconds">00</strong><small>SECONDS</small></div>
+  </div>
+
+  <h2 style="font-family:'Playfair Display',serif;color:#ffe4b7">28 DECEMBER 2026 🎂</h2>
+  <p class="subtitle">The biggest celebration is still waiting for you. 💗</p>
+ </section>
+
+ <!-- NEXT DOOR -->
+ <section class="card" id="nextDoor">
+  <div class="tag">THE NEXT SECRET</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#f7e5b9">Door 8</h2>
+  <div id="doorCountdown" style="font-family:'Playfair Display',serif;font-size:23px;color:#ffe5b9">Loading...</div>
+  <p class="subtitle">Another surprise is growing behind the next door.</p>
+ </section>
+
+ <a class="home" href="../index.html">← RETURN TO THE KINGDOM</a>
+ <footer>MADE WITH A LITTLE MAGIC ♡</footer>
+</main>
+
+<script>
+/* FIREWORKS CANVAS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let particles=[];
+let fireworksRunning=false;
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+function explode(x,y){
+ const colors=["#ffe7a8","#f8b9d8","#c8e8bb","#ffffff","#d6baff"];
+ for(let i=0;i<75;i++){
+  const angle=Math.random()*Math.PI*2;
+  const speed=1.5+Math.random()*5;
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:65+Math.random()*30,
+   color:colors[Math.floor(Math.random()*colors.length)],
+   size:1+Math.random()*2.5
+  });
+ }
+}
+
+function animateFireworks(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach((p,i)=>{
+  p.x+=p.vx;p.y+=p.vy;
+  p.vy+=.035;p.vx*=.99;p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/90);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ particles=particles.filter(p=>p.life>0);
+ requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+function launchShow(){
+ for(let i=0;i<7;i++){
+  setTimeout(()=>{
+   explode(
+    canvas.width*(.15+Math.random()*.7),
+    canvas.height*(.12+Math.random()*.48)
+   );
+  },i*350);
+ }
+}
+
+/* CELEBRATION SOUND — ONLY AFTER THE BUTTON TAP */
+let audio;
+function celebrationSound(){
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+
+  const master=audio.createGain();
+  master.gain.value=.24;
+  master.connect(audio.destination);
+
+  // Bright celebratory opening notes
+  [392,523,659,784,988].forEach((freq,i)=>{
+   const osc=audio.createOscillator();
+   const gain=audio.createGain();
+   osc.type="triangle";
+   osc.frequency.value=freq;
+   gain.gain.setValueAtTime(.001,audio.currentTime+i*.13);
+   gain.gain.linearRampToValueAtTime(.35,audio.currentTime+i*.13+.04);
+   gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+i*.13+.42);
+   osc.connect(gain);gain.connect(master);
+   osc.start(audio.currentTime+i*.13);
+   osc.stop(audio.currentTime+i*.13+.45);
+  });
+
+  // Short simulated firecracker-style crackle
+  for(let i=0;i<9;i++){
+   const length=.12;
+   const buffer=audio.createBuffer(1,audio.sampleRate*length,audio.sampleRate);
+   const data=buffer.getChannelData(0);
+   for(let j=0;j<data.length;j++){
+    data[j]=(Math.random()*2-1)*Math.pow(1-j/data.length,2);
+   }
+   const source=audio.createBufferSource();
+   const gain=audio.createGain();
+   const filter=audio.createBiquadFilter();
+   filter.type="highpass";filter.frequency.value=1000;
+   source.buffer=buffer;
+   gain.gain.value=.12;
+   source.connect(filter);filter.connect(gain);gain.connect(master);
+   source.start(audio.currentTime+.2+i*.22);
+  }
+  setTimeout(()=>master.disconnect(),4000);
+ }catch(e){}
+}
+
+function enterGarden(){
+ celebrationSound();
+ launchShow();
+ document.getElementById("entrance").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+}
+
+/* FLOWER DISCOVERY */
+const messages=[
+ "A rose for a person who deserves beautiful things. 🌹",
+ "May your days always be filled with sunshine and happiness. 🌼",
+ "A little flower to remind you to keep growing and shining. 🌷",
+ "Some moments are made more beautiful by the people in them. 🌺",
+ "You deserve kindness, laughter and endless lovely memories. 🌸",
+ "And the final flower carries one simple wish: may you always be happy. 🪷"
+];
+
+let discovered=new Set();
+
+function chime(freq=700){
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+  osc.type="sine";osc.frequency.value=freq;
+  gain.gain.setValueAtTime(.001,audio.currentTime);
+  gain.gain.linearRampToValueAtTime(.08,audio.currentTime+.04);
+  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.7);
+  osc.connect(gain);gain.connect(audio.destination);
+  osc.start();osc.stop(audio.currentTime+.72);
+ }catch(e){}
+}
+
+function findFlower(index){
+ if(discovered.has(index))return;
+ discovered.add(index);
+
+ const buttons=document.querySelectorAll(".flower");
+ buttons[index].classList.add("found");
+ buttons[index].textContent="✨";
+ buttons[index].disabled=true;
+
+ document.getElementById("message").textContent=messages[index];
+ document.getElementById("bar").style.width=(discovered.size/6*100)+"%";
+ document.getElementById("progressText").textContent=
+  discovered.size+" OF 6 FLOWERS FOUND";
+
+ chime(600+index*110);
+
+ if(discovered.size===6){
+  setTimeout(revealGarden,1300);
+ }
+}
+
+function revealGarden(){
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("final").classList.remove("hidden");
+ document.getElementById("nextDoor").classList.add("hidden");
+ launchShow();
+ setInterval(launchShow,5000);
+ [523,659,784,988].forEach((f,i)=>setTimeout(()=>chime(f),i*250));
+ document.getElementById("final").scrollIntoView({behavior:"smooth"});
+}
+
+/* BIRTHDAY COUNTDOWN */
+function updateBirthday(){
+ const target=new Date("2026-12-27T18:30:00Z").getTime();
+ let diff=target-Date.now();
+
+ if(diff<=0){
+  document.getElementById("daysBig").textContent="IT'S YOUR DAY! 🎂";
+  ["days","hours","minutes","seconds"].forEach(id=>
+   document.getElementById(id).textContent="00"
+  );
+  return;
+ }
+
+ const d=Math.floor(diff/86400000);
+ diff%=86400000;
+ const h=Math.floor(diff/3600000);
+ diff%=3600000;
+ const m=Math.floor(diff/60000);
+ const s=Math.floor((diff%60000)/1000);
+
+ document.getElementById("daysBig").textContent=d+" DAYS TO GO!";
+ document.getElementById("days").textContent=String(d).padStart(2,"0");
+ document.getElementById("hours").textContent=String(h).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+}
+
+/* DOOR 8 — 18 DECEMBER MIDNIGHT IST */
+function updateDoor(){
+ const target=new Date("2026-12-17T18:30:00Z").getTime();
+ let diff=target-Date.now();
+
+ if(diff<=0){
+  document.getElementById("doorCountdown").textContent="Door 8 is waiting! ✨";
+  return;
+ }
+
+ const d=Math.floor(diff/86400000);
+ diff%=86400000;
+ const h=Math.floor(diff/3600000);
+ diff%=3600000;
+ const m=Math.floor(diff/60000);
+ const s=Math.floor((diff%60000)/1000);
+
+ document.getElementById("doorCountdown").textContent=
+  `${d}d ${h}h ${m}m ${s}s`;
+}
+
+updateBirthday();
+updateDoor();
+setInterval(updateBirthday,1000);
+setInterval(updateDoor,1000);
+</script>
+</body>
+</html>
