@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 6 — Starry Night 🌌</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ color:#f8efff;font-family:Poppins,sans-serif;text-align:center;
+ background:radial-gradient(ellipse at 50% 15%,#414b83 0%,#22264e 42%,#10152f 100%);
+}
+#sky{
+ position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+}
+.twinkle{
+ position:absolute;border-radius:50%;background:#fff;
+ box-shadow:0 0 9px 2px #d9d7ff;
+ animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.2;transform:scale(.55)}}
+.moon{
+ position:fixed;top:7%;right:9%;font-size:54px;
+ filter:drop-shadow(0 0 24px #fff0c9);
+ animation:moonFloat 5s ease-in-out infinite;
+}
+@keyframes moonFloat{50%{transform:translateY(-10px)}}
+.wrap{position:relative;z-index:2;max-width:650px;margin:auto;padding:25px 16px 50px}
+.tag{font-size:10px;letter-spacing:4px;color:#d9d6ff;margin:13px 0}
+h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(37px,9vw,55px);font-weight:600;
+ color:#f4e7ff;text-shadow:0 0 25px #b9aaff88;margin:13px 0;
+}
+.subtitle{font-size:13px;line-height:2;color:#d6d6f0}
+.card{
+ background:linear-gradient(145deg,#303967e8,#202747f0);
+ border:1px solid #aeb9ff55;border-radius:25px;
+ padding:24px 17px;margin:22px auto;
+ box-shadow:0 15px 40px #080c2688;
+}
+.hidden{display:none!important}
+button{
+ border:1px solid #f5e3c2;border-radius:30px;
+ padding:13px 24px;background:linear-gradient(120deg,#c4a9e7,#f0d6e9);
+ color:#282747;font-family:Poppins,sans-serif;
+ font-weight:600;font-size:12px;letter-spacing:1px;cursor:pointer;
+ box-shadow:0 5px 22px #d9baff55;
+}
+button:active{transform:scale(.96)}
+.moon-big{font-size:75px;filter:drop-shadow(0 0 20px #d9d2ff)}
+.progress{
+ height:7px;background:#ffffff20;border-radius:20px;
+ overflow:hidden;margin:20px 0 8px;
+}
+#progressBar{
+ width:0;height:100%;border-radius:20px;
+ background:linear-gradient(90deg,#b5a4ff,#ffe6bd);
+ transition:width .5s;
+}
+#progressText{font-size:10px;color:#d9d6f5;letter-spacing:2px}
+#constellation{
+ position:relative;height:340px;max-width:420px;margin:15px auto;
+ border-radius:22px;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 40%,#59649c66,transparent 60%),
+ linear-gradient(160deg,#151b3d,#30365f);
+ border:1px solid #aeb9ff55;
+}
+#constellation:before{
+ content:"";position:absolute;inset:0;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:35px 35px;opacity:.35;
+}
+.star{
+ position:absolute;z-index:2;
+ border:0;background:transparent;box-shadow:none;
+ padding:8px;font-size:31px;line-height:1;
+ color:#fff6c9;
+ filter:drop-shadow(0 0 10px #fff0ad);
+ animation:starPulse 1.8s infinite alternate;
+}
+.star.found{filter:none;opacity:.45;transform:scale(.8)}
+@keyframes starPulse{to{transform:scale(1.25);filter:drop-shadow(0 0 18px #fff)}}
+#starMessage{
+ min-height:58px;font-size:13px;line-height:1.8;
+ color:#f2e4ff;padding:8px;
+}
+#reveal{
+ animation:appear 1.3s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px) scale(.96)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.script{
+ font-family:'Great Vibes',cursive;font-size:clamp(36px,9vw,52px);
+ color:#ffe6c3;text-shadow:0 0 20px #f6d7ff88;
+}
+.special-message{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(21px,5.5vw,29px);
+ line-height:1.8;color:#fff0d9;
+ padding:18px 5px;
+}
+.countdown{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:20px 0;
+}
+.unit{
+ border:1px solid #d5c6ff55;background:#ffffff12;
+ border-radius:13px;padding:12px 3px;
+}
+.unit strong{display:block;font-family:'Playfair Display',serif;font-size:23px;color:#ffe5b6}
+.unit small{font-size:9px;letter-spacing:1px;color:#d7d2f1}
+#daysBig{font-family:'Playfair Display',serif;font-size:38px;color:#ffe4b7}
+.home{display:inline-block;color:#d9d5f4;text-decoration:none;font-size:12px;margin-top:25px}
+footer{font-size:10px;letter-spacing:2px;color:#aaaed4;margin-top:28px}
+.spark{
+ position:fixed;z-index:10;pointer-events:none;top:-25px;
+ animation:fall 5s linear forwards;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div class="moon">🌙</div>
+
+<main class="wrap">
+ <div style="font-size:30px">✦ ✧ ✦</div>
+ <div class="tag">THE ROYAL BIRTHDAY KINGDOM · DAY 06</div>
+ <h1>Starry Night</h1>
+ <p class="subtitle">
+ Some nights are beautiful because of the stars.<br>
+ Some become special because of the memories we make.
+ </p>
+
+ <!-- ENTRANCE -->
+ <section class="card" id="entrance">
+  <div class="moon-big">🌌</div>
+  <div class="script">A little night magic...</div>
+  <p class="subtitle">
+  Tonight, the sky has hidden six special stars.<br>
+  Find every one of them and discover what the stars have been keeping for you.
+  </p>
+  <button onclick="begin()">ENTER THE STARRY NIGHT ✨</button>
+ </section>
+
+ <!-- STAR DISCOVERY -->
+ <section class="card hidden" id="game">
+  <div class="tag">A SKY FULL OF LITTLE SECRETS</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#f8e8ff">Find the Six Stars</h2>
+  <p class="subtitle">Tap each glowing star to discover its secret.</p>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div id="progressText">0 OF 6 STARS DISCOVERED</div>
+
+  <div id="constellation">
+   <button class="star" style="left:12%;top:12%" data-index="0" onclick="discover(0)">✦</button>
+   <button class="star" style="left:67%;top:13%" data-index="1" onclick="discover(1)">✧</button>
+   <button class="star" style="left:39%;top:32%" data-index="2" onclick="discover(2)">✦</button>
+   <button class="star" style="left:77%;top:54%" data-index="3" onclick="discover(3)">✧</button>
+   <button class="star" style="left:19%;top:67%" data-index="4" onclick="discover(4)">✦</button>
+   <button class="star" style="left:52%;top:78%" data-index="5" onclick="discover(5)">✧</button>
+  </div>
+
+  <div id="starMessage">Your first little secret is waiting among the stars...</div>
+ </section>
+
+ <!-- FINAL REVEAL -->
+ <section class="card hidden" id="reveal">
+  <div style="font-size:55px">🌌✨🌙</div>
+  <div class="tag">A MESSAGE WRITTEN IN THE STARS</div>
+  <div class="script">Just a little reminder...</div>
+
+  <div class="special-message">
+   All of this is to remind you that you are soo soo soo soo soo special to mee. 💗
+  </div>
+
+  <p class="subtitle">
+   Not just today. Not just on your birthday.<br>
+   You deserve to be reminded of how special you are, again and again.
+  </p>
+
+  <div style="font-size:30px;margin:18px">⭐ 🦋 💫 🎀</div>
+  <div class="tag">YOU ARE ONE OF A KIND</div>
+  <hr style="border:0;border-top:1px solid #d6c4ff44;margin:24px 0">
+
+  <div class="tag">AND THE BIG DAY IS GETTING CLOSER</div>
+  <div id="daysBig">Loading...</div>
+  <div class="countdown">
+   <div class="unit"><strong id="days">00</strong><small>DAYS</small></div>
+   <div class="unit"><strong id="hours">00</strong><small>HOURS</small></div>
+   <div class="unit"><strong id="minutes">00</strong><small>MINUTES</small></div>
+   <div class="unit"><strong id="seconds">00</strong><small>SECONDS</small></div>
+  </div>
+  <h2 style="font-family:'Playfair Display',serif;color:#ffe4b7">28 DECEMBER 2026 🎂</h2>
+  <p class="subtitle">The stars are saving their brightest sparkle for your day.</p>
+ </section>
+
+ <!-- NEXT DOOR -->
+ <section class="card" id="nextDoor">
+  <div class="tag">THE KINGDOM CONTINUES</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#f4e6ff">Door 7</h2>
+  <div id="doorCountdown" style="font-family:'Playfair Display',serif;font-size:23px;color:#ffe4b7">Loading...</div>
+  <p class="subtitle">A new little surprise will be waiting.</p>
+ </section>
+
+ <a class="home" href="../index.html">← RETURN TO THE KINGDOM</a>
+ <footer>MADE WITH A LITTLE MAGIC ♡</footer>
+</main>
+
+<script>
+/* STAR BACKGROUND */
+const sky=document.getElementById("sky");
+for(let i=0;i<100;i++){
+ const star=document.createElement("div");
+ star.className="twinkle";
+ const size=1+Math.random()*3;
+ star.style.width=size+"px";
+ star.style.height=size+"px";
+ star.style.left=Math.random()*100+"%";
+ star.style.top=Math.random()*100+"%";
+ star.style.animationDelay=Math.random()*3+"s";
+ sky.appendChild(star);
+}
+
+/* SOUND */
+let audio;
+function chime(freq=700){
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(freq,audio.currentTime);
+  gain.gain.setValueAtTime(.001,audio.currentTime);
+  gain.gain.linearRampToValueAtTime(.09,audio.currentTime+.04);
+  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.7);
+  osc.connect(gain);gain.connect(audio.destination);
+  osc.start();osc.stop(audio.currentTime+.72);
+ }catch(e){}
+}
+
+function begin(){
+ document.getElementById("entrance").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ chime(650);
+}
+
+/* STAR MESSAGES */
+const messages=[
+ "You make ordinary moments feel a little more magical. ✨",
+ "You deserve all the happiness that the universe can offer. 🌷",
+ "Never forget how wonderfully unique you are. 💗",
+ "The world is a little brighter with you in it. 🌟",
+ "You deserve endless reasons to smile. 🦋",
+ "And here's the biggest secret: you are truly special. 🌙"
+];
+
+let found=new Set();
+
+function discover(index){
+ if(found.has(index))return;
+ found.add(index);
+
+ const btn=document.querySelector('[data-index="'+index+'"]');
+ btn.classList.add("found");
+ btn.textContent="💫";
+ btn.disabled=true;
+
+ document.getElementById("starMessage").textContent=messages[index];
+ document.getElementById("progressBar").style.width=(found.size/6*100)+"%";
+ document.getElementById("progressText").textContent=
+  found.size+" OF 6 STARS DISCOVERED";
+
+ chime(650+index*100);
+
+ if(found.size===6){
+  setTimeout(showReveal,1300);
+ }
+}
+
+function shower(){
+ const symbols=["✨","⭐","🌙","💗","🌸","✦"];
+ for(let i=0;i<65;i++){
+  const el=document.createElement("div");
+  el.className="spark";
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(12+Math.random()*18)+"px";
+  el.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),7500);
+ }
+}
+
+function showReveal(){
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("reveal").classList.remove("hidden");
+ document.getElementById("nextDoor").classList.add("hidden");
+ shower();
+ [523,659,784,988,1175].forEach((f,i)=>setTimeout(()=>chime(f),i*220));
+ document.getElementById("reveal").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* BIRTHDAY COUNTDOWN: MIDNIGHT IST, 28 DEC 2026 */
+function updateBirthday(){
+ const target=new Date("2026-12-27T18:30:00Z").getTime();
+ let diff=target-Date.now();
+
+ if(diff<=0){
+  document.getElementById("daysBig").textContent="IT'S YOUR DAY! 🎂";
+  ["days","hours","minutes","seconds"].forEach(id=>
+   document.getElementById(id).textContent="00"
+  );
+  return;
+ }
+
+ const d=Math.floor(diff/86400000);
+ diff%=86400000;
+ const h=Math.floor(diff/3600000);
+ diff%=3600000;
+ const m=Math.floor(diff/60000);
+ const s=Math.floor((diff%60000)/1000);
+
+ document.getElementById("daysBig").textContent=d+" DAYS TO GO!";
+ document.getElementById("days").textContent=String(d).padStart(2,"0");
+ document.getElementById("hours").textContent=String(h).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+}
+
+/* DOOR 7 OPENS 17 DECEMBER AT MIDNIGHT IST */
+function updateDoor(){
+ const target=new Date("2026-12-16T18:30:00Z").getTime();
+ let diff=target-Date.now();
+
+ if(diff<=0){
+  document.getElementById("doorCountdown").textContent="Door 7 is waiting! ✨";
+  return;
+ }
+
+ const d=Math.floor(diff/86400000);
+ diff%=86400000;
+ const h=Math.floor(diff/3600000);
+ diff%=3600000;
+ const m=Math.floor(diff/60000);
+ const s=Math.floor((diff%60000)/1000);
+
+ document.getElementById("doorCountdown").textContent=
+  `${d}d ${h}h ${m}m ${s}s`;
+}
+
+updateBirthday();
+updateDoor();
+setInterval(updateBirthday,1000);
+setInterval(updateDoor,1000);
+</script>
+</body>
+</html>
