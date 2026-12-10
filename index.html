@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Little Birthday Kingdom 🎀</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f8dce7;
+  --rose: #e9b4c8;
+  --deep: #a94e70;
+  --gold: #c79b58;
+  --cream: #fffaf3;
+  --text: #805064;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% 0%, #fff8f5 0%, transparent 55%),
+    linear-gradient(180deg, #fcebf0, #f9dfe9 55%, #fff1e9);
+}
+
+button { font-family: inherit; }
+
+.background-decor {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floaty {
+  position: absolute;
+  opacity: .55;
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-22px) rotate(10deg); }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: auto;
+  padding: 25px 15px 55px;
+}
+
+.topline {
+  text-align: center;
+  color: #b47b8e;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 8px;
+}
+
+.castle {
+  text-align: center;
+  font-size: 60px;
+  margin: 12px 0 0;
+  filter: drop-shadow(0 8px 8px #c887a644);
+  animation: castleFloat 4s ease-in-out infinite;
+}
+
+@keyframes castleFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+h1 {
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  color: #b45c7c;
+  font-size: clamp(45px, 10vw, 70px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 3px 0;
+  text-shadow: 2px 3px 0 #fff;
+}
+
+.subtitle {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #a9788a;
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+.ornament {
+  text-align: center;
+  color: #c79b58;
+  letter-spacing: 7px;
+  margin: 13px 0;
+}
+
+.intro {
+  max-width: 430px;
+  margin: 15px auto 22px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #987082;
+}
+
+.countdown {
+  max-width: 420px;
+  margin: 22px auto 27px;
+  padding: 19px 12px;
+  border: 1px solid #e4c49b;
+  border-radius: 23px;
+  text-align: center;
+  background: linear-gradient(135deg, #fffaf4, #fce5ec);
+  box-shadow: 0 9px 28px #c783a426;
+}
+
+.countdown-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a77968;
+}
+
+#timer {
+  margin-top: 10px;
+  font-family: 'Playfair Display', serif;
+  color: #b35d7d;
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#nextDoor {
+  font-size: 11px;
+  color: #a77b8b;
+  margin-top: 7px;
+}
+
+.progress {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b47b8e;
+  margin: 25px 0 9px;
+}
+
+.section-title {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  color: #a95173;
+  font-size: 22px;
+  margin: 0;
+}
+
+.section-sub {
+  text-align: center;
+  color: #ad8292;
+  font-size: 11px;
+  margin: 8px 0 22px;
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.door-card {
+  border: 1px solid #efd3d9;
+  border-radius: 19px;
+  padding: 12px 5px 13px;
+  text-align: center;
+  background: linear-gradient(160deg, #fffdf9, #fceaf0);
+  box-shadow: 0 5px 15px #b9788d20;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+  min-width: 0;
+}
+
+.door-card:active { transform: scale(.96); }
+
+.door-card.unlocked {
+  border-color: #d5b17a;
+  box-shadow: 0 5px 19px #d5a45c35;
+}
+
+.door-card.unlocked .door {
+  background: linear-gradient(145deg, #f7bfd1, #e89bb8);
+  box-shadow: 0 0 18px #e6abc455;
+}
+
+.door {
+  position: relative;
+  width: 78%;
+  max-width: 105px;
+  height: 104px;
+  margin: 0 auto 10px;
+  border: 3px solid #d4ad77;
+  border-radius: 52px 52px 8px 8px;
+  background: linear-gradient(145deg, #f2d4df, #dfaabd);
+  box-shadow: inset 0 0 0 4px #f9e7e8,
+              0 5px 10px #a45d7522;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.door::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #f9e8c7;
+  border-radius: 45px 45px 4px 4px;
+}
+
+.door::after {
+  content: "✿";
+  position: absolute;
+  top: 12px;
+  color: #fff4e6;
+  font-size: 15px;
+}
+
+.door-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: #fff9f0;
+  text-shadow: 0 2px 6px #a45c75;
+  z-index: 1;
+}
+
+.door-knob {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff0c7;
+  right: 10px;
+  bottom: 34px;
+  box-shadow: 0 0 7px #fff0c7;
+}
+
+.door-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  color: #a95e79;
+  margin-bottom: 5px;
+}
+
+.door-date {
+  font-size: 10px;
+  color: #b28b99;
+}
+
+.status {
+  margin-top: 8px;
+  font-size: 10px;
+  color: #bd9560;
+}
+
+.unlocked .status { color: #ad6580; }
+
+.bottom-note {
+  text-align: center;
+  margin: 36px auto 0;
+  color: #a77789;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.bottom-note strong {
+  color: #b35c7c;
+  font-weight: 600;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: #573144aa;
+  backdrop-filter: blur(7px);
+}
+
+.modal.show { display: flex; }
+
+.modal-box {
+  width: 100%;
+  max-width: 380px;
+  padding: 28px 20px;
+  text-align: center;
+  border: 1px solid #e3c18e;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #fffaf6, #fbe3eb);
+  box-shadow: 0 15px 55px #63324844;
+  animation: pop .4s ease;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(.82) translateY(18px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-icon { font-size: 48px; }
+
+.modal-box h2 {
+  font-family: 'Playfair Display', serif;
+  color: #ad5b7b;
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.modal-box p {
+  color: #967181;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.modal-timer {
+  font-size: 12px;
+  color: #b27a8b;
+  margin-top: 12px;
+}
+
+.close-btn {
+  margin-top: 18px;
+  padding: 12px 23px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(100deg, #eab2c7, #d78eaa);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 12px #bd829733;
+}
+
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  font-size: 19px;
+  animation: fly 1.8s ease-out forwards;
+}
+
+@keyframes fly {
+  0% { transform: translate(0,0) scale(.5) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--x),var(--y)) scale(1.3) rotate(160deg); opacity: 0; }
+}
+
+@media(max-width:380px) {
+  .doors { gap: 9px; }
+  .door { height: 91px; }
+  .door-name { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-decor" id="decor"></div>
+
+<main>
+  <div class="topline">✧ A MAGICAL LITTLE WORLD ✧</div>
+
+  <div class="castle">🏰</div>
+
+  <h1>Your Little Kingdom</h1>
+
+  <div class="subtitle">Once upon a birthday... 🎀</div>
+
+  <div class="ornament">♡ ✧ ♡ ✧ ♡</div>
+
+  <p class="intro">
+    A tiny kingdom, made of magic and little surprises.
+    Seventeen special doors are waiting for you.
+    <br>And every single one has a secret. 🦋
+  </p>
+
+  <section class="countdown">
+    <div class="countdown-label">✧ YOUR NEXT SURPRISE ARRIVES IN ✧</div>
+    <div id="timer">Loading...</div>
+    <div id="nextDoor">A little magic is on its way...</div>
+  </section>
+
+  <div class="progress" id="progress">0 OF 17 DOORS OPEN</div>
+
+  <h2 class="section-title">The Little Doors</h2>
+  <div class="section-sub">Every door has a different little story ♡</div>
+
+  <div class="doors" id="doors"></div>
+
+  <div class="bottom-note">
+    Seventeen days of little surprises...<br>
+    and then comes <strong>the biggest magic of all.</strong><br>
+    ♡
+  </div>
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-icon" id="modalIcon">🎀</div>
+    <h2 id="modalTitle">A little surprise!</h2>
+    <p id="modalText"></p>
+    <div class="modal-timer" id="modalTimer"></div>
+    <button class="close-btn" onclick="closeModal()">Back to my kingdom ♡</button>
+  </div>
+</div>
+
+<div class="particles" id="particles"></div>
+
+<script>
+const names = [
+  "The Beginning",
+  "Mystery Box",
+  "Little Puzzle",
+  "A Fortune",
+  "Prize Machine",
+  "Starry Night",
+  "Secret Garden",
+  "Royal Theatre",
+  "Memory Lane",
+  "Sweet Surprise",
+  "Magic Mirror",
+  "The Treasure",
+  "Dreamy Clouds",
+  "Little Quiz",
+  "Secret Letter",
+  "Celebration",
+  "Almost There"
+];
+
+const doors = document.getElementById("doors");
+const modal = document.getElementById("modal");
+
+const pad = n => String(n).padStart(2, "0");
+
+function istNow() {
+  return new Date(new Date().toLocaleString("en-US", {
+    timeZone: "Asia/Kolkata"
+  }));
+}
+
+function unlockTime(day) {
+  // December day at 00:00 IST
+  return Date.UTC(2026, 11, day) - 19800000;
+}
+
+function unlocked(day) {
+  return Date.now() >= unlockTime(day);
+}
+
+function createDoors() {
+  doors.innerHTML = "";
+
+  for (let i = 1; i <= 17; i++) {
+    const day = i + 10;
+    const open = unlocked(day);
+
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "door-card" + (open ? " unlocked" : "");
+
+    card.innerHTML = `
+      <div class="door">
+        <div class="door-number">${pad(i)}</div>
+        <div class="door-knob"></div>
+      </div>
+      <div class="door-name">${names[i - 1]}</div>
+      <div class="door-date">December ${day}</div>
+      <div class="status">${open ? "♡ OPEN ♡" : "🔒 Waiting..."}</div>
+    `;
+
+    card.addEventListener("click", () => tapDoor(i, day));
+    doors.appendChild(card);
+  }
+
+  const count = Array.from({length: 17}, (_, i) =>
+    unlocked(i + 11)
+  ).filter(Boolean).length;
+
+  document.getElementById("progress").textContent =
+    `${count} OF 17 DOORS OPEN`;
+}
+
+function nextOpening() {
+  for (let day = 11; day <= 27; day++) {
+    if (!unlocked(day)) return {day, time: unlockTime(day)};
+  }
+  return {day: 28, time: unlockTime(28)};
+}
+
+function updateTimer() {
+  const next = nextOpening();
+  const left = Math.max(0, next.time - Date.now());
+
+  const days = Math.floor(left / 86400000);
+  const hours = Math.floor(left % 86400000 / 3600000);
+  const minutes = Math.floor(left % 3600000 / 60000);
+  const seconds = Math.floor(left % 60000 / 1000);
+
+  document.getElementById("timer").textContent =
+    `${pad(days)}d : ${pad(hours)}h : ${pad(minutes)}m : ${pad(seconds)}s`;
+
+  document.getElementById("nextDoor").textContent =
+    next.day === 28
+      ? "The grand finale opens December 28 at midnight! 👑"
+      : `Door ${pad(next.day - 10)} opens December ${next.day} at midnight IST ♡`;
+}
+
+function makeParticles() {
+  const area = document.getElementById("particles");
+  const icons = ["✨", "💗", "🌸", "⭐", "🎀", "🦋"];
+
+  for (let i = 0; i < 45; i++) {
+    const p = document.createElement("span");
+    p.className = "particle";
+    p.textContent = icons[Math.floor(Math.random() * icons.length)];
+    p.style.left = (10 + Math.random() * 80) + "%";
+    p.style.top = (20 + Math.random() * 60) + "%";
+    p.style.setProperty("--x", (Math.random() - .5) * 350 + "px");
+    p.style.setProperty("--y", (Math.random() - .5) * 400 + "px");
+    area.appendChild(p);
+  }
+
+  setTimeout(() => area.innerHTML = "", 1900);
+}
+
+function celebrationSound() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+
+    const ctx = new AC();
+    [523, 659, 784, 1047, 1318].forEach((f, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const t = ctx.currentTime + i * .13;
+
+      osc.type = "sine";
+      osc.frequency.value = f;
+      gain.gain.setValueAtTime(.0001, t);
+      gain.gain.exponentialRampToValueAtTime(.08, t + .03);
+      gain.gain.exponentialRampToValueAtTime(.0001, t + .3);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + .32);
+    });
+
+    setTimeout(() => ctx.close(), 1800);
+  } catch (e) {}
+}
+
+function tapDoor(number, day) {
+  if (!unlocked(day)) {
+    const left = Math.max(0, unlockTime(day) - Date.now());
+    const d = Math.floor(left / 86400000);
+    const h = Math.floor(left % 86400000 / 3600000);
+    const m = Math.floor(left % 3600000 / 60000);
+    const s = Math.floor(left % 60000 / 1000);
+
+    document.getElementById("modalIcon").textContent = "🔒";
+    document.getElementById("modalTitle").textContent = "Not just yet, princess!";
+    document.getElementById("modalText").textContent =
+      `Your little Door ${pad(number)} is waiting for its special day. Come back on December ${day}!`;
+    document.getElementById("modalTimer").textContent =
+      `${d} days · ${h} hours · ${m} minutes · ${s} seconds`;
+  } else {
+    document.getElementById("modalIcon").textContent = "🎀";
+    document.getElementById("modalTitle").textContent =
+      `Yay! Door ${pad(number)} is open!`;
+    document.getElementById("modalText").textContent =
+      "A special little adventure is waiting behind this door. We're going to add its own unique surprise here!";
+    document.getElementById("modalTimer").textContent =
+      "Your magical adventure begins here. ♡";
+
+    makeParticles();
+    celebrationSound();
+  }
+
+  modal.classList.add("show");
+}
+
+function closeModal() {
+  modal.classList.remove("show");
+}
+
+modal.addEventListener("click", e => {
+  if (e.target === modal) closeModal();
+});
+
+// Floating decorations
+const decor = document.getElementById("decor");
+["♡", "✧", "🦋", "✿", "♡", "✨", "🌸", "✧"].forEach((symbol, i) => {
+  const el = document.createElement("span");
+  el.className = "floaty";
+  el.textContent = symbol;
+  el.style.left = (5 + i * 12) + "%";
+  el.style.top = (10 + (i % 4) * 21) + "%";
+  el.style.fontSize = (14 + i % 3 * 7) + "px";
+  el.style.animationDelay = (i * -.8) + "s";
+  decor.appendChild(el);
+});
+
+createDoors();
+updateTimer();
+
+setInterval(() => {
+  updateTimer();
+  createDoors();
+}, 1000);
+</script>
+</body>
+  </html>
+  
