@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lost Royal Treasure 💎</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ color:#fff2d2;text-align:center;
+ font-family:Poppins,sans-serif;
+ background:radial-gradient(ellipse at top,#73502a,#241b18 58%,#100f17);
+}
+#dust{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.dust{position:absolute;color:#ffd77b;animation:float 5s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-30px) rotate(180deg);opacity:.25}}
+.container{width:min(94%,550px);margin:auto;padding:24px 12px 45px;position:relative}
+h1{
+ font:800 clamp(34px,9vw,49px) Cinzel,serif;
+ color:#ffe5a0;text-shadow:0 0 18px #ffb833,2px 3px #5b3014;
+ margin:12px 0;
+}
+p{line-height:1.75}
+.panel{
+ background:linear-gradient(145deg,#fff2d41b,#e3a53a0c);
+ border:1px solid #dca94d88;border-radius:23px;
+ padding:21px;margin:17px 0;
+ box-shadow:0 12px 35px #0005,inset 0 0 30px #ffc45b0b;
+}
+button{
+ font:600 15px Poppins;border:1px solid #ffe2a0;
+ border-radius:28px;padding:13px 19px;margin:6px;
+ color:#42270f;background:linear-gradient(135deg,#ffe7a7,#d99a39);
+ box-shadow:0 5px 0 #8c5b1e;cursor:pointer;
+}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #8c5b1e}
+.hidden{display:none!important}
+.chest{font-size:100px;filter:drop-shadow(0 0 18px #ffcf64);animation:chest 2s infinite alternate}
+@keyframes chest{to{transform:scale(1.08) rotate(2deg);filter:drop-shadow(0 0 30px #ffe18a)}}
+.map{
+ position:relative;padding:20px;border-radius:18px;
+ background:repeating-linear-gradient(45deg,#d7b779,#d7b779 10px,#c7a566 10px,#c7a566 20px);
+ color:#513618;margin:15px 0;
+ border:4px dashed #79512a;
+}
+.map h3{font-family:Cinzel,serif}
+.route{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.route button{min-height:82px;font-size:17px}
+.clue{font-size:21px;color:#ffe5a0;font-weight:600}
+.lock{
+ display:flex;justify-content:center;gap:10px;margin:20px 0;
+}
+.digit{
+ font:700 32px Cinzel;width:55px;height:60px;
+ border:2px solid #f7d58d;border-radius:12px;
+ display:grid;place-items:center;background:#fff2d414;
+}
+#progress{height:9px;background:#ffffff22;border-radius:20px;overflow:hidden;margin:15px 0}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#ffcb58,#fff0ad);transition:width .5s}
+#feedback{min-height:45px;color:#ffe2a0}
+.count{font-size:14px;line-height:1.9;color:#ffdfa1}
+#treasureReveal{font:600 23px Cinzel;color:#ffe7a8;line-height:1.7}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:10}
+a{color:#ffe0a0}
+</style>
+</head>
+<body>
+<div id="dust"></div>
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+ <div style="font-size:35px">🗺️ 🧭 💎 🏆</div>
+ <h1>THE TREASURE</h1>
+ <p>The ancient royal map has finally appeared. A legendary treasure is waiting to be discovered...</p>
+
+ <section class="panel" id="intro">
+  <div class="chest">🧰</div>
+  <h2>The Lost Royal Treasure</h2>
+  <p>Four ancient trials stand between you and the treasure. Find the hidden path, solve the clues and unlock the royal chest!</p>
+  <button onclick="begin()">BEGIN THE TREASURE HUNT 🗺️</button>
+ </section>
+
+ <section class="panel hidden" id="stage1">
+  <h2>TRIAL 1 — THE LOST MAP</h2>
+  <div class="map">
+   <h3>THE KINGDOM'S SECRET MAP</h3>
+   <div style="font-size:65px">🏰 ➜ 🌲 ➜ 🌊 ➜ 🏝️</div>
+   <p>Three paths lead to the island. Only one is safe!</p>
+  </div>
+  <p class="clue">The treasure lies where the sun kisses the sea.</p>
+  <p>Which route should the explorer take?</p>
+  <div class="route">
+   <button onclick="routeChoice(0)">🌲 Forest of Shadows</button>
+   <button onclick="routeChoice(1)">🌊 Ocean of Gold</button>
+   <button onclick="routeChoice(2)">🌋 Mountain of Fire</button>
+   <button onclick="routeChoice(3)">❄️ Frozen Valley</button>
+  </div>
+  <p id="routeMsg"></p>
+ </section>
+
+ <section class="panel hidden" id="stage2">
+  <h2>TRIAL 2 — THE ANCIENT RIDDLE</h2>
+  <div style="font-size:65px">🗿</div>
+  <p class="clue">I have a face but no eyes. I have hands but no arms. I tell you when to begin and when to pause.</p>
+  <p>What am I?</p>
+  <div class="route">
+   <button onclick="riddle('clock')">🕰️ A Clock</button>
+   <button onclick="riddle('book')">📖 A Book</button>
+   <button onclick="riddle('mirror')">🪞 A Mirror</button>
+   <button onclick="riddle('star')">⭐ A Star</button>
+  </div>
+  <p id="riddleMsg"></p>
+ </section>
+
+ <section class="panel hidden" id="stage3">
+  <h2>TRIAL 3 — THE ROYAL LOCK</h2>
+  <div style="font-size:65px">🔐</div>
+  <p>The treasure chest needs a three-digit code.</p>
+  <p class="clue">Clue: How many sides does a triangle have? How many wheels does a bicycle have? How many wishes are in a classic genie tale?</p>
+  <div class="lock">
+   <div class="digit" id="d0">0</div>
+   <div class="digit" id="d1">0</div>
+   <div class="digit" id="d2">0</div>
+  </div>
+  <div class="route">
+   <button onclick="changeDigit(0,-1)">− First</button>
+   <button onclick="changeDigit(0,1)">+ First</button>
+   <button onclick="changeDigit(1,-1)">− Second</button>
+   <button onclick="changeDigit(1,1)">+ Second</button>
+   <button onclick="changeDigit(2,-1)">− Third</button>
+   <button onclick="changeDigit(2,1)">+ Third</button>
+  </div>
+  <button onclick="checkCode()">UNLOCK THE CODE 🔑</button>
+  <p id="lockMsg"></p>
+ </section>
+
+ <section class="panel hidden" id="stage4">
+  <h2>FINAL TRIAL — THE TREASURE CHEST</h2>
+  <div class="chest" id="finalChest">🎁</div>
+  <p class="clue">The map is solved. The riddle is answered. The lock is open.</p>
+  <p>But one final choice remains...</p>
+  <p>Choose the golden key to reveal the treasure!</p>
+  <div class="route">
+   <button onclick="keyChoice(0)">🗝️ Silver Key</button>
+   <button onclick="keyChoice(1)">🔑 Golden Key</button>
+  </div>
+  <p id="keyMsg"></p>
+ </section>
+
+ <section class="panel hidden" id="reward">
+  <div style="font-size:80px" id="rewardChest">💎</div>
+  <h2>THE TREASURE IS YOURS!</h2>
+  <div id="progress"><div id="bar"></div></div>
+  <p id="treasureReveal">The royal treasure has been found!</p>
+  <button onclick="openGrandTreasure()">OPEN THE GRAND TREASURE 💎</button>
+ </section>
+
+ <section class="panel hidden" id="finale">
+  <div style="font-size:75px">👑💎🎆</div>
+  <h2>THE ROYAL TREASURE REVEALED</h2>
+  <p id="finalMessage" style="font-size:17px;line-height:1.9">
+   The greatest treasure isn't gold or jewels. It's the happiness, laughter and beautiful memories that make life magical.
+  </p>
+  <h2 style="color:#ffe5a0">THE BIRTHDAY IS GETTING CLOSER! 🎂</h2>
+  <button onclick="celebrate()">ANOTHER ROYAL CELEBRATION! 🎆</button>
+ </section>
+
+ <section class="panel">
+  <h3>🎂 Countdown to the Birthday</h3>
+  <div class="count" id="birthday">Loading...</div>
+  <hr style="border-color:#ffffff33">
+  <h3>🚪 Next door opens in</h3>
+  <div class="count" id="next">Loading...</div>
+ </section>
+ <p><a href="../index.html">← Return to Birthday Kingdom</a></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const birthday=new Date("2026-12-27T18:30:00Z").getTime();
+const nextDate=new Date("2026-12-22T18:30:00Z").getTime();
+
+function formatTime(t){
+ let n=Math.max(0,t-Date.now());
+ return `${Math.floor(n/86400000)}d · ${Math.floor(n%86400000/3600000)}h · ${Math.floor(n%3600000/60000)}m · ${Math.floor(n%60000/1000)}s`;
+}
+function clocks(){
+ $("birthday").textContent=formatTime(birthday);
+ $("next").textContent=formatTime(nextDate);
+}
+clocks();setInterval(clocks,1000);
+
+let audio;
+function tone(f=600,d=.18,type="sine",vol=.07){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  audio=audio||new AC();
+  if(audio.state==="suspended")audio.resume();
+  let o=audio.createOscillator(),g=audio.createGain();
+  o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(vol,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
+  o.connect(g);g.connect(audio.destination);
+  o.start();o.stop(audio.currentTime+d);
+ }catch(e){}
+}
+function show(id){
+ ["intro","stage1","stage2","stage3","stage4","reward","finale"].forEach(x=>$(x).classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function begin(){tone(550,.25);show("stage1")}
+function routeChoice(n){
+ if(n===1){
+  $("routeMsg").textContent="Correct! The ocean reflects the golden sun. 🌊";
+  tone(850,.3);setTimeout(()=>show("stage2"),1000);
+ }else{
+  $("routeMsg").textContent="Not this way! Read the clue again and try another route. 🧭";
+  tone(220,.25);
+ }
+}
+function riddle(v){
+ if(v==="clock"){
+  $("riddleMsg").textContent="Brilliant! The ancient stone gate opens! 🗿";
+  tone(950,.3);setTimeout(()=>show("stage3"),1000);
+ }else{
+  $("riddleMsg").textContent="The gate remains closed. Think about hands and a face!";
+  tone(220,.25);
+ }
+}
+let digits=[0,0,0];
+function updateDigits(){digits.forEach((n,i)=>$("d"+i).textContent=n)}
+function changeDigit(i,d){
+ digits[i]=(digits[i]+d+10)%10;updateDigits();tone(400+digits[i]*40,.08);
+}
+function checkCode(){
+ if(digits.join("")==="323"){
+  $("lockMsg").textContent="ACCESS GRANTED! The royal lock has opened! 🔓";
+  tone(1000,.35);setTimeout(()=>show("stage4"),1000);
+ }else{
+  $("lockMsg").textContent="Incorrect code! Check all three clues and try again. 🔍";
+  tone(180,.25);
+ }
+}
+function keyChoice(n){
+ if(n===1){
+  $("keyMsg").textContent="THE GOLDEN KEY! The treasure chest is opening! 🔑";
+  $("finalChest").textContent="🎉";
+  tone(850,.25);setTimeout(()=>show("reward"),1100);
+ }else{
+  $("keyMsg").textContent="This key doesn't fit. Try the golden one! ✨";
+  tone(200,.2);
+ }
+}
+function openGrandTreasure(){
+ show("finale");
+ $("bar").style.width="100%";
+ $("treasureReveal").textContent="You discovered the greatest treasure of the kingdom: a celebration made especially for someone wonderfully special. 💛";
+ tone(1040,.4);
+ celebrate();
+}
+function celebrate(){
+ launchShow(9000);
+ [523,659,784,1047,1318,1568].forEach((f,i)=>setTimeout(()=>tone(f,.35,"sine",.075),i*180));
+}
+
+const canvas=$("fireworks"),ctx=canvas.getContext("2d");
+let W,H,rockets=[],particles=[];
+function resize(){
+ W=canvas.width=innerWidth*devicePixelRatio;
+ H=canvas.height=innerHeight*devicePixelRatio;
+}
+resize();addEventListener("resize",resize);
+function launchShow(duration){
+ const start=performance.now();let last=0;
+ function rocket(){
+  rockets.push({x:Math.random()*W,y:H,vx:(Math.random()-.5)*2*devicePixelRatio,
+   vy:-(8+Math.random()*5)*devicePixelRatio,h:Math.random()*360});
+ }
+ function burst(r){
+  for(let i=0;i<110;i++){
+   let a=Math.random()*Math.PI*2,v=(1+Math.random()*5)*devicePixelRatio;
+   particles.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:75,h:r.h});
+  }
+ }
+ function frame(now){
+  ctx.clearRect(0,0,W,H);
+  if(now-start<duration&&now-last>250){
+   rocket();if(Math.random()>.5)rocket();last=now;
+  }
+  rockets=rockets.filter(r=>{
+   r.x+=r.vx;r.y+=r.vy;r.vy+=.06*devicePixelRatio;
+   ctx.fillStyle=`hsl(${r.h},100%,70%)`;
+   ctx.beginPath();ctx.arc(r.x,r.y,3*devicePixelRatio,0,7);ctx.fill();
+   if(r.vy>0||r.y<H*.4){burst(r);return false}
+   return true;
+  });
+  particles=particles.filter(p=>{
+   p.x+=p.vx;p.y+=p.vy;p.vy+=.045*devicePixelRatio;p.l--;
+   ctx.globalAlpha=Math.max(0,p.l/75);
+   ctx.fillStyle=`hsl(${p.h},100%,65%)`;
+   ctx.beginPath();ctx.arc(p.x,p.y,2.7*devicePixelRatio,0,7);ctx.fill();
+   ctx.globalAlpha=1;return p.l>0;
+  });
+  if(now-start<duration||rockets.length||particles.length)requestAnimationFrame(frame);
+  else ctx.clearRect(0,0,W,H);
+ }
+ requestAnimationFrame(frame);
+}
+const dust=$("dust");
+for(let i=0;i<40;i++){
+ let d=document.createElement("span");d.className="dust";d.textContent="✦";
+ d.style.left=Math.random()*100+"%";d.style.top=Math.random()*100+"%";
+ d.style.fontSize=(8+Math.random()*16)+"px";
+ d.style.animationDelay=Math.random()*5+"s";dust.appendChild(d);
+}
+</script>
+</body>
+</html>
