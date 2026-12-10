@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Little Quiz About You 🎀</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:#fff7f3;
+ font-family:Poppins,sans-serif;
+ background:radial-gradient(circle at 20% 10%,#69304f,#241426 48%,#100e20);
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 80% 20%,#e7b7d022,transparent 30%),
+ radial-gradient(circle at 10% 80%,#d7a2ff18,transparent 30%);
+}
+.wrap{max-width:650px;margin:auto;padding:25px 17px 55px;position:relative}
+.top{text-align:center;margin:15px 0 25px}
+.eyebrow{letter-spacing:4px;font-size:10px;color:#f3c8d9}
+h1{font:600 clamp(32px,8vw,48px) 'Playfair Display';margin:12px 0;color:#ffe3e9}
+.script{font:36px 'Great Vibes';color:#f4c2d8}
+.card{
+ background:linear-gradient(145deg,#ffffff13,#ffffff08);
+ border:1px solid #f7d5e34a;border-radius:25px;
+ padding:25px 20px;box-shadow:0 15px 55px #0005;
+ backdrop-filter:blur(12px);
+}
+.intro{text-align:center}
+.crown{font-size:48px;margin:5px}
+p{line-height:1.75;color:#f2dce5;font-size:14px}
+button{font-family:Poppins,sans-serif;cursor:pointer;border:0;transition:.2s}
+button:active{transform:scale(.97)}
+.primary{
+ padding:14px 24px;border-radius:30px;
+ color:#472338;font-weight:700;
+ background:linear-gradient(100deg,#ffe0e8,#e9b7d3,#f5dcae);
+ box-shadow:0 7px 25px #e6a5c544;
+}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:5px;background:#ffffff20;border-radius:10px;margin:0 0 20px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#e9a9d0,#ffdfaa);transition:.4s}
+.small{font-size:11px;letter-spacing:2px;color:#e7b7d0;text-transform:uppercase}
+.question{font:600 25px 'Playfair Display';margin:13px 0 20px;line-height:1.35}
+.options{display:grid;gap:11px}
+.option{
+ width:100%;text-align:left;padding:15px 16px;border-radius:15px;
+ color:#fff0f4;background:#ffffff0c;border:1px solid #ffffff25;
+ font-size:14px;
+}
+.option:hover{background:#ffffff1c;border-color:#f4bfd7}
+.option.selected{background:#e8b4d32b;border-color:#f4c4da}
+.reaction{
+ display:none;margin-top:18px;padding:16px;border-radius:16px;
+ background:#f4c2d51c;border:1px solid #f4c2d544;
+ line-height:1.7;font-size:13px;color:#ffe8f0;
+}
+.reaction.show{display:block;animation:pop .4s}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+#quiz,#finish{display:none}
+#quiz.show,#finish.show{display:block}
+#start.hide{display:none}
+#finish{text-align:center}
+.big{font-size:60px}
+.letter{
+ text-align:left;background:#ffffff0c;border:1px solid #ffffff24;
+ padding:20px;border-radius:18px;margin:20px 0;
+ line-height:1.9;font-size:14px;color:#ffe9f0;
+}
+.countbox{
+ margin-top:22px;padding:20px 12px;border-radius:20px;
+ background:linear-gradient(135deg,#ffffff13,#d79fce18);
+ border:1px solid #f3c6dc55;
+}
+.timer{font:600 clamp(24px,7vw,34px) 'Playfair Display';color:#ffe1b7;margin:14px 0}
+.timer span{display:inline-block;min-width:53px}
+.timer small{display:block;font:10px Poppins;color:#eac8d9;letter-spacing:1px}
+.foot{text-align:center;margin-top:25px}
+a{color:#f4c4d9;text-decoration:none;font-size:12px}
+#celebration{
+ display:none;position:fixed;inset:0;z-index:10;
+ background:radial-gradient(circle,#64324f,#160f24);
+ align-items:center;justify-content:center;text-align:center;padding:25px;
+}
+#celebration.show{display:flex}
+#celebration h2{font:600 clamp(35px,9vw,55px) 'Playfair Display';color:#ffe5ed}
+#celebration p{max-width:420px;margin:15px auto}
+.spark{position:fixed;pointer-events:none;z-index:12;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes glow{50%{text-shadow:0 0 25px #ffc1df}}
+.glow{animation:glow 2s infinite}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <div class="eyebrow">BIRTHDAY KINGDOM • DOOR 14</div>
+  <div class="crown">👑</div>
+  <h1>The Little Quiz</h1>
+  <div class="script">all about you 🎀</div>
+ </header>
+
+ <section class="card intro" id="start">
+  <div style="font-size:42px">💌</div>
+  <h2 style="font:600 27px 'Playfair Display';color:#ffe4eb">A little test of how well you know yourself!</h2>
+  <p>Six tiny questions. A few familiar habits. Some very suspicious nicknames. And one special surprise waiting at the end.</p>
+  <p style="color:#f4c2d9">This quiz has been prepared exclusively for one very special person.</p>
+  <button class="primary" onclick="begin()">LET'S BEGIN ✨</button>
+ </section>
+
+ <section class="card" id="quiz">
+  <div class="progress"><div id="bar"></div></div>
+  <div class="small" id="number">QUESTION 1 OF 6</div>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div class="reaction" id="reaction"></div>
+  <div class="actions">
+   <button class="primary" id="next" disabled onclick="nextQuestion()">NEXT ✨</button>
+  </div>
+ </section>
+
+ <section class="card" id="finish">
+  <div class="big">🎀👑🎀</div>
+  <div class="small">THE QUIZ IS COMPLETE</div>
+  <h2 style="font:600 30px 'Playfair Display';color:#ffe3eb">A little message for you</h2>
+  <div class="letter">
+   So, this was never really about getting every answer right. 😂<br><br>
+   It's about all those little things that make you YOU. Your chocolate cravings, your changing food moods, your Angry Bird mode and that legendary dialogue!<br><br>
+   And remember, you don't have to be anything other than yourself to be special.<br><br>
+   All these little surprises are just a reminder that you are soo soo soo soo special to mee. 🎀<br><br>
+   With all the little nicknames, silly moments and countless wishes... here's to your special day! ❤️
+  </div>
+  <div class="countbox">
+   <div class="small">THE BIG DAY IS GETTING CLOSER</div>
+   <div style="font:26px 'Playfair Display';margin:10px">🎂 28 DECEMBER 2026 🎂</div>
+   <div class="timer" id="birthdayTimer">Loading...</div>
+   <div style="font-size:12px;color:#f3c7da">Until your birthday at midnight ✨</div>
+  </div>
+  <button class="primary" style="margin-top:22px" onclick="grandCelebration()">UNLOCK YOUR CELEBRATION 🎆</button>
+ </section>
+
+ <div class="foot">
+  <a href="../index.html">← Back to Birthday Kingdom</a>
+  <p style="font-size:10px;color:#b99bab">A little universe made of little surprises ✨</p>
+ </div>
+</div>
+
+<div id="celebration">
+ <div>
+  <div style="font-size:65px">🎆👑🎂🎀</div>
+  <div class="small">A ROYAL CELEBRATION</div>
+  <h2 class="glow">YOU ARE SO SPECIAL!</h2>
+  <p>And the countdown to your birthday continues... May your day be filled with chocolates, happiness, laughter and a thousand beautiful moments! ❤️</p>
+  <div class="timer" id="finalTimer">Loading...</div>
+  <div style="font-size:12px;color:#f5c7db">28 DECEMBER • MIDNIGHT ✨</div>
+  <button class="primary" style="margin-top:25px" onclick="document.getElementById('celebration').classList.remove('show')">ONE MORE LOOK 💗</button>
+ </div>
+</div>
+
+<script>
+const questions=[
+ {
+  q:"When it comes to food, what is her rule?",
+  a:[
+   "Pizza is the only answer 🍕",
+   "Chocolate every single time 🍫",
+   "Whatever her mood says that day 😌",
+   "A fixed menu, no changes!"
+  ],
+  correct:2,
+  replies:[
+   "Only pizza? Her mood might disagree! 😂",
+   "Chocolate is a favourite, but not the only choice!",
+   "EXACTLY! Her mood is the real menu manager. 👑",
+   "A fixed menu? Definitely not her style!"
+  ]
+ },
+ {
+  q:"What is one treat she absolutely loves?",
+  a:[
+   "Chocolate 🍫",
+   "Carrots 🥕",
+   "Plain salad 🥗",
+   "Lemon pickle 🍋"
+  ],
+  correct:0,
+  replies:[
+   "YESSS! Chocolate deserves its own royal throne. 🍫",
+   "A healthy guess, but chocolate wins!",
+   "Not quite! The chocolate kingdom wins!",
+   "Sour guess! Think sweeter. 😂"
+  ]
+ },
+ {
+  q:"What happens when her Angry Bird mode gets activated?",
+  a:[
+   "The whole kingdom gets a warning 🐦",
+   "She starts singing",
+   "She becomes a sleepy panda",
+   "She starts telling jokes"
+  ],
+  correct:0,
+  replies:[
+   "BINGO! Everyone has officially been warned. 😂🐦",
+   "Not quite! This is Angry Bird territory.",
+   "Cute theory, but the bird has other plans!",
+   "Jokes? Not during Angry Bird mode!"
+  ]
+ },
+ {
+  q:"Which legendary dialogue belongs in her personal dictionary?",
+  a:[
+   "Kya kar rahe ho?",
+   "Peet denge 😂",
+   "Chalo bhaago",
+   "Mujhe chocolate chahiye"
+  ],
+  correct:1,
+  replies:[
+   "A classic line, but not THE legendary one!",
+   "PEET DENGE! ICONIC. 😂",
+   "Good try, but that's not the signature dialogue!",
+   "Chocolate is definitely part of the story, but not this answer!"
+  ]
+ },
+ {
+  q:"Which nickname does he love saying the MOST?",
+  a:[
+   "Betu 🎀",
+   "Baby 🎀",
+   "Dhannuu 🎀",
+   "Chhoti Hippo 🎀"
+  ],
+  correct:-1,
+  replies:[
+   "WRONGGG! 😂 I love saying ALL FOUR!",
+   "WRONGGG! 😂 I love saying ALL FOUR!",
+   "WRONGGG! 😂 I love saying ALL FOUR!",
+   "WRONGGG! 😂 I love saying ALL FOUR!"
+  ]
+ },
+ {
+  q:"What does she love to do?",
+  a:[
+   "Follow a strict timetable 📚",
+   "Apne marzi ka 😌",
+   "Listen to everyone's instructions 😂",
+   "Do the same thing every day"
+  ],
+  correct:1,
+  replies:[
+   "A timetable? Only if she feels like it! 😂",
+   "BILKUL! APNE MARZI KA! 😌",
+   "Instructions? That's a risky suggestion! 😂",
+   "Same thing every day? Where's the fun in that?"
+  ]
+ }
+];
+
+let current=0,score=0,locked=false;
+
+function begin(){
+ document.getElementById("start").classList.add("hide");
+ document.getElementById("quiz").classList.add("show");
+ showQuestion();
+}
+
+function showQuestion(){
+ locked=false;
+ const q=questions[current];
+ document.getElementById("number").textContent="QUESTION "+(current+1)+" OF "+questions.length;
+ document.getElementById("bar").style.width=(current/questions.length*100)+"%";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("reaction").classList.remove("show");
+ document.getElementById("reaction").textContent="";
+ document.getElementById("next").disabled=true;
+ document.getElementById("next").textContent=current===questions.length-1?"FINISH THE QUIZ 🎀":"NEXT ✨";
+ const box=document.getElementById("options");
+ box.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=answer;
+  btn.onclick=()=>choose(i,btn);
+  box.appendChild(btn);
+ });
+}
+
+function choose(i,btn){
+ if(locked)return;
+ locked=true;
+ const q=questions[current];
+ document.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
+ btn.classList.add("selected");
+ if(i===q.correct)score++;
+ document.getElementById("reaction").textContent=q.replies[i];
+ document.getElementById("reaction").classList.add("show");
+ document.getElementById("next").disabled=false;
+}
+
+function nextQuestion(){
+ if(!locked)return;
+ current++;
+ if(current<questions.length){
+  showQuestion();
+ }else{
+  document.getElementById("quiz").classList.remove("show");
+  document.getElementById("finish").classList.add("show");
+  document.getElementById("bar").style.width="100%";
+  fireworks(35);
+ }
+}
+
+const birthday=new Date("2026-12-27T18:30:00Z").getTime();
+
+function countdown(){
+ const left=Math.max(0,birthday-Date.now());
+ const d=Math.floor(left/86400000);
+ const h=Math.floor(left%86400000/3600000);
+ const m=Math.floor(left%3600000/60000);
+ const s=Math.floor(left%60000/1000);
+ const html=`<span>${d}<small>DAYS</small></span> :
+ <span>${h}<small>HOURS</small></span> :
+ <span>${m}<small>MINUTES</small></span> :
+ <span>${s}<small>SECONDS</small></span>`;
+ document.getElementById("birthdayTimer").innerHTML=html;
+ document.getElementById("finalTimer").innerHTML=html;
+}
+countdown();
+setInterval(countdown,1000);
+
+let audioCtx;
+function sound(){
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const now=audioCtx.currentTime;
+  [523,659,784,1046,1318].forEach((f,i)=>{
+   const o=audioCtx.createOscillator();
+   const g=audioCtx.createGain();
+   o.type="sine";o.frequency.value=f;
+   g.gain.setValueAtTime(.0001,now+i*.13);
+   g.gain.exponentialRampToValueAtTime(.12,now+i*.13+.04);
+   g.gain.exponentialRampToValueAtTime(.0001,now+i*.13+.45);
+   o.connect(g);g.connect(audioCtx.destination);
+   o.start(now+i*.13);o.stop(now+i*.13+.5);
+  });
+ }catch(e){}
+}
+
+function fireworks(count){
+ const symbols=["✨","🎆","🎀","🌟","💗","🎊","⭐"];
+ for(let i=0;i<count;i++){
+  const el=document.createElement("div");
+  el.className="spark";
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.top="-30px";
+  el.style.fontSize=(15+Math.random()*24)+"px";
+  el.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),7500);
+ }
+}
+
+function grandCelebration(){
+ sound();
+ document.getElementById("celebration").classList.add("show");
+ fireworks(100);
+ let bursts=0;
+ const interval=setInterval(()=>{
+  fireworks(30);
+  bursts++;
+  if(bursts>=5)clearInterval(interval);
+ },1100);
+}
+</script>
+</body>
+  </html>
+  
