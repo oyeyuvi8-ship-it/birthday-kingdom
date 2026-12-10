@@ -1,0 +1,877 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Royal Fortune Wheel 👑</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ overflow-x:hidden;
+ text-align:center;
+ font-family:Poppins,sans-serif;
+ color:#765775;
+ background:
+ radial-gradient(circle at 50% 10%,#fffdf7,#f9e4ef 48%,#dfcce9);
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.35;
+ background-image:radial-gradient(#fff 1.5px,transparent 1.5px);
+ background-size:32px 32px;
+}
+
+.wrap{
+ position:relative;
+ z-index:2;
+ max-width:650px;
+ margin:auto;
+ padding:25px 17px 45px;
+}
+
+.tag{
+ font-size:10px;
+ letter-spacing:4px;
+ color:#a581a1;
+ margin:10px 0;
+}
+
+h1{
+ font-family:'Playfair Display',serif;
+ color:#875f85;
+ font-size:clamp(34px,8vw,47px);
+ margin:12px 0 8px;
+}
+
+.subtitle{
+ font-size:13px;
+ line-height:1.9;
+ color:#a17f9c;
+}
+
+.card{
+ background:#fffaf8e9;
+ border:1px solid #ebd2e1;
+ border-radius:24px;
+ padding:23px 17px;
+ margin:22px auto;
+ box-shadow:0 12px 35px #76577519;
+}
+
+.primary{
+ border:0;
+ border-radius:30px;
+ padding:14px 26px;
+ background:linear-gradient(120deg,#98709d,#d49ab9);
+ color:white;
+ font-family:Poppins,sans-serif;
+ font-size:12px;
+ letter-spacing:1px;
+ cursor:pointer;
+ box-shadow:0 7px 20px #98709d44;
+}
+
+.primary:active{transform:scale(.96)}
+
+.hidden{display:none!important}
+
+.door-icon{
+ font-size:60px;
+ animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-10px)}
+}
+
+.wheel-area{
+ position:relative;
+ width:min(82vw,350px);
+ aspect-ratio:1;
+ margin:28px auto 20px;
+}
+
+.wheel-pointer{
+ position:absolute;
+ z-index:5;
+ top:-13px;
+ left:50%;
+ transform:translateX(-50%);
+ width:0;
+ height:0;
+ border-left:17px solid transparent;
+ border-right:17px solid transparent;
+ border-top:35px solid #b88942;
+ filter:drop-shadow(0 3px 3px #65415c55);
+}
+
+.wheel{
+ width:100%;
+ height:100%;
+ border-radius:50%;
+ border:9px solid #d7b16c;
+ box-shadow:
+ 0 0 0 5px #fff4d9,
+ 0 12px 30px #76577555;
+ background:conic-gradient(
+  #e9b9cf 0deg 45deg,
+  #fff0cf 45deg 90deg,
+  #c99bc9 90deg 135deg,
+  #f4d5df 135deg 180deg,
+  #e5c17e 180deg 225deg,
+  #e9b9cf 225deg 270deg,
+  #fff0cf 270deg 315deg,
+  #c99bc9 315deg 360deg
+ );
+ position:relative;
+ overflow:hidden;
+ transition:transform 5s cubic-bezier(.12,.75,.12,1);
+}
+
+.wheel-label{
+ position:absolute;
+ width:50%;
+ height:50%;
+ left:50%;
+ top:50%;
+ transform-origin:0 0;
+ display:flex;
+ justify-content:center;
+ align-items:flex-start;
+ padding-top:19px;
+ color:#795674;
+ font-size:10px;
+ font-weight:600;
+ line-height:1.3;
+}
+
+.wheel-label span{
+ display:block;
+ width:75px;
+ transform:rotate(22.5deg);
+}
+
+.wheel-center{
+ position:absolute;
+ z-index:3;
+ width:67px;
+ height:67px;
+ border-radius:50%;
+ background:radial-gradient(circle,#fff8e8,#d7b16c);
+ border:4px solid white;
+ box-shadow:0 4px 12px #76577555;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:28px;
+}
+
+.result{
+ background:linear-gradient(145deg,#fff8ed,#f4dfed);
+ border:1px solid #e9c8d9;
+ border-radius:20px;
+ padding:22px 15px;
+ margin-top:22px;
+ animation:reveal .7s ease;
+}
+
+@keyframes reveal{
+ from{opacity:0;transform:translateY(15px) scale(.96)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.result-icon{font-size:42px}
+
+.result h2{
+ font-family:'Playfair Display',serif;
+ color:#a16e9b;
+ font-size:24px;
+}
+
+.result p{
+ font-size:13px;
+ line-height:1.9;
+ color:#92748f;
+}
+
+.progress{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ margin:20px 0;
+}
+
+.progress span{
+ width:13px;
+ height:13px;
+ border-radius:50%;
+ background:#e8d6e4;
+ transition:.3s;
+}
+
+.progress span.done{
+ background:#bd8cb6;
+ box-shadow:0 0 10px #bd8cb6;
+}
+
+.small-note{
+ color:#a587a0;
+ font-size:11px;
+ line-height:1.8;
+}
+
+.final-screen{
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(145deg,#fff7e8,#f5d9eb,#e8dafa);
+ border:1px solid #e6c6d9;
+ border-radius:25px;
+ padding:28px 16px;
+ margin:25px auto;
+ animation:reveal 1s ease;
+}
+
+.final-title{
+ font-family:'Great Vibes',cursive;
+ font-size:clamp(38px,10vw,53px);
+ color:#a56c9d;
+}
+
+.count-number{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(34px,9vw,49px);
+ color:#a16c9d;
+ margin:16px 0 5px;
+ text-shadow:0 3px 15px #d8a8d055;
+}
+
+.time-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:7px;
+ margin:20px 0;
+}
+
+.time-box{
+ background:#ffffffb8;
+ border:1px solid #ead0df;
+ border-radius:13px;
+ padding:13px 3px;
+}
+
+.time-box strong{
+ display:block;
+ font-family:'Playfair Display',serif;
+ font-size:23px;
+ color:#946b99;
+}
+
+.time-box small{
+ font-size:9px;
+ letter-spacing:1px;
+ color:#a487a0;
+}
+
+.final-message{
+ font-family:'Playfair Display',serif;
+ font-size:17px;
+ line-height:1.8;
+ color:#966c94;
+ margin:22px 0;
+}
+
+.home{
+ display:inline-block;
+ color:#987a96;
+ text-decoration:none;
+ font-size:12px;
+ margin-top:25px;
+}
+
+footer{
+ color:#b39caf;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:25px;
+}
+
+.confetti{
+ position:fixed;
+ top:-20px;
+ z-index:10;
+ pointer-events:none;
+ animation:fall linear forwards;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+#fireworks{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ pointer-events:none;
+ width:100%;
+ height:100%;
+}
+
+.balloon{
+ position:fixed;
+ bottom:-120px;
+ z-index:1;
+ pointer-events:none;
+ font-size:35px;
+ animation:rise 9s linear forwards;
+}
+
+@keyframes rise{
+ to{transform:translateY(-120vh) rotate(15deg);opacity:0}
+}
+
+.glow{
+ animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+ from{text-shadow:0 0 5px #e6b9d6}
+ to{text-shadow:0 0 22px #d89bcf,0 0 35px #fff}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<main class="wrap">
+
+ <div style="font-size:35px">👑</div>
+ <div class="tag">THE ROYAL BIRTHDAY KINGDOM</div>
+
+ <h1>The Royal Fortune Wheel</h1>
+
+ <div class="subtitle">
+ A little luck, a little magic,<br>
+ and eight surprises waiting to be discovered.
+ </div>
+
+ <!-- ENTRANCE -->
+ <section class="card" id="entrance">
+  <div class="door-icon">🚪</div>
+  <div class="tag">A ROYAL CELEBRATION BEGINS</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#946d91">
+   Welcome to the Royal Palace
+  </h2>
+  <p class="small-note">
+   The gates have opened! Your fortune awaits.<br>
+   Are you ready to discover what the kingdom has prepared?
+  </p>
+  <button class="primary" onclick="enterKingdom()">
+   ENTER THE CELEBRATION ✨
+  </button>
+ </section>
+
+ <!-- GAME -->
+ <section class="card hidden" id="game">
+
+  <div class="tag">SPIN · DISCOVER · UNLOCK</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#946d91">
+   The Magical Fortune Wheel
+  </h2>
+
+  <p class="small-note">
+   Every spin reveals one special surprise.<br>
+   Unlock all eight to discover the grand secret!
+  </p>
+
+  <div class="progress" id="progress">
+   <span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="wheel-area">
+   <div class="wheel-pointer"></div>
+
+   <div class="wheel" id="wheel">
+    <div class="wheel-label" style="transform:rotate(22.5deg)"><span>Sweet<br>Compliment</span></div>
+    <div class="wheel-label" style="transform:rotate(67.5deg)"><span>Royal<br>Wish</span></div>
+    <div class="wheel-label" style="transform:rotate(112.5deg)"><span>Secret<br>Message</span></div>
+    <div class="wheel-label" style="transform:rotate(157.5deg)"><span>Beautiful<br>Memory</span></div>
+    <div class="wheel-label" style="transform:rotate(202.5deg)"><span>Princess<br>Crown</span></div>
+    <div class="wheel-label" style="transform:rotate(247.5deg)"><span>Mystery<br>Gift</span></div>
+    <div class="wheel-label" style="transform:rotate(292.5deg)"><span>Birthday<br>Surprise</span></div>
+    <div class="wheel-label" style="transform:rotate(337.5deg)"><span>Grand<br>Wish</span></div>
+   </div>
+
+   <div class="wheel-center">👑</div>
+  </div>
+
+  <button class="primary" id="spinButton" onclick="spinWheel()">
+   SPIN THE WHEEL 🎡
+  </button>
+
+  <div class="result hidden" id="result">
+   <div class="result-icon" id="resultIcon">💗</div>
+   <h2 id="resultTitle"></h2>
+   <p id="resultText"></p>
+   <button class="primary" id="nextButton" onclick="continueWheel()">
+    NEXT SURPRISE →
+   </button>
+  </div>
+
+  <p class="small-note" id="spinStatus">
+   Eight surprises. Eight chances to discover a little magic.
+  </p>
+ </section>
+
+ <!-- BIRTHDAY GRAND COUNTDOWN -->
+ <section class="final-screen hidden" id="grandFinale">
+
+  <div style="font-size:48px" class="glow">🎂👑🎀</div>
+
+  <div class="tag">THE GRAND ROYAL REVEAL</div>
+
+  <div class="final-title">The Birthday Countdown</div>
+
+  <p class="small-note">
+   All eight fortunes have been revealed.<br>
+   But the kingdom is saving its biggest celebration...
+  </p>
+
+  <div class="count-number glow" id="daysBig">Loading...</div>
+
+  <div class="time-grid">
+   <div class="time-box">
+    <strong id="hours">00</strong>
+    <small>HOURS</small>
+   </div>
+   <div class="time-box">
+    <strong id="minutes">00</strong>
+    <small>MINUTES</small>
+   </div>
+   <div class="time-box">
+    <strong id="seconds">00</strong>
+    <small>SECONDS</small>
+   </div>
+   <div class="time-box">
+    <strong id="daysSmall">00</strong>
+    <small>DAYS</small>
+   </div>
+  </div>
+
+  <div class="final-message">
+   The stars are aligning.<br>
+   The palace is preparing.<br>
+   And someone very special is about to celebrate another beautiful year. 💗
+  </div>
+
+  <div style="font-size:35px">🎈 🦋 🌸 🎁</div>
+
+  <h2 style="font-family:'Playfair Display',serif;color:#a16c9d">
+   28 DECEMBER 2026
+  </h2>
+
+  <p class="small-note">
+   The biggest magic is still waiting.
+  </p>
+ </section>
+
+ <!-- NEXT DOOR COUNTDOWN -->
+ <section class="card" id="nextDoor">
+  <div class="tag">YOUR NEXT ADVENTURE</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#946d91">
+   Door 5 Awaits
+  </h2>
+  <div id="doorCount" style="font-family:'Playfair Display',serif;font-size:23px;color:#a56f9c">
+   Loading...
+  </div>
+  <p class="small-note">
+   Another magical surprise is on its way.
+  </p>
+ </section>
+
+ <a class="home" href="../index.html">← RETURN TO YOUR KINGDOM</a>
+
+ <footer>MADE WITH A LITTLE MAGIC ♡</footer>
+
+</main>
+
+<script>
+/* FORTUNE DATA */
+
+const fortunes=[
+ {
+  title:"A Sweet Compliment",
+  icon:"🌷",
+  text:"Some people bring a little extra brightness wherever they go. Your kindness, your personality and the little things that make you unique deserve to be celebrated."
+ },
+ {
+  title:"A Royal Wish",
+  icon:"👑",
+  text:"May the coming year bring you beautiful memories, unexpected happiness, wonderful opportunities and countless reasons to smile."
+ },
+ {
+  title:"A Secret Message",
+  icon:"💌",
+  text:"Never underestimate the magic of being yourself. The world becomes a little more interesting when you bring your own special sparkle to it."
+ },
+ {
+  title:"A Beautiful Memory",
+  icon:"🌸",
+  text:"Some moments become precious simply because they made us happy. May your life collect thousands of little moments worth remembering."
+ },
+ {
+  title:"The Princess Crown",
+  icon:"✨",
+  text:"A crown is not what makes someone special. It is their courage, kindness, imagination and the way they make ordinary moments memorable."
+ },
+ {
+  title:"A Mystery Gift",
+  icon:"🎁",
+  text:"Your mystery gift is a reminder: you deserve wonderful surprises, new adventures and little moments of happiness throughout the year."
+ },
+ {
+  title:"A Birthday Surprise",
+  icon:"🎂",
+  text:"The birthday excitement is getting closer! A whole new chapter, new memories and a special celebration are waiting just around the corner."
+ },
+ {
+  title:"The Grand Wish",
+  icon:"🦋",
+  text:"May every dream you carry find a beautiful beginning. May your days be full of laughter, your heart full of hope and your future full of possibilities."
+ }
+];
+
+let available=[0,1,2,3,4,5,6,7];
+let completed=[];
+let spinning=false;
+let rotation=0;
+let currentPrize=null;
+
+/* SOUND */
+
+function playTone(freq,duration=.2,volume=.045){
+ try{
+  const c=new(window.AudioContext||window.webkitAudioContext)();
+  const o=c.createOscillator();
+  const g=c.createGain();
+  o.type="sine";
+  o.frequency.value=freq;
+  o.connect(g);
+  g.connect(c.destination);
+  g.gain.setValueAtTime(volume,c.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);
+  o.start();
+  o.stop(c.currentTime+duration);
+  setTimeout(()=>c.close(),duration*1000+100);
+ }catch(e){}
+}
+
+function victoryMelody(){
+ const notes=[523.25,659.25,783.99,1046.5,1318.51];
+ notes.forEach((n,i)=>{
+  setTimeout(()=>playTone(n,.55,.06),i*180);
+ });
+}
+
+/* FIREWORKS CANVAS */
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let particles=[];
+let fireworkActive=false;
+
+function resizeCanvas(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+
+function burst(x,y){
+ const colors=["#ffdf9b","#f6a8cf","#ffffff","#d6a5e8","#ffd166","#ff91b9"];
+
+ for(let i=0;i<65;i++){
+  const angle=Math.random()*Math.PI*2;
+  const speed=1.5+Math.random()*5;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:1,
+   color:colors[Math.floor(Math.random()*colors.length)],
+   size:1.5+Math.random()*2.5
+  });
+ }
+}
+
+function animateFireworks(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ particles.forEach(p=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=.035;
+  p.vx*=.99;
+  p.vy*=.99;
+  p.life-=.014;
+
+  ctx.globalAlpha=Math.max(0,p.life);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fill();
+ });
+
+ particles=particles.filter(p=>p.life>0);
+ ctx.globalAlpha=1;
+
+ if(fireworkActive || particles.length){
+  requestAnimationFrame(animateFireworks);
+ }
+}
+
+function celebration(duration=4500){
+ fireworkActive=true;
+ animateFireworks();
+
+ const start=Date.now();
+
+ const timer=setInterval(()=>{
+  burst(
+   Math.random()*canvas.width,
+   Math.random()*canvas.height*.55
+  );
+
+  if(Date.now()-start>duration){
+   clearInterval(timer);
+   fireworkActive=false;
+  }
+ },330);
+}
+
+/* CONFETTI AND BALLOONS */
+
+function confetti(){
+ const items=["✨","🎉","🌸","💗","🎊","✦","🎀","⭐"];
+
+ for(let i=0;i<65;i++){
+  const el=document.createElement("div");
+  el.className="confetti";
+  el.textContent=items[Math.floor(Math.random()*items.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(12+Math.random()*18)+"px";
+  el.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),7500);
+ }
+}
+
+function balloons(){
+ const items=["🎈","🎈","🎀","🌸","⭐"];
+
+ for(let i=0;i<12;i++){
+  setTimeout(()=>{
+   const b=document.createElement("div");
+   b.className="balloon";
+   b.textContent=items[Math.floor(Math.random()*items.length)];
+   b.style.left=Math.random()*95+"vw";
+   document.body.appendChild(b);
+   setTimeout(()=>b.remove(),9500);
+  },i*350);
+ }
+}
+
+/* OPEN DOOR 4 */
+
+function enterKingdom(){
+ document.getElementById("entrance").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+
+ celebration(5000);
+ confetti();
+ playTone(523,.4);
+ setTimeout(()=>playTone(659,.4),180);
+ setTimeout(()=>playTone(784,.5),360);
+}
+
+/* SPIN WHEEL */
+
+function spinWheel(){
+ if(spinning || available.length===0)return;
+
+ spinning=true;
+ document.getElementById("spinButton").disabled=true;
+ document.getElementById("spinButton").textContent="THE WHEEL IS SPINNING...";
+
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("spinStatus").textContent="Your fortune is being revealed...";
+
+ const chosenPosition=Math.floor(Math.random()*available.length);
+ currentPrize=available[chosenPosition];
+
+ const segmentAngle=45;
+ const centerAngle=currentPrize*segmentAngle+segmentAngle/2;
+
+ // Pointer is at the top (270 degrees).
+ const desired=(360-(centerAngle%360)+270)%360;
+ const extraSpins=5+Math.floor(Math.random()*3);
+
+ rotation+=extraSpins*360+desired;
+ const wheel=document.getElementById("wheel");
+ wheel.style.transform=`rotate(${rotation}deg)`;
+
+ playTone(390,.12,.035);
+
+ let tick=0;
+ const tickTimer=setInterval(()=>{
+  playTone(500+tick*15,.06,.025);
+  tick++;
+  if(tick>14)clearInterval(tickTimer);
+ },300);
+
+ setTimeout(()=>{
+  spinning=false;
+  document.getElementById("spinButton").disabled=false;
+  showFortune(currentPrize);
+ },5100);
+}
+
+function showFortune(index){
+ const prize=fortunes[index];
+
+ available=available.filter(x=>x!==index);
+ completed.push(index);
+
+ document.getElementById("resultIcon").textContent=prize.icon;
+ document.getElementById("resultTitle").textContent=prize.title;
+ document.getElementById("resultText").textContent=prize.text;
+ document.getElementById("result").classList.remove("hidden");
+
+ const dots=document.querySelectorAll("#progress span");
+ dots[completed.length-1].classList.add("done");
+
+ document.getElementById("spinStatus").textContent=
+ completed.length+" of 8 fortunes discovered.";
+
+ document.getElementById("nextButton").textContent=
+ completed.length===8?"UNLOCK THE GRAND COUNTDOWN ✨":"CONTINUE THE ADVENTURE →";
+
+ confetti();
+ playTone(783,.3);
+}
+
+function continueWheel(){
+ document.getElementById("result").classList.add("hidden");
+
+ if(completed.length===8){
+  finishAdventure();
+ }else{
+  document.getElementById("spinButton").textContent="SPIN AGAIN 🎡";
+  document.getElementById("spinStatus").textContent=
+   (8-completed.length)+" surprises are still waiting!";
+ }
+}
+
+/* GRAND FINALE */
+
+function finishAdventure(){
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("nextDoor").classList.add("hidden");
+
+ document.getElementById("grandFinale").classList.remove("hidden");
+
+ celebration(8000);
+ confetti();
+ balloons();
+ victoryMelody();
+
+ document.getElementById("grandFinale").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+}
+
+/* BIRTHDAY COUNTDOWN */
+
+function updateBirthday(){
+ // 28 December 2026 at midnight, India time.
+ const target=new Date("2026-12-27T18:30:00Z").getTime();
+ let diff=target-Date.now();
+
+ if(diff<=0){
+  document.getElementById("daysBig").textContent="IT'S HER DAY! 🎂";
+  document.getElementById("daysSmall").textContent="00";
+  document.getElementById("hours").textContent="00";
+  document.getElementById("minutes").textContent="00";
+  document.getElementById("seconds").textContent="00";
+  return;
+ }
+
+ const days=Math.floor(diff/86400000);
+ diff%=86400000;
+
+ const hours=Math.floor(diff/3600000);
+ diff%=3600000;
+
+ const minutes=Math.floor(diff/60000);
+ const seconds=Math.floor((diff%60000)/1000);
+
+ document.getElementById("daysBig").textContent=days+" DAYS TO GO!";
+ document.getElementById("daysSmall").textContent=String(days).padStart(2,"0");
+ document.getElementById("hours").textContent=String(hours).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+}
+
+/* DOOR 5 COUNTDOWN */
+
+function updateDoorCount(){
+ const target=new Date("2026-12-14T18:30:00Z").getTime();
+ let diff=target-Date.now();
+
+ if(diff<=0){
+  document.getElementById("doorCount").textContent="Door 5 awaits! ✨";
+  return;
+ }
+
+ const d=Math.floor(diff/86400000);
+ diff%=86400000;
+
+ const h=Math.floor(diff/3600000);
+ diff%=3600000;
+
+ const m=Math.floor(diff/60000);
+ const s=Math.floor((diff%60000)/1000);
+
+ document.getElementById("doorCount").textContent=
+  `${d}d ${h}h ${m}m ${s}s`;
+}
+
+setInterval(updateBirthday,1000);
+setInterval(updateDoorCount,1000);
+
+updateBirthday();
+updateDoorCount();
+
+</script>
+
+</body>
+  </html>
+  
