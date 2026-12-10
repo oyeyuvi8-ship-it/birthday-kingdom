@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Surprise 🍬</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ font-family:'Fredoka',sans-serif;color:#71334c;
+ background:linear-gradient(160deg,#fff0f5,#ffe0eb 45%,#fff3d9);
+ text-align:center;
+}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:5}
+.container{position:relative;z-index:2;width:min(94%,540px);margin:auto;padding:25px 12px 45px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(36px,9vw,55px);margin:12px 0;color:#b83268;text-shadow:2px 3px #fff}
+.sub{font-size:16px;line-height:1.6}
+.panel{
+ background:#ffffffd9;border:2px solid #ffc2d7;border-radius:25px;
+ padding:20px;margin:18px 0;box-shadow:0 12px 30px #b84b7020;
+}
+button{
+ border:0;border-radius:30px;padding:13px 22px;
+ background:linear-gradient(135deg,#ec5791,#bd3974);
+ color:white;font:600 16px 'Fredoka';cursor:pointer;
+ box-shadow:0 5px 0 #922952;margin:7px;
+}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #922952}
+.hidden{display:none!important}
+#game{
+ width:100%;height:390px;background:linear-gradient(#fff5fb,#ffe0ed);
+ border:3px solid #f4a8c5;border-radius:22px;position:relative;
+ overflow:hidden;touch-action:none;
+}
+#basket{position:absolute;bottom:15px;left:42%;font-size:48px;transition:left .07s}
+.falling{position:absolute;font-size:29px;user-select:none}
+.stats{display:flex;justify-content:space-around;gap:8px;font-weight:600}
+.stat{background:#fff0f6;padding:10px;border-radius:15px;flex:1}
+.controls{display:flex;justify-content:center;gap:25px}
+.controls button{font-size:25px;width:75px;height:60px;padding:5px}
+#message{font-size:18px;line-height:1.7;min-height:55px}
+#celebrate{font-size:60px;animation:bounce 1s infinite alternate}
+@keyframes bounce{to{transform:translateY(-12px) rotate(5deg)}}
+.countdown{font-size:15px;line-height:1.8;color:#9a4566}
+a{color:#a52d60}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<div class="container">
+ <div style="font-size:35px">🍭 🍬 🧁 🍓</div>
+ <h1>Sweet Surprise!</h1>
+ <p class="sub">Welcome to the sweetest little candy factory in the kingdom. 🎀</p>
+
+ <section class="panel" id="intro">
+  <div style="font-size:65px">🏭🍬🎁</div>
+  <h2>The Candy Catch Challenge</h2>
+  <p class="sub">The candy factory has gone completely magical!</p>
+  <p>Catch <b>15 sweet treats</b> in your basket. Watch out for the sour lemons! 🍋</p>
+  <p>Move your basket left and right. Let's fill the surprise meter!</p>
+  <button onclick="startGame()">ENTER THE CANDY FACTORY 🍬</button>
+ </section>
+
+ <section class="panel hidden" id="gamePanel">
+  <div class="stats">
+   <div class="stat">🍬 Treats<br><span id="score">0</span>/15</div>
+   <div class="stat">⏳ Time<br><span id="time">45</span>s</div>
+   <div class="stat">🍋 Misses<br><span id="miss">0</span>/5</div>
+  </div>
+  <p id="message">Catch the falling treats!</p>
+  <div id="game">
+   <div id="basket">🧺</div>
+  </div>
+  <div class="controls">
+   <button onpointerdown="move(-1)" onpointerup="stopMove()" onpointerleave="stopMove()">⬅️</button>
+   <button onpointerdown="move(1)" onpointerup="stopMove()" onpointerleave="stopMove()">➡️</button>
+  </div>
+  <p class="sub">Use the arrows to move your basket!</p>
+ </section>
+
+ <section class="panel hidden" id="win">
+  <div id="celebrate">🎁</div>
+  <h2>YOU DID IT! 🍬</h2>
+  <p class="sub">The candy factory has officially declared you its sweetest champion!</p>
+  <p id="winText">And now... your surprise is ready.</p>
+  <button onclick="grandCelebration()">UNLEASH THE CELEBRATION 🎆</button>
+ </section>
+
+ <section class="panel hidden" id="final">
+  <div style="font-size:65px">🎆🎇🎉</div>
+  <h2>The Sweetest Surprise!</h2>
+  <p class="sub">
+   Every little treat in this magical factory was collected for one special reason:
+   to remind you that you deserve countless moments of happiness, laughter and magic.
+  </p>
+  <p style="font-size:23px;color:#bd3974">Stay wonderfully YOU! 💗</p>
+  <button onclick="grandCelebration()">MORE FIREWORKS! 🎆</button>
+ </section>
+
+ <section class="panel">
+  <h3>🎂 Birthday Countdown</h3>
+  <div class="countdown" id="birthday">Loading...</div>
+  <hr style="border:0;border-top:1px solid #ffd0e0;margin:16px">
+  <h3>🚪 Next surprise</h3>
+  <div class="countdown" id="next">Loading...</div>
+ </section>
+
+ <p><a href="../index.html">← Back to the Birthday Kingdom</a></p>
+</div>
+
+<script>
+const birthdayDate=new Date("2026-12-27T18:30:00Z").getTime();
+const nextDate=new Date("2026-12-20T18:30:00Z").getTime();
+const $=id=>document.getElementById(id);
+
+function countdown(){
+ const now=Date.now();
+ function fmt(t){
+  let x=Math.max(0,t-now);
+  let d=Math.floor(x/86400000);
+  let h=Math.floor(x%86400000/3600000);
+  let m=Math.floor(x%3600000/60000);
+  let s=Math.floor(x%60000/1000);
+  return `${d}d · ${h}h · ${m}m · ${s}s`;
+ }
+ $("birthday").textContent=fmt(birthdayDate);
+ $("next").textContent=fmt(nextDate);
+}
+countdown();setInterval(countdown,1000);
+
+let score=0,miss=0,time=45,playing=false;
+let basketX=42,items=[],spawnTimer=0,lastTime=0,raf;
+let moveDirection=0,audioCtx=null;
+
+function sound(freq=600,duration=.12,type="sine",volume=.055){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  audioCtx=audioCtx||new AC();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(volume,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  o.connect(g);g.connect(audioCtx.destination);
+  o.start();o.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+function startGame(){
+ $("intro").classList.add("hidden");
+ $("gamePanel").classList.remove("hidden");
+ score=0;miss=0;time=45;items=[];basketX=42;
+ $("score").textContent=score;$("miss").textContent=miss;
+ $("time").textContent=time;$("message").textContent="Catch those delicious treats!";
+ $("basket").style.left=basketX+"%";
+ document.querySelectorAll(".falling").forEach(x=>x.remove());
+ playing=true;lastTime=performance.now();spawnTimer=0;
+ sound(650,.2);
+ requestAnimationFrame(loop);
+}
+function move(dir){moveDirection=dir}
+function stopMove(){moveDirection=0}
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowLeft"||e.key==="a")moveDirection=-1;
+ if(e.key==="ArrowRight"||e.key==="d")moveDirection=1;
+});
+document.addEventListener("keyup",e=>{
+ if(["ArrowLeft","ArrowRight","a","d"].includes(e.key))moveDirection=0;
+});
+
+function spawn(){
+ const good=["🍬","🍭","🍓","🧁","🍩","🍪","🍒","🍫"];
+ const bad=Math.random()<.23;
+ const el=document.createElement("div");
+ el.className="falling";
+ el.textContent=bad?"🍋":good[Math.floor(Math.random()*good.length)];
+ let x=4+Math.random()*88;
+ el.style.left=x+"%";el.style.top="-40px";
+ $("game").appendChild(el);
+ items.push({el,x,y:-40,bad,speed:2.1+Math.random()*1.7});
+}
+function loop(now){
+ if(!playing)return;
+ let dt=Math.min((now-lastTime)/16,2);lastTime=now;
+ basketX+=moveDirection*1.25*dt;
+ basketX=Math.max(0,Math.min(84,basketX));
+ $("basket").style.left=basketX+"%";
+ spawnTimer+=dt;
+ if(spawnTimer>23){spawn();spawnTimer=0}
+ const basketLeft=basketX,basketRight=basketX+16;
+ items=items.filter(item=>{
+  item.y+=item.speed*dt;
+  item.el.style.top=item.y+"px";
+  let caught=item.y>310&&item.y<365&&item.x>basketLeft-5&&item.x<basketRight+5;
+  if(caught){
+   item.el.remove();
+   if(item.bad){
+    miss++;$("miss").textContent=miss;
+    $("message").textContent="Oops! A sour lemon! 🍋";
+    sound(180,.2,"triangle",.04);
+   }else{
+    score++;$("score").textContent=score;
+    $("message").textContent=["Yummy! 🍬","Sweet catch! 🍓","Fantastic! 🧁","Another one! 🍭"][Math.floor(Math.random()*4)];
+    sound(650+score*22,.1);
+   }
+   return false;
+  }
+  if(item.y>400){
+   item.el.remove();
+   return false;
+  }
+  return true;
+ });
+ if(score>=15){finish(true);return}
+ if(miss>=5){finish(false);return}
+ if(now-timerStart>=45000){finish(false);return}
+ time=Math.max(0,45-Math.floor((now-timerStart)/1000));
+ $("time").textContent=time;
+ raf=requestAnimationFrame(loop);
+}
+let timerStart=0;
+const originalStart=startGame;
+startGame=function(){
+ timerStart=performance.now();
+ originalStart();
+};
+
+function finish(won){
+ playing=false;cancelAnimationFrame(raf);
+ $("gamePanel").classList.add("hidden");
+ if(won){
+  $("win").classList.remove("hidden");
+  $("winText").textContent="You collected every sweet surprise! The grand celebration is waiting for you.";
+  sound(880,.3);
+ }else{
+  $("intro").classList.remove("hidden");
+  $("intro").querySelector("h2").textContent="One more sweet try? 🍬";
+  $("intro").querySelector("p.sub").textContent=`You collected ${score} treats. The candy factory believes in you!`;
+ }
+}
+
+function grandCelebration(){
+ $("win").classList.add("hidden");
+ $("final").classList.remove("hidden");
+ fireworks(10000);
+ victoryMusic();
+}
+
+function victoryMusic(){
+ [523,659,784,1047,784,1047,1318].forEach((f,i)=>{
+  setTimeout(()=>sound(f,.32,"sine",.075),i*190);
+ });
+}
+
+const canvas=$("sky"),ctx=canvas.getContext("2d");
+let W,H,rockets=[],particles=[],celebrating=false;
+function resize(){
+ W=canvas.width=innerWidth*devicePixelRatio;
+ H=canvas.height=innerHeight*devicePixelRatio;
+}
+resize();addEventListener("resize",resize);
+
+function launch(){
+ rockets.push({
+  x:Math.random()*W,y:H+10,
+  vx:(Math.random()-.5)*2*devicePixelRatio,
+  vy:-(7+Math.random()*5)*devicePixelRatio,
+  target:H*(.15+Math.random()*.45),
+  hue:Math.random()*360
+ });
+}
+function burst(x,y,hue){
+ for(let i=0;i<85;i++){
+  let a=Math.random()*Math.PI*2;
+  let speed=(1+Math.random()*5)*devicePixelRatio;
+  particles.push({
+   x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
+   life:55+Math.random()*35,max:90,
+   hue:hue+Math.random()*45
+  });
+ }
+}
+function fireworks(duration){
+ celebrating=true;
+ let start=performance.now(),lastLaunch=0;
+ function frame(now){
+  ctx.clearRect(0,0,W,H);
+  if(now-start<duration&&now-lastLaunch>260){
+   launch();if(Math.random()>.45)launch();
+   lastLaunch=now;
+  }
+  rockets=rockets.filter(r=>{
+   r.x+=r.vx;r.y+=r.vy;r.vy+=.045*devicePixelRatio;
+   ctx.beginPath();ctx.arc(r.x,r.y,3*devicePixelRatio,0,Math.PI*2);
+   ctx.fillStyle=`hsl(${r.hue},100%,70%)`;ctx.fill();
+   if(r.vy>=0||r.y<r.target){burst(r.x,r.y,r.hue);return false}
+   return true;
+  });
+  particles=particles.filter(p=>{
+   p.x+=p.vx;p.y+=p.vy;p.vy+=.045*devicePixelRatio;
+   p.vx*=.985;p.life--;
+   ctx.globalAlpha=Math.max(0,p.life/p.max);
+   ctx.beginPath();ctx.arc(p.x,p.y,2.3*devicePixelRatio,0,Math.PI*2);
+   ctx.fillStyle=`hsl(${p.hue},100%,65%)`;ctx.fill();
+   ctx.globalAlpha=1;
+   return p.life>0;
+  });
+  if(now-start<duration||particles.length||rockets.length){
+   requestAnimationFrame(frame);
+  }else{
+   ctx.clearRect(0,0,W,H);celebrating=false;
+  }
+ }
+ requestAnimationFrame(frame);
+}
+</script>
+</body>
+  </html>
+  
