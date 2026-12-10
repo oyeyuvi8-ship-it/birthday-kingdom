@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Magic Mirror 🪞</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ color:#f8efff;text-align:center;
+ font-family:Poppins,sans-serif;
+ background:radial-gradient(ellipse at top,#443078,#17132e 65%,#0b1022);
+}
+.container{width:min(94%,540px);margin:auto;padding:24px 12px 45px;position:relative}
+h1{
+ font-family:Cinzel,serif;font-size:clamp(34px,9vw,49px);
+ color:#f2d9ff;text-shadow:0 0 20px #d6a3ff;margin:12px 0;
+}
+p{line-height:1.75}
+.panel{
+ background:linear-gradient(145deg,#ffffff15,#d9baff0c);
+ border:1px solid #d6b2ff77;border-radius:24px;
+ padding:21px;margin:17px 0;
+ box-shadow:0 10px 35px #0004,inset 0 0 25px #c99cff0b;
+}
+.mirror{
+ width:min(245px,70vw);height:300px;margin:15px auto;
+ border:9px solid #d9b7ff;border-radius:50% 50% 43% 43%;
+ background:radial-gradient(ellipse,#e9d8ff,#8f6cbd 42%,#30244f 75%);
+ box-shadow:0 0 20px #d4aaff,0 0 65px #a45cff88,inset 0 0 35px #fff8;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;position:relative;
+}
+.mirror:before{
+ content:"";position:absolute;inset:13px;border:1px solid #fff9;
+ border-radius:50% 50% 43% 43%;
+}
+.reflection{font-size:65px;filter:drop-shadow(0 0 12px white);animation:float 2s infinite alternate}
+@keyframes float{to{transform:translateY(-9px) scale(1.08)}}
+button{
+ font:600 15px Poppins;border:1px solid #efd8ff;
+ border-radius:30px;padding:13px 19px;margin:6px;
+ color:#2a1742;background:linear-gradient(135deg,#f7dfff,#c9a1f5);
+ box-shadow:0 5px 0 #8061a7;cursor:pointer;
+}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #8061a7}
+.hidden{display:none!important}
+#sequence{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.gem{
+ width:54px;height:58px;border-radius:15px;
+ border:1px solid #e7c9ff;background:#ffffff15;
+ display:grid;place-items:center;font-size:25px;
+}
+.gem button{margin:0;padding:0;width:100%;height:100%;background:transparent;box-shadow:none;color:white;font-size:25px}
+.gem.selected{background:#bd91ed66;box-shadow:0 0 18px #dcb3ff}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices button{margin:0;min-height:75px;font-size:23px}
+#status{min-height:48px;color:#f2d9ff}
+.count{font-size:15px;color:#e2c9ff;line-height:1.9}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;color:#fff;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+#reveal{font-family:Cinzel,serif;color:#ffe2ff;font-size:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="container">
+ <div style="font-size:35px">🌙 ✨ 🪞 ✨</div>
+ <h1>The Magic Mirror</h1>
+ <p>A secret world exists behind this mirror. And today, it has been waiting for YOU.</p>
+
+ <section class="panel" id="intro">
+  <div class="mirror"><div class="reflection">🪞</div></div>
+  <h2>Who is the fairest mystery of them all?</h2>
+  <p>The mirror has hidden a secret birthday message. But first, it needs someone clever enough to awaken its magic.</p>
+  <button onclick="begin()">AWAKEN THE MIRROR ✨</button>
+ </section>
+
+ <section class="panel hidden" id="game">
+  <h2>🔮 The Reflection Code</h2>
+  <p id="instruction">Watch the glowing gems carefully. Then repeat their exact order!</p>
+  <div id="sequence"></div>
+  <div class="choices" id="choices"></div>
+  <p id="status">Get ready...</p>
+  <p class="count">Level <span id="level">1</span> of 4 · Correct reflections: <span id="progress">0</span></p>
+ </section>
+
+ <section class="panel hidden" id="prizes">
+  <div class="mirror"><div class="reflection">👑</div></div>
+  <h2>The Mirror Remembers...</h2>
+  <p id="reveal">The first secret has been unlocked.</p>
+  <button onclick="nextSecret()">REVEAL NEXT SECRET ✨</button>
+ </section>
+
+ <section class="panel hidden" id="finale">
+  <div style="font-size:70px">🌟👑🌟</div>
+  <h2>The Birthday Prophecy</h2>
+  <p id="finalText">The mirror has one final message...</p>
+  <button onclick="mirrorFinale()">UNLOCK THE MIRROR'S FINAL MAGIC</button>
+ </section>
+
+ <section class="panel">
+  <h3>🎂 The Grand Birthday Countdown</h3>
+  <div class="count" id="birthday">Loading...</div>
+  <hr style="border-color:#ffffff22">
+  <h3>🚪 Next door opens in</h3>
+  <div class="count" id="next">Loading...</div>
+ </section>
+ <p><a href="../index.html" style="color:#f0d2ff">← Return to Birthday Kingdom</a></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const birthday=new Date("2026-12-27T18:30:00Z").getTime();
+const nextDoor=new Date("2026-12-21T18:30:00Z").getTime();
+
+function clock(){
+ function fmt(t){
+  let x=Math.max(0,t-Date.now());
+  return `${Math.floor(x/86400000)}d · ${Math.floor(x%86400000/3600000)}h · ${Math.floor(x%3600000/60000)}m · ${Math.floor(x%60000/1000)}s`;
+ }
+ $("birthday").textContent=fmt(birthday);
+ $("next").textContent=fmt(nextDoor);
+}
+clock();setInterval(clock,1000);
+
+let audio;
+function tone(f=600,d=.16){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  audio=audio||new AC();
+  if(audio.state==="suspended")audio.resume();
+  let o=audio.createOscillator(),g=audio.createGain();
+  o.type="sine";o.frequency.value=f;
+  g.gain.setValueAtTime(.06,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
+  o.connect(g);g.connect(audio.destination);
+  o.start();o.stop(audio.currentTime+d);
+ }catch(e){}
+}
+
+const symbols=["💎","🌙","⭐","🦋"];
+let level=0,sequence=[],answer=[],locked=false;
+let secrets=[
+ "SECRET ONE: There is a special kind of magic in making ordinary days feel extraordinary. ✨",
+ "SECRET TWO: The universe has a little extra sparkle reserved for your birthday. 🌟",
+ "SECRET THREE: Your laughter, dreams and happiness deserve a thousand celebrations. 💜",
+ "SECRET FOUR: December 28 is approaching... and the kingdom is preparing something BIG! 👑"
+];
+let secretIndex=0;
+
+function begin(){
+ $("intro").classList.add("hidden");
+ $("game").classList.remove("hidden");
+ startLevel();
+}
+function startLevel(){
+ level++;
+ answer=[];locked=true;
+ $("level").textContent=level;
+ $("progress").textContent=level-1;
+ $("status").textContent="Watch the magical reflection...";
+ $("choices").innerHTML="";
+ $("sequence").innerHTML="";
+ sequence=Array.from({length:level+2},()=>Math.floor(Math.random()*4));
+ sequence.forEach((s,i)=>{
+  let g=document.createElement("div");g.className="gem";g.id="gem"+i;
+  g.textContent="✧";$("sequence").appendChild(g);
+ });
+ let delay=650;
+ sequence.forEach((s,i)=>{
+  setTimeout(()=>{
+   let el=$("gem"+i);
+   if(el){el.textContent=symbols[s];el.classList.add("selected");tone(420+s*150,.2);}
+  },delay*i+500);
+  setTimeout(()=>{
+   let el=$("gem"+i);
+   if(el){el.textContent="✧";el.classList.remove("selected");}
+  },delay*i+1000);
+ });
+ setTimeout(()=>{
+  $("status").textContent="Your turn! Repeat the pattern.";
+  locked=false;
+  showChoices();
+ },delay*sequence.length+1100);
+}
+function showChoices(){
+ symbols.forEach((symbol,i)=>{
+  let b=document.createElement("button");
+  b.textContent=symbol;
+  b.onclick=()=>pick(i);
+  $("choices").appendChild(b);
+ });
+}
+function pick(i){
+ if(locked)return;
+ answer.push(i);tone(550+i*120,.12);
+ if(answer[answer.length-1]!==sequence[answer.length-1]){
+  locked=true;$("status").textContent="The mirror flickered! Try this level again. 💫";
+  tone(180,.3);
+  setTimeout(()=>{
+   answer=[];locked=false;$("status").textContent="Watch again, then repeat!";
+   $("choices").innerHTML="";startLevelSame();
+  },1000);
+  return;
+ }
+ if(answer.length===sequence.length){
+  locked=true;
+  $("status").textContent="PERFECT REFLECTION! ✨";
+  tone(950,.3);
+  if(level===4){
+   setTimeout(showPrizes,900);
+  }else{
+   setTimeout(startLevel,1100);
+  }
+ }
+}
+function startLevelSame(){
+ $("sequence").innerHTML="";
+ sequence.forEach((s,i)=>{
+  let g=document.createElement("div");g.className="gem";g.textContent="✧";g.id="gem"+i;
+  $("sequence").appendChild(g);
+ });
+ let delay=650;
+ sequence.forEach((s,i)=>{
+  setTimeout(()=>{
+   let el=$("gem"+i);
+   if(el){el.textContent=symbols[s];el.classList.add("selected");tone(420+s*150,.2);}
+  },delay*i+500);
+  setTimeout(()=>{
+   let el=$("gem"+i);
+   if(el){el.textContent="✧";el.classList.remove("selected");}
+  },delay*i+1000);
+ });
+ setTimeout(()=>{
+  $("status").textContent="Your turn! Repeat the pattern.";
+  locked=false;showChoices();
+ },delay*sequence.length+1100);
+}
+function showPrizes(){
+ $("game").classList.add("hidden");
+ $("prizes").classList.remove("hidden");
+ $("reveal").textContent=secrets[secretIndex];
+}
+function nextSecret(){
+ secretIndex++;
+ if(secretIndex<secrets.length){
+  $("reveal").textContent=secrets[secretIndex];
+  tone(800+secretIndex*100,.3);
+ }else{
+  $("prizes").classList.add("hidden");
+  $("finale").classList.remove("hidden");
+  $("finalText").textContent="The mirror has seen the future... a birthday filled with surprises, laughter, magical memories and a celebration worthy of a queen. December 28 is getting closer! 🎂👑";
+  tone(1040,.4);
+ }
+}
+function mirrorFinale(){
+ $("finalText").textContent="And the most important reflection of all? YOU are one of a kind. Let the birthday countdown begin! 🎀✨";
+	mirrorFireworks();
+}
+function mirrorFireworks(){
+ const c=document.createElement("canvas");
+ c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20";
+ document.body.appendChild(c);
+ let x=c.getContext("2d");
+ function size(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio}
+ size();addEventListener("resize",size);
+ let W=c.width,H=c.height,parts=[],rockets=[],start=performance.now(),last=0;
+ function launch(){
+  rockets.push({x:Math.random()*W,y:H,vx:(Math.random()-.5)*2,vy:-(8+Math.random()*5)*devicePixelRatio,h:Math.random()*360});
+ }
+ function burst(r){
+  for(let i=0;i<100;i++){
+   let a=Math.random()*Math.PI*2,v=(1+Math.random()*5)*devicePixelRatio;
+   parts.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:70,h:r.h});
+  }
+ }
+ function frame(now){
+  x.clearRect(0,0,W,H);
+  if(now-last>260&&now-start<8500){launch();last=now}
+  rockets=rockets.filter(r=>{
+   r.x+=r.vx;r.y+=r.vy;r.vy+=.06*devicePixelRatio;
+   x.fillStyle=`hsl(${r.h},100%,70%)`;
+   x.beginPath();x.arc(r.x,r.y,4*devicePixelRatio,0,7);x.fill();
+   if(r.vy>0||r.y<H*.4){burst(r);return false}
+   return true;
+  });
+  parts=parts.filter(p=>{
+   p.x+=p.vx;p.y+=p.vy;p.vy+=.05*devicePixelRatio;p.l--;
+   x.globalAlpha=Math.max(0,p.l/70);
+   x.fillStyle=`hsl(${p.h},100%,70%)`;
+   x.beginPath();x.arc(p.x,p.y,3*devicePixelRatio,0,7);x.fill();
+   x.globalAlpha=1;return p.l>0;
+  });
+  if(now-start<8500||parts.length||rockets.length)requestAnimationFrame(frame);
+  else c.remove();
+ }
+ [523,659,784,1047,1318].forEach((f,i)=>setTimeout(()=>tone(f,.35),i*180));
+ requestAnimationFrame(frame);
+}
+
+const starArea=$("stars");
+for(let i=0;i<45;i++){
+ let s=document.createElement("span");s.className="star";s.textContent="✦";
+ s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";
+ s.style.fontSize=(7+Math.random()*13)+"px";s.style.animationDelay=Math.random()*2+"s";
+ starArea.appendChild(s);
+}
+</script>
+</body>
+</html>
