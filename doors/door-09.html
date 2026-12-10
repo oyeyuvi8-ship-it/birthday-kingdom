@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 9 — Glitch Escape</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#54f7ff;--pink:#ff55d8;--purple:#a77aff;--dark:#080817}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:white;font-family:Poppins,sans-serif;
+ background:radial-gradient(ellipse at 50% 0%,#252052 0%,#11112b 45%,#070711 100%);
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+ background-image:linear-gradient(#6b73ff22 1px,transparent 1px),linear-gradient(90deg,#6b73ff22 1px,transparent 1px);
+ background-size:35px 35px;
+ mask-image:linear-gradient(to bottom,black,transparent);
+}
+.scanlines{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.1;
+ background:repeating-linear-gradient(transparent 0 3px,#000 4px 5px)}
+.wrap{width:min(650px,94%);margin:auto;padding:25px 0 45px;position:relative}
+header{text-align:center;margin:10px 0 25px}
+.tag{font:10px Orbitron;letter-spacing:4px;color:var(--cyan)}
+h1{
+ font:800 clamp(33px,8vw,57px) Orbitron,sans-serif;
+ margin:13px 0 7px;color:white;
+ text-shadow:3px 0 var(--pink),-3px 0 #36dfff,0 0 25px #9e5aff88;
+}
+.subtitle{font-size:10px;letter-spacing:3px;color:#b9b8df}
+.panel{
+ border:1px solid #7772df66;border-radius:19px;
+ background:linear-gradient(145deg,#171733eF,#101024f2);
+ box-shadow:0 15px 50px #0007,0 0 25px #7865ff15;
+ padding:23px;
+}
+.screen{text-align:center}
+#gameScreen{display:none}
+.kicker{font:10px Orbitron;letter-spacing:3px;color:var(--pink)}
+.screen h2{font:600 23px Orbitron;margin:13px 0;color:var(--cyan)}
+.screen p{font-size:12px;line-height:1.9;color:#c4c2e1}
+.portal-art{
+ width:155px;height:155px;border-radius:50%;margin:25px auto;
+ display:grid;place-items:center;position:relative;
+ background:radial-gradient(circle,#24204d 0 35%,#a34dff44 36% 48%,#2bdbff33 50% 62%,transparent 65%);
+ animation:portal 3s infinite ease-in-out;
+}
+.portal-art:before,.portal-art:after{
+ content:"";position:absolute;border:2px solid var(--cyan);border-radius:50%;
+ inset:8px;box-shadow:0 0 18px var(--cyan),inset 0 0 15px var(--cyan);
+ animation:spin 8s linear infinite;
+}
+.portal-art:after{inset:20px;border-color:var(--pink);animation-direction:reverse;animation-duration:5s}
+.portal-art span{font-size:53px;z-index:1;filter:drop-shadow(0 0 15px var(--pink))}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes portal{50%{transform:scale(1.07);filter:hue-rotate(35deg)}}
+.btn{
+ border:0;border-radius:9px;padding:14px 22px;
+ background:linear-gradient(100deg,#5cdaef,#a17aff);
+ color:#101025;font:700 11px Orbitron;letter-spacing:1px;
+ cursor:pointer;box-shadow:0 0 20px #5cdaef44;transition:.2s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 28px #a17aff88}
+.hint{font-size:10px;color:#8f91b9;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}
+.stat{
+ padding:11px 5px;text-align:center;border:1px solid #6d67c766;
+ background:#171733;border-radius:10px;
+}
+.stat span{display:block;font:9px Orbitron;color:#a5a1d0;letter-spacing:1px}
+.stat b{display:block;font:600 19px Orbitron;color:var(--cyan);margin-top:6px}
+#maze{
+ display:grid;grid-template-columns:repeat(7,1fr);
+ width:min(100%,390px);aspect-ratio:1;margin:0 auto;
+ gap:4px;padding:9px;border:1px solid #6f6bce66;border-radius:13px;
+ background:#09091b;box-shadow:inset 0 0 25px #000;
+}
+.cell{
+ display:grid;place-items:center;aspect-ratio:1;
+ border-radius:5px;background:#222344;
+ font-size:clamp(13px,4vw,22px);position:relative;
+}
+.wall{background:linear-gradient(145deg,#35345e,#1a1a38);border:1px solid #55518d}
+.floor{background:#11152c;border:1px solid #272a4e}
+.player{background:#143b50;border:1px solid var(--cyan);box-shadow:0 0 12px #44eaff77}
+.key{color:#ffe36a;text-shadow:0 0 12px #ffe36a}
+.exit{color:var(--pink);text-shadow:0 0 12px var(--pink)}
+.controls{
+ width:190px;margin:18px auto 0;display:grid;
+ grid-template-columns:repeat(3,1fr);gap:7px;
+}
+.controls button{
+ height:48px;border:1px solid #7773d9;border-radius:10px;
+ color:var(--cyan);background:#1b1b3b;font-size:20px;cursor:pointer;
+ box-shadow:0 4px 12px #0004;touch-action:manipulation;
+}
+.controls button:active{background:#454078;transform:scale(.94)}
+.controls .empty{visibility:hidden}
+.instructions{font-size:10px;color:#9d9bbf;text-align:center;margin:15px 0 0;line-height:1.8}
+#message{
+ min-height:22px;text-align:center;margin:13px 0 0;
+ color:#f4aaff;font-size:11px;
+}
+#overlay{
+ display:none;position:fixed;inset:0;z-index:30;
+ background:#050510eF;align-items:center;justify-content:center;padding:20px;
+}
+.overlay-card{
+ width:min(420px,100%);text-align:center;padding:28px 22px;
+ border:1px solid var(--cyan);border-radius:18px;
+ background:linear-gradient(145deg,#1d1a42,#101024);
+ box-shadow:0 0 40px #8c5aff44;
+}
+.overlay-card h2{font:700 22px Orbitron;color:var(--cyan)}
+.overlay-card p{font-size:12px;line-height:1.9;color:#d0cce9}
+#victory{display:none;text-align:center}
+.victory-icon{font-size:65px;filter:drop-shadow(0 0 20px var(--cyan));margin:15px}
+.victory-title{font:800 27px Orbitron;color:var(--cyan);text-shadow:0 0 20px #49eaff88}
+.victory-message{font-size:13px;line-height:2;color:#d6d1f0;margin:20px 0}
+.countdown{
+ margin-top:25px;padding:19px 12px;border:1px solid #7772c955;
+ border-radius:14px;background:#111126;text-align:center;
+}
+.countdown h3{font:12px Orbitron;color:#e9b5ff;letter-spacing:1px}
+.timer{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.timebox{min-width:60px;padding:10px 7px;background:#202044;border-radius:8px}
+.timebox b{display:block;font:600 19px Orbitron;color:var(--cyan)}
+.timebox span{font-size:8px;color:#a7a3cb;letter-spacing:1px}
+.next{font-size:10px;color:#b2a9d9;margin-top:13px}
+footer{text-align:center;margin-top:25px}
+footer a{color:#8deaff;text-decoration:none;font-size:10px;letter-spacing:1px}
+.glitch{animation:glitch .3s linear}
+@keyframes glitch{
+ 0%{transform:translate(0)}
+ 20%{transform:translate(-4px,2px)}
+ 40%{transform:translate(4px,-2px)}
+ 60%{transform:translate(-2px,-1px)}
+ 100%{transform:translate(0)}
+}
+@media(max-width:380px){.panel{padding:15px}.stats{gap:5px}.stat b{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+<div class="wrap">
+<header>
+ <div class="tag">BIRTHDAY KINGDOM · LEVEL 09</div>
+ <h1>GLITCH ESCAPE</h1>
+ <div class="subtitle">THE SYSTEM HAS BEEN COMPROMISED</div>
+</header>
+
+<section class="panel screen" id="intro">
+ <div class="kicker">⚠ UNKNOWN DIMENSION DETECTED ⚠</div>
+ <div class="portal-art"><span>🌀</span></div>
+ <h2>YOU ARE TRAPPED.</h2>
+ <p>
+  Something has gone wrong in the birthday universe.<br>
+  Three digital mazes are blocking your way.<br><br>
+  Find the golden key. Reach the portal.<br>
+  Escape all three levels to unlock the secret.
+ </p>
+ <button class="btn" onclick="startGame()">ENTER THE GLITCH WORLD →</button>
+ <div class="hint">USE THE ARROW BUTTONS TO MOVE · 50 SECONDS PER LEVEL</div>
+</section>
+
+<section class="panel" id="gameScreen">
+ <div class="stats">
+  <div class="stat"><span>LEVEL</span><b id="level">01 / 03</b></div>
+  <div class="stat"><span>TIME LEFT</span><b id="time">50</b></div>
+  <div class="stat"><span>KEY</span><b id="keyStatus">NO</b></div>
+ </div>
+ <div id="maze"></div>
+ <div id="message">Find the golden key first!</div>
+ <div class="controls">
+  <button class="empty"> </button>
+  <button onclick="move(0,-1)" aria-label="Up">▲</button>
+  <button class="empty"> </button>
+  <button onclick="move(-1,0)" aria-label="Left">◀</button>
+  <button onclick="move(0,1)" aria-label="Down">▼</button>
+  <button onclick="move(1,0)" aria-label="Right">▶</button>
+ </div>
+ <div class="instructions">
+  COLLECT 🔑 THEN REACH 🌀<br>
+  KEYBOARD ARROW KEYS ALSO WORK
+ </div>
+</section>
+
+<section class="panel screen" id="victory">
+ <div class="kicker">SYSTEM RESTORED · ACCESS GRANTED</div>
+ <div class="victory-icon">💠</div>
+ <div class="victory-title">YOU ESCAPED!</div>
+ <div class="victory-message">
+  You crossed every maze, found every key and made it through the glitch.<br><br>
+  But here's the real secret:<br>
+  <strong style="color:#ff9ce9">Some people make even an ordinary universe feel extraordinary.</strong><br><br>
+  This little adventure is just a reminder that someone is worth celebrating.
+ </div>
+ <div style="font:11px Orbitron;color:#9cefff;letter-spacing:2px">MISSION 09 · COMPLETED</div>
+ <div style="font-size:35px;margin:20px">✨ 🪐 🎀 ✨</div>
+</section>
+
+<section class="countdown">
+ <h3>🎂 COUNTDOWN TO THE BIG DAY</h3>
+ <div class="timer" id="birthdayTimer"></div>
+ <div class="next" id="doorTimer"></div>
+</section>
+<footer><a href="../index.html">← RETURN TO BIRTHDAY KINGDOM</a></footer>
+</div>
+
+<div id="overlay">
+ <div class="overlay-card">
+  <div style="font-size:42px" id="overlayIcon">🔑</div>
+  <h2 id="overlayTitle">KEY ACQUIRED!</h2>
+  <p id="overlayText">The portal is now unlocked.</p>
+  <button class="btn" id="overlayButton" onclick="continueGame()">CONTINUE →</button>
+ </div>
+</div>
+
+<script>
+const levels=[
+ [
+ "#######",
+ "#P....#",
+ "###.#.#",
+ "#...#.#",
+ "#.###.#",
+ "#K...E#",
+ "#######"
+ ],
+ [
+ "#######",
+ "#P....#",
+ "#.#.###",
+ "#.#...#",
+ "#.###.#",
+ "#K...E#",
+ "#######"
+ ],
+ [
+ "#######",
+ "#P#...#",
+ "#.#.#.#",
+ "#...#.#",
+ "###.#.#",
+ "#K...E#",
+ "#######"
+ ]
+];
+
+let levelIndex=0,grid=[],player={x:1,y:1},hasKey=false;
+let seconds=50,timer=null,playing=false,audioCtx=null;
+
+function sound(freq=600,type="sine",duration=.13){
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(.0001,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.10,audioCtx.currentTime+.015);
+  g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);
+  o.connect(g);g.connect(audioCtx.destination);
+  o.start();o.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+
+function startGame(){
+ sound(420,"triangle",.3);
+ document.getElementById("intro").style.display="none";
+ document.getElementById("gameScreen").style.display="block";
+ levelIndex=0;
+ loadLevel();
+}
+
+function loadLevel(){
+ clearInterval(timer);
+ grid=levels[levelIndex].map(row=>row.split(""));
+ player={x:1,y:1};
+ hasKey=false;seconds=50;playing=true;
+ document.getElementById("level").textContent="0"+(levelIndex+1)+" / 03";
+ document.getElementById("keyStatus").textContent="NO";
+ document.getElementById("time").textContent=seconds;
+ document.getElementById("message").textContent="Find the golden key first!";
+ drawMaze();
+ timer=setInterval(()=>{
+  if(!playing)return;
+  seconds--;
+  document.getElementById("time").textContent=seconds;
+  if(seconds<=10) sound(260,"square",.06);
+  if(seconds<=0)timeUp();
+ },1000);
+}
+
+function drawMaze(){
+ const maze=document.getElementById("maze");
+ maze.innerHTML="";
+ for(let y=0;y<7;y++){
+  for(let x=0;x<7;x++){
+   const cell=document.createElement("div");
+   const value=grid[y][x];
+   cell.className="cell "+(value==="#"?"wall":"floor");
+   if(x===player.x&&y===player.y){
+    cell.className+=" player";cell.textContent="🛸";
+   }else if(value==="K"&&!hasKey){
+    cell.innerHTML='<span class="key">🔑</span>';
+   }else if(value==="E"){
+    cell.innerHTML='<span class="exit">🌀</span>';
+   }
+   maze.appendChild(cell);
+  }
+ }
+}
+
+function move(dx,dy){
+ if(!playing)return;
+ const nx=player.x+dx,ny=player.y+dy;
+ if(ny<0||ny>=7||nx<0||nx>=7)return;
+ if(grid[ny][nx]==="#"){
+  sound(120,"square",.07);
+  document.getElementById("message").textContent="BLOCKED! Find another path.";
+  return;
+ }
+ player={x:nx,y:ny};
+ if(grid[ny][nx]==="K"&&!hasKey){
+  hasKey=true;
+  document.getElementById("keyStatus").textContent="YES!";
+  document.getElementById("message").textContent="KEY FOUND! Now find the portal!";
+  sound(880,"sine",.25);
+  document.getElementById("gameScreen").classList.add("glitch");
+  setTimeout(()=>document.getElementById("gameScreen").classList.remove("glitch"),300);
+ }
+ if(grid[ny][nx]==="E"){
+  if(hasKey){completeLevel();return;}
+  document.getElementById("message").textContent="PORTAL LOCKED! Find the key first.";
+  sound(180,"square",.12);
+ }
+ drawMaze();
+}
+document.addEventListener("keydown",e=>{
+ const keys={
+  ArrowUp:[0,-1],ArrowDown:[0,1],
+  ArrowLeft:[-1,0],ArrowRight:[1,0],
+  w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]
+ };
+ if(keys[e.key]){
+  e.preventDefault();
+  move(...keys[e.key]);
+ }
+});
+
+function showOverlay(icon,title,text,button){
+ document.getElementById("overlayIcon").textContent=icon;
+ document.getElementById("overlayTitle").textContent=title;
+ document.getElementById("overlayText").textContent=text;
+ document.getElementById("overlayButton").textContent=button;
+ document.getElementById("overlay").style.display="flex";
+}
+function completeLevel(){
+ playing=false;clearInterval(timer);
+ sound(900,"sine",.35);
+ if(levelIndex<2){
+  showOverlay("🌀","LEVEL "+(levelIndex+1)+" CLEARED!","Portal unlocked. One more maze stands between you and freedom.","NEXT LEVEL →");
+ }else{
+  showOverlay("💠","ALL LEVELS CLEARED!","You have escaped the glitch world. Your final surprise is ready.","UNLOCK MY SURPRISE ✨");
+  document.getElementById("overlayButton").onclick=finishGame;
+ }
+}
+function continueGame(){
+ document.getElementById("overlay").style.display="none";
+ levelIndex++;
+ loadLevel();
+}
+function finishGame(){
+ document.getElementById("overlay").style.display="none";
+ document.getElementById("gameScreen").style.display="none";
+ document.getElementById("victory").style.display="block";
+ sound(523,"sine",.5);
+ setTimeout(()=>sound(659,"sine",.5),180);
+ setTimeout(()=>sound(784,"sine",.7),360);
+ fireworks();
+}
+function timeUp(){
+ playing=false;clearInterval(timer);
+ showOverlay("⏳","TIME'S UP!","The glitch caught you. Don't worry — you can try this level again.","RETRY LEVEL ↻");
+ document.getElementById("overlayButton").onclick=()=>{
+  document.getElementById("overlay").style.display="none";
+  loadLevel();
+  document.getElementById("overlayButton").onclick=continueGame;
+ };
+}
+
+function fireworks(){
+ const symbols=["✦","✧","✷","💠","✨"];
+ for(let i=0;i<65;i++){
+  const p=document.createElement("span");
+  p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  p.style.cssText=`position:fixed;z-index:40;pointer-events:none;left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${12+Math.random()*22}px;color:${["#54f7ff","#ff55d8","#d2a0ff"][i%3]};animation:burst ${1.5+Math.random()*2}s ease-out forwards`;
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),4000);
+ }
+}
+const style=document.createElement("style");
+style.textContent="@keyframes burst{0%{transform:scale(.2) rotate(0);opacity:1}100%{transform:translateY(-100px) scale(1.8) rotate(240deg);opacity:0}}";
+document.head.appendChild(style);
+
+function updateTimer(target,id){
+ const el=document.getElementById(id);
+ const diff=target-Date.now();
+ if(diff<=0){el.innerHTML="<b>IT'S TIME! ♡</b>";return}
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor(diff%86400000/3600000);
+ const m=Math.floor(diff%3600000/60000);
+ const s=Math.floor(diff%60000/1000);
+ el.innerHTML=`
+ <div class="timebox"><b>${d}</b><span>DAYS</span></div>
+ <div class="timebox"><b>${h}</b><span>HOURS</span></div>
+ <div class="timebox"><b>${m}</b><span>MINUTES</span></div>
+ <div class="timebox"><b>${s}</b><span>SECONDS</span></div>`;
+}
+function updateAll(){
+ updateTimer(new Date("2026-12-27T18:30:00Z"),"birthdayTimer");
+ updateTimer(new Date("2026-12-19T18:30:00Z"),"doorTimer");
+}
+updateAll();
+setInterval(updateAll,1000);
+document.getElementById("doorTimer").textContent="DAY 10 OPENS IN:";
+</script>
+</body>
+  </html>
+  
