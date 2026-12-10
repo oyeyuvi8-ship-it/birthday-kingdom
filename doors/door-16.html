@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Infinity Ballroom 👑</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--gold:#f0d39c;--pink:#f4c9d9;--cream:#fff4e5}
+body{margin:0;background:#100e24;color:var(--cream);font-family:Poppins,sans-serif;overflow-x:hidden}
+button{font-family:inherit}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;background:#fff5d8;border-radius:50%;box-shadow:0 0 8px #fff;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+.page{width:min(94%,540px);margin:auto;position:relative;padding:24px 0 45px;text-align:center}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);margin:8px 0 12px}
+h1{font:600 clamp(31px,8vw,46px) 'Playfair Display',serif;margin:0;color:#fff1d8}
+.sub{font-size:12px;line-height:1.9;color:#d8c7db;margin:12px auto 22px}
+#entrance{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.gate{height:240px;width:min(86%,330px);position:relative;margin:25px auto 30px;perspective:800px}
+.arch{position:absolute;inset:0;border:8px solid #c99b60;border-bottom:0;border-radius:170px 170px 0 0;box-shadow:0 0 35px #d7ad6a66,inset 0 0 20px #fff2}
+.door{position:absolute;bottom:0;width:49%;height:88%;background:linear-gradient(100deg,#6c294c,#a14c69 45%,#55223f);border:3px solid #e2bf80;transform-origin:left;transition:transform 2s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 0 30px #260f2b}
+.door.right{right:0;transform-origin:right}
+.door.left{left:0}
+.door.left:after,.door.right:after{content:"";position:absolute;inset:12px;border:1px solid #e9c98c;border-radius:90px 90px 0 0}
+.gate.open .door.left{transform:rotateY(-110deg)}
+.gate.open .door.right{transform:rotateY(110deg)}
+.knob{position:absolute;right:9px;top:55%;width:9px;height:9px;border-radius:50%;background:#ffe3a5;box-shadow:0 0 12px #ffe3a5}
+.door.left .knob{right:9px}
+.door.right .knob{left:9px}
+.gateglow{position:absolute;inset:20px 30px 0;background:radial-gradient(ellipse,#f4d8a0aa,transparent 70%);opacity:0;transition:opacity 2s}
+.gate.open .gateglow{opacity:1}
+.btn{border:1px solid #f2d6a2;border-radius:35px;padding:15px 24px;background:linear-gradient(135deg,#ffe8bd,#c39158);color:#41243b;font-size:11px;font-weight:600;letter-spacing:1.3px;cursor:pointer;box-shadow:0 8px 30px #08071580}
+.btn:disabled{opacity:.5}
+#ballroom{display:none}
+#ballroom.show{display:block;animation:appear 1.3s both}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.palace{
+ position:relative;height:330px;margin:22px auto 20px;overflow:hidden;
+ border:1px solid #d5b579;border-radius:160px 160px 12px 12px;
+ background:linear-gradient(180deg,#191a3b,#45304e 62%,#9c6178);
+ box-shadow:0 0 40px #e8c38b22,inset 0 0 35px #fff2;
+}
+.moon{position:absolute;top:23px;right:42px;width:48px;height:48px;border-radius:50%;background:#fff0c6;box-shadow:0 0 30px #ffe6ad}
+.window{position:absolute;top:38px;width:78px;height:160px;border:4px solid #c9a66d;border-radius:60px 60px 0 0;background:linear-gradient(#182047,#684e7c);box-shadow:inset 0 0 22px #f5d6a4}
+.window:before{content:"";position:absolute;left:50%;height:100%;border-left:2px solid #d8b779}
+.window:after{content:"";position:absolute;top:50%;width:100%;border-top:2px solid #d8b779}
+.w1{left:25px}.w2{right:25px}
+.chandelier{position:absolute;top:0;left:50%;transform:translateX(-50%);width:140px;height:80px;border-bottom:3px solid #e2c38b}
+.chandelier:before{content:"";position:absolute;left:50%;top:0;height:65px;border-left:2px solid #e2c38b}
+.chandelier:after{content:"✧  ✦  ✧";position:absolute;top:55px;left:50%;transform:translateX(-50%);font-size:22px;color:#ffe7ad;text-shadow:0 0 12px #fff}
+.floor{position:absolute;bottom:-50px;left:-20%;width:140%;height:130px;border-radius:50%;background:radial-gradient(ellipse,#f1d6a3aa,#8b567a 45%,transparent 72%);border-top:2px solid #f5d8a2}
+.stair{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:180px;height:105px;background:linear-gradient(180deg,#e6c18a,#94627b);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);filter:drop-shadow(0 0 12px #ffe0a0)}
+.throne{position:absolute;bottom:91px;left:50%;transform:translateX(-50%);font-size:57px;filter:drop-shadow(0 0 12px #ffdf9d)}
+.ballroom-title{font:600 24px 'Playfair Display',serif;color:#f6dfb5;margin:24px 0 7px}
+.ballroom-note{font-size:11px;color:#d7c5dc;line-height:1.8}
+.objects{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.object{padding:15px 5px;border:1px solid #d6b57977;border-radius:14px;background:linear-gradient(145deg,#ffffff16,#ffffff05);color:#fff0d8;cursor:pointer;transition:.25s}
+.object:active{transform:scale(.94)}
+.object span{font-size:31px;display:block;margin-bottom:7px}
+.object strong{font:600 13px 'Playfair Display',serif}
+.object small{display:block;font-size:9px;color:#d5c0d9;margin-top:5px}
+.object.done{background:linear-gradient(135deg,#a67a58,#72445f);border-color:#f4d99e}
+.message{display:none;margin:15px auto;padding:19px 17px;background:linear-gradient(145deg,#fff1d9,#e8cfb5);color:#603a50;border-radius:12px;font:20px/1.6 'Cormorant Garamond',serif;text-align:left}
+.message.show{display:block;animation:appear .6s both}
+.progress{height:5px;background:#ffffff25;border-radius:9px;margin:12px 0;overflow:hidden}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#d5a66e,#fff0c2);transition:.6s}
+#secretDoor{display:none;margin:25px auto;padding:25px 15px;border:1px solid #e1c18b;border-radius:15px;background:linear-gradient(145deg,#fff0d6,#e8d0b3);color:#563449}
+#secretDoor.show{display:block;animation:appear 1s both}
+.secretIcon{font-size:55px;filter:drop-shadow(0 0 15px #e4b76f)}
+#secretDoor h2{font:600 25px 'Playfair Display',serif}
+#secretDoor p{font:19px/1.6 'Cormorant Garamond',serif}
+#finale{display:none;margin:22px auto;padding:26px 17px;border:1px solid #e4c48d;border-radius:17px;background:linear-gradient(145deg,#fff1d9,#e7ceb2);color:#56344a}
+#finale.show{display:block;animation:appear 1.2s both}
+#finale h2{font:600 29px 'Playfair Display',serif;margin:0 0 13px}
+#finale p{font:20px/1.7 'Cormorant Garamond',serif}
+#finale .big{font-size:40px}
+.timerbox{margin:23px auto 12px;padding:17px 10px;border:1px solid #a88a70;border-radius:12px;background:#ffffff0a}
+.timerlabel{font-size:10px;letter-spacing:2px;color:#e4c68e;margin-bottom:10px}
+.timer{font:600 19px 'Playfair Display',serif;color:#fff1d8}
+.timerbox small{display:block;font-size:10px;color:#cbb8d2;margin-top:8px}
+.back{display:inline-block;margin-top:24px;color:#e9d4b4;text-decoration:none;font-size:11px;border-bottom:1px solid #c9a66e;padding-bottom:4px}
+.footer{font-size:10px;color:#bcaac5;margin-top:20px}
+.particle{position:fixed;top:-30px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:360px){.objects{gap:6px}.object{padding:12px 2px}.object span{font-size:27px}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div class="page">
+ <div class="eyebrow">THE SIXTEENTH ROYAL SURPRISE</div>
+ <h1>The Infinity Ballroom</h1>
+ <p class="sub">Tonight, the palace has opened its doors.<br>And this evening has been prepared for one very special guest.</p>
+
+ <section id="entrance">
+  <div class="gate" id="gate">
+   <div class="arch"></div>
+   <div class="gateglow"></div>
+   <div class="door left"><span class="knob"></span></div>
+   <div class="door right"><span class="knob"></span></div>
+  </div>
+  <button class="btn" id="enterBtn" onclick="enterPalace()">ENTER THE ROYAL BALLROOM ✨</button>
+  <p class="sub">A little magic is waiting on the other side.</p>
+ </section>
+
+ <section id="ballroom">
+  <div class="palace">
+   <div class="moon"></div>
+   <div class="window w1"></div><div class="window w2"></div>
+   <div class="chandelier"></div>
+   <div class="throne">♛</div>
+   <div class="stair"></div><div class="floor"></div>
+  </div>
+  <div class="ballroom-title">Welcome to your ballroom.</div>
+  <p class="ballroom-note">The chandeliers are glowing. The stars are watching.<br>Six little wonders have been hidden around this palace.</p>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="count">0 / 6 magical moments discovered</div>
+
+  <div class="objects">
+   <button class="object" onclick="discover(0,this)"><span>🕯️</span><strong>The Light</strong><small>A little reminder</small></button>
+   <button class="object" onclick="discover(1,this)"><span>🌹</span><strong>The Rose</strong><small>A lovely thought</small></button>
+   <button class="object" onclick="discover(2,this)"><span>🌙</span><strong>The Moon</strong><small>A wish for you</small></button>
+   <button class="object" onclick="discover(3,this)"><span>🎼</span><strong>The Melody</strong><small>A little magic</small></button>
+   <button class="object" onclick="discover(4,this)"><span>🦋</span><strong>The Butterfly</strong><small>A new beginning</small></button>
+   <button class="object" onclick="discover(5,this)"><span>💫</span><strong>The Star</strong><small>The final sparkle</small></button>
+  </div>
+  <div class="message" id="message"><b id="messageTitle"></b><div id="messageText"></div></div>
+ </section>
+
+ <section id="secretDoor">
+  <div class="secretIcon">🚪</div>
+  <h2>A Secret Door Has Appeared!</h2>
+  <p>Behind the ballroom throne, a door has appeared that wasn't there before.</p>
+  <p>It opens only for someone who has discovered all six magical moments.</p>
+  <button class="btn" onclick="openSecret()">UNLOCK THE SECRET ROOM 👑</button>
+ </section>
+
+ <section id="finale">
+  <div class="big">👑 ✨ 🌹</div>
+  <h2>A Royal Message</h2>
+  <p>Out of all the beautiful things in this ballroom, the most special thing is not the chandeliers, the stars, or the palace.</p>
+  <p><b>It's the person this entire little world was made to celebrate.</b></p>
+  <p>May you always find reasons to smile. May your dreams grow bigger, your days become brighter, and your life be filled with memories that make you happy.</p>
+  <p>This ballroom, these little surprises, and every single door were made for one simple reason:</p>
+  <p><b>To remind you that you are so, so, so special. 💗</b></p>
+  <div class="big">💗 ✨ 💗</div>
+  <p>And now... one last door remains before your birthday kingdom reaches its grandest chapter.</p>
+  <p><b>Tomorrow, the final door awaits. 🎀</b></p>
+ </section>
+
+ <div class="timerbox">
+  <div class="timerlabel">THE GRAND BIRTHDAY COUNTDOWN</div>
+  <div class="timer" id="birthdayTimer">Loading...</div>
+  <small>December 28 • Midnight</small>
+ </div>
+ <div class="timerbox">
+  <div class="timerlabel">THE FINAL DOOR OPENS IN</div>
+  <div class="timer" id="nextTimer">Loading...</div>
+  <small>Door 17 — The final chapter 👑</small>
+ </div>
+ <a class="back" href="../index.html">← RETURN TO THE KINGDOM</a>
+ <div class="footer">A PALACE BUILT OF LITTLE MOMENTS & A LOT OF HEART ♡</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const words=[
+ ["THE LIGHT 🕯️","Even on days when the world feels a little dim, never forget that you carry your own little brightness. You deserve to be surrounded by warmth, kindness and happiness."],
+ ["THE ROSE 🌹","A rose doesn't hurry to bloom. You too can grow at your own pace. There is no race, no deadline for becoming the person you dream of being."],
+ ["THE MOON 🌙","May your quiet wishes find their way to the stars. May the things you hope for become beautiful parts of your story."],
+ ["THE MELODY 🎼","Your laughter, your expressions, your little ways of doing things — all these make your presence wonderfully unique. Never lose that."],
+ ["THE BUTTERFLY 🦋","Every new chapter is a chance to discover something wonderful. Keep exploring, learning, dreaming and becoming."],
+ ["THE STAR 💫","One final reminder: you matter. Your happiness matters. Your dreams matter. And you deserve so many beautiful things."]
+];
+
+let found=[false,false,false,false,false,false];
+let secretOpened=false;
+
+function enterPalace(){
+ $("enterBtn").disabled=true;
+ $("enterBtn").textContent="THE PALACE IS OPENING...";
+ $("gate").classList.add("open");
+ sound([392,523,659,784,1046]);
+ celebrate(45);
+ setTimeout(()=>{
+  $("entrance").style.display="none";
+  $("ballroom").classList.add("show");
+  $("ballroom").scrollIntoView({behavior:"smooth"});
+ },2100);
+}
+
+function discover(i,button){
+ if(found[i])return;
+ found[i]=true;
+ button.classList.add("done");
+ button.innerHTML="<span>✨</span><strong>Discovered</strong><small>Moment unlocked</small>";
+ $("messageTitle").textContent=words[i][0];
+ $("messageText").textContent=words[i][1];
+ $("message").classList.remove("show");
+ void $("message").offsetWidth;
+ $("message").classList.add("show");
+ const n=found.filter(Boolean).length;
+ $("bar").style.width=(n/6*100)+"%";
+ $("count").textContent=n+" / 6 magical moments discovered";
+ sound([523+i*45,659+i*45,784+i*45]);
+ if(n===6){
+  setTimeout(()=>{
+   $("secretDoor").classList.add("show");
+   celebrate(35);
+  },650);
+ }
+}
+
+function openSecret(){
+ if(secretOpened)return;
+ secretOpened=true;
+ $("secretDoor").innerHTML='<div class="secretIcon">✨</div><h2>The Secret Room Opens...</h2><p>A little more magic is waiting.</p>';
+ sound([392,494,587,784,988,1175]);
+ celebrate(90);
+ setTimeout(()=>{
+  $("finale").classList.add("show");
+  $("secretDoor").style.display="none";
+  $("finale").scrollIntoView({behavior:"smooth",block:"center"});
+  celebrate(100);
+ },1600);
+}
+
+function sound(notes){
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;
+  if(!C)return;
+  const ctx=new C();
+  notes.forEach((f,i)=>{
+   const o=ctx.createOscillator(),g=ctx.createGain();
+   const t=ctx.currentTime+i*.16;
+   o.type="sine";o.frequency.value=f;
+   g.gain.setValueAtTime(.0001,t);
+   g.gain.exponentialRampToValueAtTime(.075,t+.05);
+   g.gain.exponentialRampToValueAtTime(.0001,t+.55);
+   o.connect(g);g.connect(ctx.destination);
+   o.start(t);o.stop(t+.58);
+  });
+  setTimeout(()=>ctx.close(),2500);
+ }catch(e){}
+}
+
+function celebrate(n){
+ const symbols=["✦","✧","♡","❀","✿","✨","💗","👑","⭐","🌹"];
+ for(let i=0;i<n;i++){
+  const p=document.createElement("span");
+  p.className="particle";
+  p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.fontSize=(12+Math.random()*20)+"px";
+  p.style.color=["#f4d49b","#f8d9e5","#fff1d4","#d9b7dc"][Math.floor(Math.random()*4)];
+  p.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),7500);
+ }
+}
+
+function makeStars(){
+ for(let i=0;i<65;i++){
+  const s=document.createElement("span");
+  s.className="star";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*3+"s";
+  s.style.animationDuration=(1.5+Math.random()*2)+"s";
+  $("sky").appendChild(s);
+ }
+}
+makeStars();
+
+function pad(n){return String(n).padStart(2,"0")}
+function countdown(target,id){
+ const left=target-Date.now();
+ if(left<=0){$(id).textContent="00d : 00h : 00m : 00s";return}
+ const d=Math.floor(left/86400000);
+ const h=Math.floor(left%86400000/3600000);
+ const m=Math.floor(left%3600000/60000);
+ const s=Math.floor(left%60000/1000);
+ $(id).textContent=`${pad(d)}d : ${pad(h)}h : ${pad(m)}m : ${pad(s)}s`;
+}
+function timers(){
+ countdown(new Date("2026-12-27T18:30:00Z"),"birthdayTimer");
+ countdown(new Date("2026-12-27T18:30:00Z"),"nextTimer");
+}
+timers();
+setInterval(timers,1000);
+</script>
+</body>
+</html>
