@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cloud Kingdom ☁️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ font-family:'DM Sans',sans-serif;text-align:center;color:#fff;
+ background:linear-gradient(180deg,#171b3d 0%,#53527c 43%,#b7a9c7 76%,#e9d9d5 100%);
+}
+.container{width:min(94%,550px);margin:auto;padding:25px 12px 45px;position:relative;z-index:2}
+h1{
+ font:700 clamp(34px,9vw,49px) Cinzel,serif;
+ color:#fff0d2;text-shadow:0 0 25px #f5d8a3;
+ margin:14px 0;
+}
+h2{font-family:Cinzel,serif;color:#f8e7c8}
+p{line-height:1.8}
+.panel{
+ background:linear-gradient(145deg,#ffffff24,#ffffff0a);
+ border:1px solid #fff4d28c;border-radius:24px;
+ padding:21px;margin:18px 0;
+ box-shadow:0 12px 40px #17132d44,inset 0 0 25px #fff2;
+ backdrop-filter:blur(8px);
+}
+button{
+ border:1px solid #fff0d0;border-radius:30px;
+ background:linear-gradient(135deg,#fff1d1,#d9bd91);
+ color:#473b50;padding:13px 19px;margin:6px;
+ font:700 14px 'DM Sans';letter-spacing:.5px;
+ box-shadow:0 5px 0 #8f7a76;cursor:pointer;
+}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #8f7a76}
+.hidden{display:none!important}
+.heroCloud{font-size:90px;filter:drop-shadow(0 0 25px #fff)}
+#skyGame{
+ height:390px;position:relative;overflow:hidden;
+ border:1px solid #fff5d6;border-radius:20px;
+ background:linear-gradient(#33395e,#8e84a5 65%,#e4cbd0);
+ touch-action:manipulation;
+}
+.starPoint{
+ position:absolute;font-size:29px;cursor:pointer;
+ filter:drop-shadow(0 0 10px #fff0a6);
+ animation:twinkle 1.5s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.35;transform:scale(.7)}}
+.cloudPlayer{
+ position:absolute;font-size:40px;left:10%;bottom:18px;
+ transition:left .12s,top .12s;
+}
+#maze{
+ position:relative;height:330px;
+ background:linear-gradient(135deg,#4e517d,#a9a0c4);
+ border-radius:18px;overflow:hidden;
+ border:1px solid #fff5d6;
+}
+.mazeWall{
+ position:absolute;background:#e8d9ed;
+ border:1px solid #fff;
+ box-shadow:0 0 12px #fff8;border-radius:10px;
+}
+#player{position:absolute;font-size:32px;left:5%;top:82%;transition:left .12s,top .12s}
+#goal{position:absolute;font-size:30px;right:5%;top:5%}
+#key{position:absolute;font-size:28px;left:46%;top:45%}
+.controls{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.controls button{font-size:22px;min-width:65px}
+.progress{height:8px;background:#ffffff33;border-radius:20px;overflow:hidden;margin:15px 0}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#fff0b8,#e5c2ff);transition:width .4s}
+.count{font-size:14px;color:#fff0d2;line-height:1.9}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:10}
+a{color:#fff0d2}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<div class="container">
+ <div style="font-size:34px">☁️ ✧ 🕊️ ✧ ☁️</div>
+ <h1>THE CLOUD KINGDOM</h1>
+ <p>A palace above the clouds. A secret sky. And one extraordinary birthday waiting in the distance.</p>
+
+ <section class="panel" id="intro">
+  <div class="heroCloud">☁️</div>
+  <h2>THE SKY PALACE INVITATION</h2>
+  <p>The Cloud Queen has hidden the royal sky key. Three celestial trials must be completed before the palace reveals its greatest secret.</p>
+  <button onclick="startGame()">ASCEND TO THE CLOUD KINGDOM ✨</button>
+ </section>
+
+ <section class="panel hidden" id="level1">
+  <h2>TRIAL I — THE CONSTELLATION</h2>
+  <p>Connect the six golden stars in the correct order. Tap them from 1 to 6!</p>
+  <div class="progress"><div id="bar" style="height:100%;width:0;background:#ffe9ae"></div></div>
+  <div id="skyGame">
+   <div id="star1" class="starPoint" style="left:10%;top:15%" onclick="starTap(1)">1</div>
+   <div id="star2" class="starPoint" style="left:65%;top:12%" onclick="starTap(2)">2</div>
+   <div id="star3" class="starPoint" style="left:83%;top:39%" onclick="starTap(3)">3</div>
+   <div id="star4" class="starPoint" style="left:54%;top:67%" onclick="starTap(4)">4</div>
+   <div id="star5" class="starPoint" style="left:18%;top:78%" onclick="starTap(5)">5</div>
+   <div id="star6" class="starPoint" style="left:35%;top:38%" onclick="starTap(6)">6</div>
+   <div style="position:absolute;bottom:8px;left:0;right:0;font-size:13px">Follow the stars: 1 → 2 → 3 → 4 → 5 → 6</div>
+  </div>
+  <p id="starMsg">The sky is waiting for your touch.</p>
+ </section>
+
+ <section class="panel hidden" id="level2">
+  <h2>TRIAL II — THE CLOUD MAZE</h2>
+  <p>Find the celestial key and reach the palace gate. Use the arrows below!</p>
+  <div id="maze">
+   <div id="player">☁️</div>
+   <div id="goal">🏰</div>
+   <div id="key">🗝️</div>
+   <div class="mazeWall" style="left:25%;top:0;width:4%;height:55%"></div>
+   <div class="mazeWall" style="left:25%;top:68%;width:4%;height:32%"></div>
+   <div class="mazeWall" style="left:48%;top:22%;width:4%;height:55%"></div>
+   <div class="mazeWall" style="left:70%;top:0;width:4%;height:45%"></div>
+   <div class="mazeWall" style="left:70%;top:60%;width:4%;height:40%"></div>
+   <div class="mazeWall" style="left:25%;top:54%;width:25%;height:4%"></div>
+   <div class="mazeWall" style="left:48%;top:76%;width:26%;height:4%"></div>
+  </div>
+  <p id="mazeMsg">Collect the key first, then find the castle!</p>
+  <div class="controls">
+   <button onclick="move(0,-1)">⬆️</button>
+   <button onclick="move(-1,0)">⬅️</button>
+   <button onclick="move(0,1)">⬇️</button>
+   <button onclick="move(1,0)">➡️</button>
+  </div>
+ </section>
+
+ <section class="panel hidden" id="level3">
+  <h2>TRIAL III — THE SKY PUZZLE</h2>
+  <div style="font-size:65px">🌙 ⭐ ☁️</div>
+  <p>The palace asks you to complete its celestial sequence.</p>
+  <p style="font-size:26px;color:#ffe8ad">🌙 ⭐ 🌙 ⭐ 🌙 ?</p>
+  <p>Which symbol comes next?</p>
+  <div class="controls">
+   <button onclick="puzzle('star')">⭐ STAR</button>
+   <button onclick="puzzle('moon')">🌙 MOON</button>
+   <button onclick="puzzle('cloud')">☁️ CLOUD</button>
+  </div>
+  <p id="puzzleMsg"></p>
+ </section>
+
+ <section class="panel hidden" id="reward">
+  <div class="heroCloud">🏰</div>
+  <h2>THE SKY PALACE IS OPEN!</h2>
+  <div class="progress"><div id="finalBar" style="height:100%;width:100%;background:#ffe9ae"></div></div>
+  <p>You passed all three trials. The royal sky key belongs to you!</p>
+  <button onclick="reveal()">UNLOCK THE CLOUD PALACE 👑</button>
+ </section>
+
+ <section class="panel hidden" id="finale">
+  <div style="font-size:75px">👑 ☁️ 🎆</div>
+  <h2>THE SKY HAS A MESSAGE</h2>
+  <p style="font-size:18px;line-height:1.9">
+   Some people bring sunshine. Some bring colour. And some make the whole sky feel magical just by being themselves.
+  </p>
+  <p style="font:600 21px Cinzel;color:#ffe9b6">
+   THE COUNTDOWN TO THE MOST MAGICAL DAY IS ON! 🎂
+  </p>
+  <button onclick="grandCelebration()">LIGHT UP THE ENTIRE SKY! 🎆</button>
+ </section>
+
+ <section class="panel">
+  <h3>🎂 Birthday Countdown</h3>
+  <div class="count" id="birthday">Loading...</div>
+  <hr style="border-color:#ffffff44">
+  <h3>🚪 Next Door Countdown</h3>
+  <div class="count" id="next">Loading...</div>
+ </section>
+ <p><a href="../index.html">← Back to Birthday Kingdom</a></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const birthday=new Date("2026-12-27T18:30:00Z").getTime();
+const nextDate=new Date("2026-12-23T18:30:00Z").getTime();
+
+function fmt(t){
+ let n=Math.max(0,t-Date.now());
+ return `${Math.floor(n/86400000)}d · ${Math.floor(n%86400000/3600000)}h · ${Math.floor(n%3600000/60000)}m · ${Math.floor(n%60000/1000)}s`;
+}
+function clock(){
+ $("birthday").textContent=fmt(birthday);
+ $("next").textContent=fmt(nextDate);
+}
+clock();setInterval(clock,1000);
+
+let ac;
+function sound(f=650,d=.16,vol=.065,type="sine"){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  ac=ac||new AC();if(ac.state==="suspended")ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(vol,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);
+  o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);
+ }catch(e){}
+}
+function show(id){
+ ["intro","level1","level2","level3","reward","finale"].forEach(x=>$(x).classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function startGame(){sound(600,.3);show("level1")}
+
+let starProgress=0;
+function starTap(n){
+ if(n!==starProgress+1){
+  $("starMsg").textContent="The constellation flickered! Start from star 1 again.";
+  starProgress=0;$("bar").style.width="0%";
+  for(let i=1;i<=6;i++)$("star"+i).style.color="#fff";
+  sound(220,.2);return;
+ }
+ starProgress++;
+ $("star"+n).style.color="#fff0a6";
+ $("bar").style.width=(starProgress/6*100)+"%";
+ $("starMsg").textContent="Beautiful! The constellation is forming... ✨";
+ sound(550+n*110,.2);
+ if(starProgress===6){
+  $("starMsg").textContent="THE CONSTELLATION IS COMPLETE! 🌟";
+  setTimeout(()=>show("level2"),1200);
+ }
+}
+
+let px=8,py=84,hasKey=false;
+const walls=[
+ [25,0,4,55],[25,68,4,32],[48,22,4,55],
+ [70,0,4,45],[70,60,4,40],[25,54,25,4],[48,76,26,4]
+];
+function move(dx,dy){
+ let nx=Math.max(2,Math.min(92,px+dx*5));
+ let ny=Math.max(3,Math.min(88,py+dy*5));
+ let blocked=walls.some(w=>nx+3>w[0]&&nx<w[0]+w[2]&&ny+5>w[1]&&ny<w[1]+w[3]);
+ if(blocked){sound(200,.08);return}
+ px=nx;py=ny;
+ $("player").style.left=px+"%";$("player").style.top=py+"%";
+ if(!hasKey&&px>40&&px<58&&py>38&&py<57){
+  hasKey=true;$("key").style.display="none";
+  $("mazeMsg").textContent="CELESTIAL KEY COLLECTED! Now reach the castle! 🔑";
+  sound(900,.3);
+ }
+ if(hasKey&&px>83&&py<18){
+  $("mazeMsg").textContent="THE PALACE GATE IS OPEN! 🏰";
+  sound(1000,.3);setTimeout(()=>show("level3"),900);
+ }
+}
+function puzzle(v){
+ if(v==="star"){
+  $("puzzleMsg").textContent="PERFECT! The celestial sequence is complete! 🌟";
+  sound(1100,.4);setTimeout(()=>show("reward"),1000);
+ }else{
+  $("puzzleMsg").textContent="Look at the alternating pattern. Try again!";
+  sound(200,.2);
+ }
+}
+function reveal(){
+ show("finale");
+ sound(900,.4);
+}
+function grandCelebration(){
+ show("finale");
+ skyShow(12000);
+ [523,659,784,1047,1318,1568,1760].forEach((f,i)=>setTimeout(()=>sound(f,.35,.075),i*180));
+}
+
+const canvas=$("fireworks"),ctx=canvas.getContext("2d");
+let W,H,rockets=[],particles=[];
+function resize(){
+ W=canvas.width=innerWidth*devicePixelRatio;
+ H=canvas.height=innerHeight*devicePixelRatio;
+}
+resize();addEventListener("resize",resize);
+function skyShow(duration){
+ let start=performance.now(),last=0;
+ function launch(){
+  rockets.push({
+   x:Math.random()*W,y:H,
+   vx:(Math.random()-.5)*2*devicePixelRatio,
+   vy:-(8+Math.random()*5)*devicePixelRatio,
+   h:Math.random()*360
+  });
+ }
+ function burst(r){
+  for(let i=0;i<130;i++){
+   let a=Math.random()*Math.PI*2,v=(1+Math.random()*5)*devicePixelRatio;
+   particles.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:85,h:r.h});
+  }
+ }
+ function frame(now){
+  ctx.clearRect(0,0,W,H);
+  if(now-start<duration&&now-last>230){
+   launch();if(Math.random()>.4)launch();last=now;
+  }
+  rockets=rockets.filter(r=>{
+   r.x+=r.vx;r.y+=r.vy;r.vy+=.055*devicePixelRatio;
+   ctx.fillStyle=`hsl(${r.h},100%,75%)`;
+   ctx.beginPath();ctx.arc(r.x,r.y,3*devicePixelRatio,0,7);ctx.fill();
+   if(r.vy>0||r.y<H*.38){burst(r);return false}
+   return true;
+  });
+  particles=particles.filter(p=>{
+   p.x+=p.vx;p.y+=p.vy;p.vy+=.045*devicePixelRatio;p.l--;
+   ctx.globalAlpha=Math.max(0,p.l/85);
+   ctx.fillStyle=`hsl(${p.h},100%,72%)`;
+   ctx.beginPath();ctx.arc(p.x,p.y,2.8*devicePixelRatio,0,7);ctx.fill();
+   ctx.globalAlpha=1;return p.l>0;
+  });
+  if(now-start<duration||rockets.length||particles.length)requestAnimationFrame(frame);
+  else ctx.clearRect(0,0,W,H);
+ }
+ requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
