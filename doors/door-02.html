@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Secret Treasure 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(circle at 50% 30%,#fff8f5,#f9dce5 55%,#edc2d2);
+ color:#754657;font-family:Poppins,sans-serif;text-align:center;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;
+ background-image:radial-gradient(#fff 1.5px,transparent 1.5px);
+ background-size:34px 34px;
+}
+.wrap{position:relative;z-index:2;max-width:650px;margin:auto;padding:28px 20px 50px}
+.crown{font-size:35px;filter:drop-shadow(0 4px 8px #d9a3b6)}
+.tag{letter-spacing:4px;font-size:10px;color:#ae7589;margin-top:10px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(32px,8vw,49px);margin:12px 0 5px;color:#85475f}
+.sub{font-size:13px;color:#a16f80}
+.stage{
+ margin:34px auto 22px;width:min(100%,370px);height:290px;
+ position:relative;display:flex;align-items:center;justify-content:center;
+}
+.glow{position:absolute;width:260px;height:210px;border-radius:50%;background:#fff5bd;filter:blur(45px);opacity:.8}
+.box{
+ position:relative;width:190px;height:145px;margin-top:75px;
+ background:linear-gradient(120deg,#d98da9,#f3bfd0,#c97999);
+ border-radius:8px 8px 15px 15px;
+ box-shadow:0 20px 35px #a96b823f;
+ cursor:pointer;transition:.5s;
+}
+.box:before{
+ content:"";position:absolute;left:77px;top:0;width:36px;height:100%;
+ background:linear-gradient(90deg,#f6dfaa,#fff1c7,#d5a45a);
+}
+.box:after{
+ content:"";position:absolute;left:0;top:45px;width:100%;height:29px;
+ background:linear-gradient(#f6dfaa,#fff0c8,#d5a45a);
+}
+.lid{
+ position:absolute;z-index:3;width:208px;height:52px;left:-9px;top:-43px;
+ border-radius:9px;background:linear-gradient(110deg,#e5a9bd,#f8d4df,#d68ca6);
+ box-shadow:0 5px 10px #99576d44;
+ transition:transform 1s ease;
+ transform-origin:left bottom;
+}
+.lid:before{content:"";position:absolute;left:86px;top:0;width:36px;height:100%;background:linear-gradient(90deg,#f6dfaa,#fff1c7,#d5a45a)}
+.bow{position:absolute;z-index:5;top:-72px;left:73px;font-size:46px;filter:drop-shadow(0 4px 4px #aa6d8244)}
+.box.open .lid{transform:rotate(-27deg) translate(-10px,-55px)}
+.box.open .bow{transform:translateY(-48px) rotate(-18deg);transition:1s}
+.box.open{transform:translateY(8px)}
+.tap{font-size:12px;letter-spacing:1px;color:#a16f80;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{opacity:.45}}
+button{
+ border:0;border-radius:30px;padding:13px 23px;
+ font-family:Poppins,sans-serif;font-size:12px;letter-spacing:1px;
+ cursor:pointer;transition:.25s;
+}
+.primary{background:linear-gradient(120deg,#a95e7b,#d18ba4);color:white;box-shadow:0 7px 18px #a95e7b44}
+.primary:active{transform:scale(.96)}
+.hidden{display:none!important}
+.panel{
+ background:#fffaf7d9;border:1px solid #efd3d9;border-radius:23px;
+ padding:23px 17px;margin:22px auto;box-shadow:0 12px 35px #9f64751c;
+}
+.panel h2{font-family:'Playfair Display',serif;font-size:24px;margin:0 0 8px}
+.panel p{font-size:13px;line-height:1.8;color:#936879}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.gift{
+ background:linear-gradient(145deg,#fff,#fff0f3);border:1px solid #efd3dc;
+ border-radius:16px;padding:18px 7px;cursor:pointer;transition:.3s;
+ box-shadow:0 5px 12px #a96b8214;
+}
+.gift:active{transform:scale(.95)}
+.gift span{display:block;font-size:30px;margin-bottom:9px}
+.gift b{font-size:11px;color:#995a72}
+.result{font-size:13px;line-height:1.9;color:#855368;min-height:50px;margin-top:15px}
+.secret{font-family:'Great Vibes',cursive;font-size:31px;color:#a55d7b}
+.count{font-family:'Playfair Display',serif;font-size:23px;color:#a55d7b;margin:12px}
+.home{display:inline-block;color:#a16f80;font-size:12px;margin-top:28px;text-decoration:none}
+.petal{position:fixed;top:-20px;z-index:1;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+footer{font-size:10px;letter-spacing:2px;color:#b48a98;margin-top:25px}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <div class="crown">♕</div>
+ <div class="tag">THE ROYAL BIRTHDAY KINGDOM</div>
+ <h1>The Secret Treasure</h1>
+ <div class="sub">A little mystery is waiting just for you...</div>
+
+ <div class="stage">
+  <div class="glow"></div>
+  <div class="box" id="box" onclick="openBox()">
+   <div class="lid"></div>
+   <div class="bow">🎀</div>
+  </div>
+ </div>
+ <div class="tap" id="tap">✦ TAP THE TREASURE BOX ✦</div>
+ <button class="primary" id="openBtn" onclick="openBox()">UNLOCK YOUR MYSTERY</button>
+
+ <section class="panel hidden" id="choose">
+  <div style="font-size:27px">✨ 💗 ✨</div>
+  <h2>Three little treasures</h2>
+  <p>One of these holds a special surprise.<br>Which one is calling your name?</p>
+  <div class="gifts">
+   <div class="gift" onclick="chooseGift(0)"><span>🌷</span><b>THE BLOOM</b></div>
+   <div class="gift" onclick="chooseGift(1)"><span>💌</span><b>THE LETTER</b></div>
+   <div class="gift" onclick="chooseGift(2)"><span>🌙</span><b>THE WISH</b></div>
+  </div>
+  <div class="result" id="result"></div>
+  <button class="primary hidden" id="bonus" onclick="showBonus()">REVEAL ONE MORE SECRET ✨</button>
+ </section>
+
+ <section class="panel hidden" id="bonusPanel">
+  <div style="font-size:32px">👑</div>
+  <div class="secret">A tiny royal secret...</div>
+  <p>Some gifts don't come wrapped in ribbons.<br>Some arrive as little moments that make an ordinary day feel magical.</p>
+  <p>And this kingdom has many more surprises waiting for you. 🎀</p>
+ </section>
+
+ <section class="panel">
+  <div class="tag">THE NEXT MYSTERY OPENS IN</div>
+  <div class="count" id="count">Loading...</div>
+  <p>Another door. Another little adventure.</p>
+ </section>
+
+ <a class="home" href="../index.html">← RETURN TO YOUR KINGDOM</a>
+ <footer>MADE WITH A LITTLE MAGIC ♡</footer>
+</main>
+<script>
+let opened=false,selected=false;
+function sound(freq=650){
+ try{
+  const c=new(window.AudioContext||window.webkitAudioContext)();
+  const o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);
+  o.frequency.value=freq;g.gain.value=.045;
+  o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.3);
+  o.stop(c.currentTime+.3);
+ }catch(e){}
+}
+function petals(){
+ const symbols=["🌸","✨","💗","🌷","✦"];
+ for(let i=0;i<24;i++){
+  let p=document.createElement("div");p.className="petal";
+  p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(3+Math.random()*4)+"s";
+  p.style.fontSize=(12+Math.random()*15)+"px";
+  document.body.appendChild(p);setTimeout(()=>p.remove(),7500);
+ }
+}
+function openBox(){
+ if(opened)return;
+ opened=true;sound(520);
+ document.getElementById("box").classList.add("open");
+ document.getElementById("tap").classList.add("hidden");
+ document.getElementById("openBtn").classList.add("hidden");
+ setTimeout(()=>{
+  document.getElementById("choose").classList.remove("hidden");
+  petals();sound(850);
+ },1000);
+}
+const messages=[
+ "🌷 A little bloom for a beautiful journey. May your days be filled with tiny reasons to smile, unexpected happiness and lovely memories.",
+ "💌 A little letter from this magical kingdom: You deserve kindness, laughter, wonderful surprises and all the good things life can bring.",
+ "🌙 A little wish for you: May every new chapter bring something beautiful, may your dreams keep growing, and may magic find you everywhere."
+];
+function chooseGift(n){
+ if(selected)return;
+ selected=true;sound(700+n*120);
+ document.getElementById("result").innerHTML=messages[n];
+ document.getElementById("bonus").classList.remove("hidden");
+ petals();
+}
+function showBonus(){
+ document.getElementById("bonusPanel").classList.remove("hidden");
+ document.getElementById("bonus").classList.add("hidden");
+ sound(900);petals();
+ document.getElementById("bonusPanel").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function updateCount(){
+ // Door 3 unlocks at midnight IST on 13 December 2026.
+ const target=new Date("2026-12-12T18:30:00Z").getTime();
+ let diff=target-Date.now();
+ if(diff<=0){document.getElementById("count").textContent="The next door awaits! ✨";return;}
+ let d=Math.floor(diff/86400000);diff%=86400000;
+ let h=Math.floor(diff/3600000);diff%=3600000;
+ let m=Math.floor(diff/60000);let s=Math.floor(diff%60000/1000);
+ document.getElementById("count").textContent=`${d}d ${h}h ${m}m ${s}s`;
+}
+setInterval(updateCount,1000);updateCount();
+</script>
+</body>
+</html>
+  
