@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Door 17 — The Final Gate 👑</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f6d78b;--pink:#f4b8ca;--cream:#fff5e8;--night:#100d27;--purple:#30234e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#49335f 0%,#211936 40%,#0d0b20 100%);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f6d78b 1px,transparent 1px);background-size:83px 83px,137px 137px;background-position:0 0,40px 60px;opacity:.22;animation:sky 35s linear infinite}
+@keyframes sky{to{background-position:300px 500px,-200px 300px}}
+*{scrollbar-width:thin}
+.wrap{width:min(720px,92%);margin:auto;padding:28px 0 55px;position:relative;z-index:1}
+.top{text-align:center}
+.eyebrow{font-family:Cinzel,serif;letter-spacing:4px;color:var(--gold);font-size:10px}
+h1{font-family:Cinzel,serif;font-size:clamp(30px,8vw,55px);line-height:1.13;margin:14px 0 8px;background:linear-gradient(100deg,#fff4d5,#f5c9d8,#f6d78b);background-clip:text;color:transparent;text-shadow:0 0 30px #e9b9d655}
+.subtitle{color:#dfcddd;font-size:14px;line-height:1.7;max-width:490px;margin:0 auto}
+.countbox{margin:24px auto 22px;padding:14px 12px;border:1px solid #f6d78b55;border-radius:18px;background:#ffffff09;max-width:430px;box-shadow:0 0 30px #d8a8ed12}
+.countlabel{font-size:10px;letter-spacing:2px;color:var(--gold);font-family:Cinzel,serif}
+#timer{font-family:Cinzel,serif;font-size:clamp(21px,6vw,32px);margin-top:8px;color:#fff0d2;font-variant-numeric:tabular-nums}
+.scene{border:1px solid #f5d58a55;border-radius:25px;background:linear-gradient(145deg,#ffffff12,#ffffff05);padding:23px 18px;margin:22px 0;box-shadow:0 20px 70px #0005;backdrop-filter:blur(12px);position:relative;overflow:hidden}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#ffffff08 48%,transparent 70%);transform:translateX(-120%);animation:shine 7s infinite}
+@keyframes shine{50%,100%{transform:translateX(120%)}}
+.scene>*{position:relative;z-index:1}
+.step{color:var(--gold);font-family:Cinzel,serif;letter-spacing:2px;font-size:10px}
+.scene h2{font-family:Cinzel,serif;font-size:clamp(20px,5vw,27px);margin:9px 0;color:#fff0d2}
+.scene p{font-size:13px;color:#e2d4e6;line-height:1.7}
+.ornament{text-align:center;color:var(--gold);font-size:23px;letter-spacing:8px;margin:12px 0}
+button{font-family:inherit;cursor:pointer;border:0}
+.primary{background:linear-gradient(110deg,#f8d98d,#eab5c8);color:#26172c;padding:14px 22px;border-radius:30px;font-weight:800;letter-spacing:1px;box-shadow:0 8px 25px #e9b8cb30;transition:.2s}
+.primary:active{transform:scale(.96)}
+.primary:disabled{opacity:.35;cursor:not-allowed}
+.secondary{background:#ffffff0d;color:#f8e8d3;border:1px solid #f6d78b66;border-radius:25px;padding:11px 16px;font-weight:700}
+.center{text-align:center}
+.hidden{display:none!important}
+.progress{height:5px;background:#ffffff18;border-radius:10px;overflow:hidden;margin:16px 0 5px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8a9c9,#f7d88b);transition:width .5s}
+.puzzle-status{font-size:12px;color:#f3dba9;min-height:20px;margin:10px 0}
+.mirrorboard{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px auto;max-width:430px}
+.mirror{border:1px solid #f6d78b55;border-radius:17px;background:linear-gradient(145deg,#40365d,#17152e);padding:15px 5px;min-height:112px;color:#fff}
+.mirror .beam{font-size:38px;display:block;color:#f7d98f;text-shadow:0 0 18px #f7d98f88;transition:transform .3s}
+.mirror small{display:block;color:#e9d9c5;font-size:10px;margin-top:8px;letter-spacing:1px}
+.lightpath{height:5px;max-width:430px;margin:12px auto;background:#ffffff16;border-radius:9px;overflow:hidden}
+.lightpath span{display:block;height:100%;width:0;background:linear-gradient(90deg,#fff3b0,#f3a9d3,#fff3b0);box-shadow:0 0 18px #ffe7a0;transition:width 1.4s}
+.symbols{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+.symbol{border:1px solid #f6d78b66;border-radius:13px;padding:12px 15px;background:#ffffff0c;font-family:Cinzel,serif;font-size:22px;color:#ffe6a9}
+.codephrase{font-family:Cinzel,serif;font-size:clamp(19px,5vw,27px);letter-spacing:6px;color:#f8d994;text-align:center;margin:18px 0}
+.answer{width:100%;max-width:360px;background:#130f29;color:white;border:1px solid #f6d78b77;border-radius:13px;padding:15px;font-size:16px;text-align:center;outline:none}
+.answer:focus{box-shadow:0 0 0 3px #f6d78b22}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:390px;margin:20px auto}
+.tile{min-height:105px;border:1px solid #f6d78b66;border-radius:16px;background:linear-gradient(145deg,#49385d,#211a3b);color:#fff0d2;font-family:Cinzel,serif;font-size:30px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;transition:.25s}
+.tile small{font:10px 'DM Sans';letter-spacing:1px;color:#e5c9d4}
+.tile.selected{border:2px solid #ffe49d;box-shadow:0 0 25px #f6d78b55;transform:scale(.97)}
+.tile.correct{background:linear-gradient(145deg,#5c5940,#273b35);border-color:#d9edb0}
+.gate{height:260px;max-width:410px;margin:25px auto 10px;position:relative;perspective:900px}
+.gateframe{position:absolute;inset:0;border:7px solid #d5a75d;border-bottom:0;border-radius:190px 190px 0 0;box-shadow:0 0 35px #eac77c55,inset 0 0 30px #f5d58a22;overflow:hidden}
+.gatedoor{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(110deg,#672d50,#351a3e 70%,#8d4c69);border:2px solid #e5c17a;transition:transform 2s cubic-bezier(.2,.8,.2,1);transform-origin:left}
+.gatedoor.left{left:0;border-radius:180px 0 0 0}
+.gatedoor.right{right:0;transform-origin:right;border-radius:0 180px 0 0}
+.gatedoor.left.open{transform:rotateY(-110deg)}
+.gatedoor.right.open{transform:rotateY(110deg)}
+.gatecenter{position:absolute;inset:35% 0 auto;text-align:center;font-family:Cinzel,serif;color:#f9dfa0;font-size:18px;text-shadow:0 0 20px #ffe7a0}
+.finalmsg{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(23px,6vw,34px);line-height:1.5;color:#ffe8c5;text-align:center}
+.celebrate{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.particle{position:absolute;top:-20px;animation:fall linear forwards;opacity:.95}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:0}}
+.flash{position:fixed;inset:0;background:#fff7d7;z-index:19;pointer-events:none;animation:flash .8s ease-out forwards}
+@keyframes flash{0%{opacity:0}20%{opacity:.7}100%{opacity:0}}
+footer{text-align:center;margin:28px 0;color:#b9a9c6;font-size:11px}
+footer a{color:#f5d58a;text-decoration:none}
+@media(max-width:420px){.scene{padding:20px 14px}.mirror{min-height:100px}.tile{min-height:90px}}
+</style>
+</head>
+<body>
+<div class="celebrate" id="celebrate"></div>
+<main class="wrap">
+<header class="top">
+<div class="eyebrow">THE ROYAL COUNTDOWN • CHAPTER XVII</div>
+<h1>The Final Gate</h1>
+<p class="subtitle">Three trials stand between this little adventure and the most extraordinary day. The kingdom has one last secret to reveal…</p>
+<div class="ornament">✦ ❖ ✦</div>
+</header>
+
+<div class="countbox center">
+<div class="countlabel">TIME UNTIL THE 18TH BIRTHDAY</div>
+<div id="timer">Loading the magic…</div>
+</div>
+
+<section class="scene center" id="intro">
+<div class="step">THE LAST ADVENTURE</div>
+<h2>A message from the kingdom</h2>
+<p>Beyond this gate lies something that has been waiting for you. But the gate has three ancient seals. Each one needs a different kind of magic: light, wit and a little patience.</p>
+<div class="ornament">♛ ✧ ♛</div>
+<button class="primary" onclick="begin()">ENTER THE FINAL ADVENTURE ✨</button>
+</section>
+
+<section class="scene hidden" id="puzzle1">
+<div class="step">TRIAL 01 / THE PRISM CHAMBER</div>
+<h2>Guide the lost light</h2>
+<p>A beam of royal light has lost its way. Turn each mirror until all three reflect the light in the correct direction. The correct pattern is hidden in the chamber's reflection.</p>
+<div class="center" style="font-size:34px;margin:15px">☀️ <span style="color:#f6d78b">━━━━━━</span> 💎</div>
+<div class="mirrorboard">
+<button class="mirror" onclick="turnMirror(0)"><span class="beam" id="m0">／</span><small>MIRROR I · TURN</small></button>
+<button class="mirror" onclick="turnMirror(1)"><span class="beam" id="m1">＼</span><small>MIRROR II · TURN</small></button>
+<button class="mirror" onclick="turnMirror(2)"><span class="beam" id="m2">／</span><small>MIRROR III · TURN</small></button>
+</div>
+<div class="lightpath"><span id="beamline"></span></div>
+<div class="puzzle-status center" id="mirrorStatus">Three mirrors. One perfect path.</div>
+<div class="center"><button class="primary" onclick="checkMirrors()">RELEASE THE LIGHT</button></div>
+</section>
+
+<section class="scene hidden" id="puzzle2">
+<div class="step">TRIAL 02 / THE LANGUAGE OF SECRETS</div>
+<h2>Decode the royal message</h2>
+<p>The old kingdom did not write its final command in ordinary letters. The symbols below each stand for a letter. Use the key to uncover the message.</p>
+<div class="symbols">
+<div class="symbol">☾ = O</div><div class="symbol">✦ = P</div><div class="symbol">◇ = E</div>
+<div class="symbol">♜ = N</div><div class="symbol">♧ = T</div><div class="symbol">♛ = H</div>
+<div class="symbol">❖ = G</div><div class="symbol">♡ = A</div><div class="symbol">☼ = R</div>
+</div>
+<div class="codephrase">☾ ✦ ◇ ♜ &nbsp; ♧ ♛ ◇ &nbsp; ❖ ♡ ♧ ◇</div>
+<p class="center">Enter the decoded command. Spaces matter!</p>
+<div class="center"><input class="answer" id="decode" placeholder="Type the secret command" autocomplete="off" autocapitalize="characters"></div>
+<div class="puzzle-status center" id="decodeStatus">The gate is listening…</div>
+<div class="center"><button class="primary" onclick="checkDecode()">UNLOCK THE WORD ✨</button></div>
+</section>
+
+<section class="scene hidden" id="puzzle3">
+<div class="step">TRIAL 03 / THE BROKEN CREST</div>
+<h2>Restore the royal emblem</h2>
+<p>The final crest has shattered into four pieces. Select two fragments to exchange their places. Put the four symbols in the correct order to restore the emblem.</p>
+<div class="ornament">✧ THE FOUR FRAGMENTS ✧</div>
+<div class="tiles" id="tiles"></div>
+<div class="puzzle-status center" id="tileStatus">Choose two fragments to swap.</div>
+<div class="center"><button class="secondary" onclick="resetTiles()">SHUFFLE AGAIN</button></div>
+</section>
+
+<section class="scene hidden center" id="final">
+<div class="step">ALL THREE SEALS HAVE OPENED</div>
+<h2>The kingdom remembers you</h2>
+<p>You found the light. You decoded the message. You restored the crest.</p>
+<div class="gate">
+<div class="gateframe">
+<div class="gatedoor left" id="leftDoor"></div>
+<div class="gatedoor right" id="rightDoor"></div>
+<div class="gatecenter">THE 18TH ✦</div>
+</div>
+</div>
+<p class="finalmsg">Almost there…</p>
+<p>One more sunrise. One more page. And then, a whole new chapter begins.</p>
+<button class="primary" onclick="openGate()">OPEN THE FINAL GATE 👑</button>
+<div class="hidden" id="lastWords">
+<div class="ornament">✦ ♛ ✦</div>
+<p class="finalmsg">These seventeen little adventures were only the beginning.</p>
+<p>Tomorrow, the kingdom will look different. Find the special eighteenth surprise waiting on the homepage. It has been wrapped with extra care, just for this moment. 🎀</p>
+<p style="color:#f5d58a;font-family:Cinzel,serif;letter-spacing:2px">THE NEXT CHAPTER IS YOURS.</p>
+<div class="countbox">
+<div class="countlabel">THE GRAND DAY ARRIVES IN</div>
+<div id="finalTimer" style="font-family:Cinzel,serif;font-size:24px;margin-top:9px">—</div>
+</div>
+<a href="../index.html" class="primary" style="display:inline-block;text-decoration:none;margin-top:12px">RETURN TO THE KINGDOM</a>
+</div>
+</section>
+
+<footer>Made of little surprises, stardust and a whole lot of care. ✧<br><br><a href="../index.html">← Back to the Birthday Kingdom</a></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const birthday=new Date("2026-12-27T18:30:00Z");
+function pad(n){return String(n).padStart(2,"0")}
+function updateTimer(){
+ let left=Math.max(0,birthday-Date.now());
+ let d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+ let value=`${d}d : ${pad(h)}h : ${pad(m)}m : ${pad(s)}s`;
+ $("timer").textContent=value;$("finalTimer").textContent=value;
+}
+setInterval(updateTimer,1000);updateTimer();
+
+let audio;
+function tone(freq=520,duration=.18,volume=.045,type="sine",delay=0){
+ try{
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+  let o=audio.createOscillator(),g=audio.createGain();
+  o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,audio.currentTime+delay);
+  g.gain.exponentialRampToValueAtTime(volume,audio.currentTime+delay+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+delay+duration);
+  o.connect(g);g.connect(audio.destination);o.start(audio.currentTime+delay);o.stop(audio.currentTime+delay+duration+.04);
+ }catch(e){}
+}
+function chime(){[523,659,784,1046].forEach((n,i)=>tone(n,.34,.04,"sine",i*.12))}
+function show(id){["intro","puzzle1","puzzle2","puzzle3","final"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+function begin(){tone(440,.2);show("puzzle1")}
+let mirrors=[0,1,0];
+const glyph=["／","＼"];
+function renderMirrors(){mirrors.forEach((v,i)=>$("m"+i).textContent=glyph[v])}
+function turnMirror(i){mirrors[i]=1-mirrors[i];renderMirrors();tone(430+mirrors[i]*160,.1,.025)}
+function checkMirrors(){
+ if(mirrors[0]===1&&mirrors[1]===0&&mirrors[2]===1){
+  $("mirrorStatus").textContent="THE LIGHT HAS FOUND ITS WAY! ✨";
+  $("beamline").style.width="100%";chime();
+  setTimeout(()=>{show("puzzle2")},1200);
+ }else{
+  $("mirrorStatus").textContent="The beam is still scattered. Turn the mirrors and try again.";
+  tone(190,.3,.035,"triangle");
+ }
+}
+renderMirrors();
+function checkDecode(){
+ let v=$("decode").value.trim().toUpperCase().replace(/\s+/g," ");
+ if(v==="OPEN THE GATE"){
+  $("decodeStatus").textContent="THE ANCIENT WORD IS CORRECT. THE SECOND SEAL IS OPEN! ✨";
+  chime();setTimeout(()=>{show("puzzle3")},1300);
+ }else{
+  $("decodeStatus").textContent="Not quite. Read the symbol key again, letter by letter.";
+  tone(190,.3,.035,"triangle");
+ }
+}
+$("decode").addEventListener("keydown",e=>{if(e.key==="Enter")checkDecode()});
+
+const correct=["☀️","🌙","🌹","👑"];
+let pieces=[],selected=null;
+function shufflePieces(){
+ pieces=[...correct];
+ for(let i=pieces.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pieces[i],pieces[j]]=[pieces[j],pieces[i]]}
+ if(pieces.every((v,i)=>v===correct[i]))[pieces[0],pieces[1]]=[pieces[1],pieces[0]];
+ selected=null;renderTiles();$("tileStatus").textContent="Choose two fragments to swap.";
+}
+function renderTiles(){
+ $("tiles").innerHTML="";
+ pieces.forEach((p,i)=>{
+  let b=document.createElement("button");b.className="tile"+(selected===i?" selected":"")+(p===correct[i]?" correct":"");
+  b.innerHTML=`<span>${p}</span><small>FRAGMENT ${i+1}</small>`;
+  b.onclick=()=>selectTile(i);$("tiles").appendChild(b);
+ });
+}
+function selectTile(i){
+ if(selected===null){selected=i;renderTiles();$("tileStatus").textContent="Now choose the fragment you want to exchange it with.";tone(500,.1);return}
+ if(selected===i){selected=null;renderTiles();return}
+ [pieces[selected],pieces[i]]=[pieces[i],pieces[selected]];selected=null;renderTiles();tone(600,.12);
+ if(pieces.every((v,n)=>v===correct[n])){
+  $("tileStatus").textContent="THE CREST IS WHOLE AGAIN! THE FINAL SEAL HAS OPENED! 👑";
+  chime();setTimeout(()=>{show("final");burst(70)},1500);
+ }else{$("tileStatus").textContent="The crest is getting closer. Keep restoring the fragments."}
+}
+function resetTiles(){shufflePieces()}
+shufflePieces();
+
+function burst(count=35){
+ const box=$("celebrate"),emojis=["✦","✧","❖","✨","🌸","💫","♛","🎀"];
+ for(let i=0;i<count;i++){
+  let p=document.createElement("span");p.className="particle";p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  p.style.left=Math.random()*100+"%";p.style.animationDuration=(2.2+Math.random()*3)+"s";p.style.fontSize=(12+Math.random()*19)+"px";p.style.color=["#f8d98d","#f4b8ca","#fff1cf","#d9c3ff"][i%4];
+  box.appendChild(p);setTimeout(()=>p.remove(),5600);
+ }
+}
+function openGate(){
+ $("leftDoor").classList.add("open");$("rightDoor").classList.add("open");
+ document.querySelector(".gatecenter").textContent="WELCOME, BIRTHDAY QUEEN";
+ document.querySelector("#final .primary").disabled=true;
+ let f=document.createElement("div");f.className="flash";document.body.appendChild(f);setTimeout(()=>f.remove(),900);
+ chime();burst(100);
+ setTimeout(()=>{$("lastWords").classList.remove("hidden");$("lastWords").scrollIntoView({behavior:"smooth",block:"center"})},1800);
+}
+</script>
+</body>
+</html>
