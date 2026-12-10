@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>The Star Catcher ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ font-family:Poppins,sans-serif;text-align:center;color:#f9e9ff;
+ background:radial-gradient(circle at 50% 10%,#514477,#252448 55%,#17152e);
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:30px 30px;
+}
+.wrap{position:relative;z-index:2;max-width:620px;margin:auto;padding:27px 16px 45px}
+.tag{font-size:10px;letter-spacing:4px;color:#d7b9e9;margin:10px 0}
+h1{font-family:'Playfair Display',serif;font-size:clamp(35px,8vw,49px);color:#f7d9ff;margin:13px 0}
+.subtitle{font-size:13px;line-height:1.9;color:#d4c2e6}
+.card{
+ background:linear-gradient(145deg,#51416fdd,#302b50ee);
+ border:1px solid #a88acb66;border-radius:23px;
+ padding:22px 16px;margin:22px auto;
+ box-shadow:0 12px 35px #100c2b88;
+}
+.primary{
+ border:1px solid #f3d9a5;border-radius:30px;padding:13px 25px;
+ background:linear-gradient(120deg,#ad83c6,#e4b1d7);
+ color:#39284d;font-family:Poppins,sans-serif;font-size:12px;
+ letter-spacing:1px;font-weight:600;cursor:pointer;
+ box-shadow:0 5px 20px #e5b5e655;
+}
+.primary:active{transform:scale(.96)}
+.hidden{display:none!important}
+.door-icon{font-size:65px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.stats{display:flex;justify-content:space-around;gap:8px;margin:15px 0}
+.stat{
+ flex:1;background:#ffffff13;border:1px solid #d9b8ed44;
+ border-radius:13px;padding:11px 4px;
+}
+.stat strong{display:block;font-family:'Playfair Display',serif;font-size:24px;color:#ffe1a9}
+.stat small{font-size:9px;letter-spacing:1px;color:#d9c6e8}
+#gameArea{
+ position:relative;overflow:hidden;height:390px;
+ border:2px solid #d6b5ed88;border-radius:22px;
+ background:
+ radial-gradient(circle at 20% 20%,#ffffff16 1px,transparent 2px),
+ radial-gradient(circle at 70% 45%,#ffffff17 1px,transparent 2px),
+ linear-gradient(180deg,#242044,#41325f);
+ background-size:75px 75px,90px 90px,auto;
+ touch-action:manipulation;
+}
+#gameArea:after{
+ content:"";position:absolute;bottom:0;left:0;right:0;height:65px;
+ background:linear-gradient(transparent,#9c75ba33);
+ pointer-events:none;
+}
+.falling{
+ position:absolute;top:-35px;z-index:3;
+ font-size:29px;cursor:pointer;
+ user-select:none;filter:drop-shadow(0 0 9px #ffe6a8);
+ animation:fall linear forwards;
+}
+@keyframes fall{to{transform:translateY(450px) rotate(150deg);opacity:.5}}
+.player{
+ position:absolute;bottom:14px;left:50%;
+ transform:translateX(-50%);
+ font-size:43px;z-index:4;
+ filter:drop-shadow(0 0 12px #fbd9ff);
+}
+.level{
+ font-family:'Playfair Display',serif;
+ font-size:21px;color:#ffe5ad;
+}
+.feedback{
+ min-height:42px;color:#f5d6ff;font-size:13px;
+ line-height:1.7;margin:13px 0;
+}
+.final{
+ background:linear-gradient(145deg,#51416f,#302746);
+ border:1px solid #f0c8ef77;border-radius:24px;
+ padding:25px 16px;margin:22px auto;
+ animation:reveal 1s ease;
+}
+@keyframes reveal{
+ from{opacity:0;transform:translateY(20px) scale(.96)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.script{font-family:'Great Vibes',cursive;font-size:42px;color:#ffe0b4}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:20px 0}
+.time-box{background:#ffffff16;border:1px solid #e7c6e966;border-radius:13px;padding:12px 3px}
+.time-box strong{display:block;font-family:'Playfair Display',serif;font-size:23px;color:#ffe3aa}
+.time-box small{font-size:9px;color:#e3cce9;letter-spacing:1px}
+#bigDays{font-family:'Playfair Display',serif;font-size:clamp(35px,9vw,48px);color:#ffe3aa;text-shadow:0 0 18px #f3c7ff}
+.home{display:inline-block;color:#d9c3e7;text-decoration:none;font-size:12px;margin-top:25px}
+footer{margin-top:25px;color:#bba5ce;font-size:10px;letter-spacing:2px}
+.spark{
+ position:fixed;top:-20px;pointer-events:none;z-index:10;
+ animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+ <div style="font-size:35px">🌙</div>
+ <div class="tag">THE ROYAL BIRTHDAY KINGDOM</div>
+ <h1>The Star Catcher</h1>
+ <div class="subtitle">
+ The night sky has scattered its magic.<br>
+ Can you catch the stars before they disappear?
+ </div>
+
+ <!-- ENTRANCE -->
+ <section class="card" id="entrance">
+  <div class="door-icon">🌠</div>
+  <div class="tag">A MAGICAL NIGHT ADVENTURE</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#f4d5ff">
+   Welcome, Star Catcher
+  </h2>
+  <p class="subtitle">
+   Ordinary stars are waiting to be collected.<br>
+   Golden stars carry bonus points.<br>
+   And heart stars have a little secret for you.
+  </p>
+  <button class="primary" onclick="startGame()">ENTER THE NIGHT SKY ✨</button>
+ </section>
+
+ <!-- GAME -->
+ <section class="card hidden" id="game">
+  <div class="tag">CATCH THE MAGIC</div>
+  <div class="level" id="levelName">LEVEL 1 · STARDUST BEGINNER</div>
+
+  <div class="stats">
+   <div class="stat"><strong id="score">0</strong><small>SCORE</small></div>
+   <div class="stat"><strong id="target">10</strong><small>TARGET</small></div>
+   <div class="stat"><strong id="time">45</strong><small>SECONDS</small></div>
+  </div>
+
+  <div id="gameArea">
+   <div class="player" id="player">🧺</div>
+  </div>
+
+  <div class="feedback" id="feedback">Tap the falling stars to catch them!</div>
+  <button class="primary" id="startLevel" onclick="beginLevel()">START LEVEL ✨</button>
+ </section>
+
+ <!-- LEVEL RESULT -->
+ <section class="card hidden" id="levelResult">
+  <div style="font-size:45px" id="levelIcon">🌟</div>
+  <div class="tag">STAR COLLECTION COMPLETE</div>
+  <h2 id="levelTitle" style="font-family:'Playfair Display',serif;color:#ffe0b4"></h2>
+  <p id="levelText" class="subtitle"></p>
+  <button class="primary" id="levelButton" onclick="nextLevel()">CONTINUE →</button>
+ </section>
+
+ <!-- FINAL BIRTHDAY COUNTDOWN -->
+ <section class="final hidden" id="finale">
+  <div style="font-size:48px">🌙🎂👑</div>
+  <div class="tag">THE SKY HAS REVEALED ITS SECRET</div>
+  <div class="script">A Starry Birthday Awaits...</div>
+  <p class="subtitle">
+   You collected the magic of the night.<br>
+   Now the kingdom is counting down to its most special celebration.
+  </p>
+
+  <div id="bigDays">Loading...</div>
+  <div class="time-grid">
+   <div class="time-box"><strong id="days">00</strong><small>DAYS</small></div>
+   <div class="time-box"><strong id="hours">00</strong><small>HOURS</small></div>
+   <div class="time-box"><strong id="minutes">00</strong><small>MINUTES</small></div>
+   <div class="time-box"><strong id="seconds">00</strong><small>SECONDS</small></div>
+  </div>
+
+  <p style="font-family:'Playfair Display',serif;font-size:18px;line-height:1.9;color:#ffe0b4">
+   Every star in the sky is counting down.<br>
+   Every little surprise is getting ready.<br>
+   The most magical day is almost here. 💗
+  </p>
+
+  <div style="font-size:34px">🎈 🦋 ⭐ 🎁</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#ffe3aa">28 DECEMBER 2026</h2>
+ </section>
+
+ <!-- DOOR 6 -->
+ <section class="card" id="nextDoor">
+  <div class="tag">YOUR NEXT ADVENTURE</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#f3d5ff">Door 6 Awaits</h2>
+  <div id="doorCount" style="font-family:'Playfair Display',serif;font-size:23px;color:#ffe3aa">Loading...</div>
+  <p class="subtitle">Another secret is waiting behind the next door.</p>
+ </section>
+
+ <a class="home" href="../index.html">← RETURN TO YOUR KINGDOM</a>
+ <footer>MADE WITH A LITTLE MAGIC ♡</footer>
+</main>
+
+<script>
+const levels=[
+ {name:"LEVEL 1 · STARDUST BEGINNER",target:10,time:45},
+ {name:"LEVEL 2 · MOONLIGHT MASTER",target:18,time:40},
+ {name:"LEVEL 3 · ROYAL STAR CATCHER",target:25,time:35}
+];
+
+let level=0;
+let score=0;
+let levelScore=0;
+let timeLeft=45;
+let playing=false;
+let spawnTimer=null;
+let clockTimer=null;
+let starElements=[];
+let lastSpawn=0;
+
+function tone(freq,duration=.18){
+ try{
+  const c=new(window.AudioContext||window.webkitAudioContext)();
+  const o=c.createOscillator();
+  const g=c.createGain();
+  o.type="sine";o.frequency.value=freq;
+  o.connect(g);g.connect(c.destination);
+  g.gain.setValueAtTime(.045,c.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);
+  o.start();o.stop(c.currentTime+duration);
+  setTimeout(()=>c.close(),duration*1000+100);
+ }catch(e){}
+}
+
+function burst(){
+ const items=["✨","⭐","🌸","💗","🌟","✦","🎀"];
+ for(let i=0;i<50;i++){
+  const p=document.createElement("div");
+  p.className="spark";
+  p.textContent=items[Math.floor(Math.random()*items.length)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.fontSize=(12+Math.random()*17)+"px";
+  p.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),7500);
+ }
+}
+
+function startGame(){
+ document.getElementById("entrance").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ tone(659);
+ burst();
+}
+
+function beginLevel(){
+ if(playing)return;
+
+ score=0;
+ levelScore=0;
+ timeLeft=levels[level].time;
+ playing=true;
+ lastSpawn=Date.now();
+
+ document.getElementById("score").textContent="0";
+ document.getElementById("target").textContent=levels[level].target;
+ document.getElementById("time").textContent=timeLeft;
+ document.getElementById("levelName").textContent=levels[level].name;
+ document.getElementById("feedback").textContent="Catch the falling stars! 💫";
+ document.getElementById("startLevel").classList.add("hidden");
+
+ clearInterval(spawnTimer);
+ clearInterval(clockTimer);
+
+ spawnTimer=setInterval(createStar,650);
+ clockTimer=setInterval(()=>{
+  if(!playing)return;
+  timeLeft--;
+  document.getElementById("time").textContent=timeLeft;
+  if(timeLeft<=0)finishLevel();
+ },1000);
+}
+
+function createStar(){
+ if(!playing)return;
+
+ const area=document.getElementById("gameArea");
+ const el=document.createElement("div");
+ el.className="falling";
+
+ const chance=Math.random();
+ let type="normal";
+
+ if(chance<.14)type="gold";
+ else if(chance<.25)type="heart";
+
+ el.textContent=type==="gold"?"🌟":type==="heart"?"💗":"⭐";
+ el.dataset.type=type;
+ el.style.left=(5+Math.random()*85)+"%";
+ el.style.animationDuration=(2.8+Math.random()*1.4)+"s";
+
+ el.onclick=()=>catchStar(el);
+ area.appendChild(el);
+ starElements.push(el);
+
+ setTimeout(()=>{
+  if(el.parentNode)el.remove();
+  starElements=starElements.filter(x=>x!==el);
+ },4300);
+}
+
+function catchStar(el){
+ if(!playing || !el.parentNode)return;
+
+ const type=el.dataset.type;
+ let points=type==="gold"?3:type==="heart"?2:1;
+ score+=points;
+ levelScore+=points;
+
+ document.getElementById("score").textContent=score;
+ el.remove();
+ starElements=starElements.filter(x=>x!==el);
+
+ tone(type==="gold"?1046:type==="heart"?880:659);
+
+ if(type==="heart"){
+  document.getElementById("feedback").textContent=
+   "A little heart for you! Keep collecting! 💗";
+ }else if(type==="gold"){
+  document.getElementById("feedback").textContent=
+   "GOLDEN STAR! +3 BONUS POINTS! 🌟";
+ }else{
+  document.getElementById("feedback").textContent="Beautiful catch! ✨";
+ }
+
+ if(score>=levels[level].target)finishLevel();
+}
+
+function finishLevel(){
+ if(!playing)return;
+ playing=false;
+ clearInterval(spawnTimer);
+ clearInterval(clockTimer);
+
+ starElements.forEach(el=>el.remove());
+ starElements=[];
+
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("levelResult").classList.remove("hidden");
+
+ if(score>=levels[level].target){
+  document.getElementById("levelIcon").textContent="🏆";
+  document.getElementById("levelTitle").textContent="Level Completed!";
+  document.getElementById("levelText").textContent=
+   "Amazing! You collected "+score+" points. The night sky is shining brighter because of you.";
+  document.getElementById("levelButton").textContent=
+   level===2?"UNLOCK THE BIRTHDAY MAGIC ✨":"NEXT LEVEL →";
+  burst();
+  tone(880);
+ }else{
+  document.getElementById("levelIcon").textContent="🌙";
+  document.getElementById("levelTitle").textContent="The Stars Are Still Waiting!";
+  document.getElementById("levelText").textContent=
+   "You collected "+score+" points. Try again and collect enough stars to unlock this level.";
+  document.getElementById("levelButton").textContent="TRY AGAIN ↻";
+ }
+}
+
+function nextLevel(){
+ document.getElementById("levelResult").classList.add("hidden");
+
+ if(score<levels[level].target){
+  document.getElementById("game").classList.remove("hidden");
+  document.getElementById("startLevel").classList.remove("hidden");
+  document.getElementById("startLevel").textContent="TRY THIS LEVEL AGAIN";
+  return;
+ }
+
+ if(level<2){
+  level++;
+  document.getElementById("game").classList.remove("hidden");
+  document.getElementById("startLevel").classList.remove("hidden");
+  document.getElementById("startLevel").textContent="START NEXT LEVEL ✨";
+  document.getElementById("levelName").textContent=levels[level].name;
+  document.getElementById("feedback").textContent="A new challenge awaits!";
+ }else{
+  finishAdventure();
+ }
+}
+
+function finishAdventure(){
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("levelResult").classList.add("hidden");
+ document.getElementById("nextDoor").classList.add("hidden");
+ document.getElementById("finale").classList.remove("hidden");
+
+ burst();
+ setInterval(burst,5000);
+ for(let i=0;i<5;i++)setTimeout(()=>tone(523+i*100,.5),i*170);
+
+ document.getElementById("finale").scrollIntoView({
+  behavior:"smooth",block:"center"
+ });
+}
+
+/* BIRTHDAY COUNTDOWN */
+
+function updateBirthday(){
+ const target=new Date("2026-12-27T18:30:00Z").getTime();
+ let diff=target-Date.now();
+
+ if(diff<=0){
+  document.getElementById("bigDays").textContent="IT'S HER DAY! 🎂";
+  ["days","hours","minutes","seconds"].forEach(id=>
+   document.getElementById(id).textContent="00"
+  );
+  return;
+ }
+
+ const d=Math.floor(diff/86400000);
+ diff%=86400000;
+ const h=Math.floor(diff/3600000);
+ diff%=3600000;
+ const m=Math.floor(diff/60000);
+ const s=Math.floor((diff%60000)/1000);
+
+ document.getElementById("bigDays").textContent=d+" DAYS TO GO!";
+ document.getElementById("days").textContent=String(d).padStart(2,"0");
+ document.getElementById("hours").textContent=String(h).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+}
+
+/* DOOR 6 COUNTDOWN */
+
+function updateDoor(){
+ const target=new Date("2026-12-15T18:30:00Z").getTime();
+ let diff=target-Date.now();
+
+ if(diff<=0){
+  document.getElementById("doorCount").textContent="Door 6 awaits! ✨";
+  return;
+ }
+
+ const d=Math.floor(diff/86400000);
+ diff%=86400000;
+ const h=Math.floor(diff/3600000);
+ diff%=3600000;
+ const m=Math.floor(diff/60000);
+ const s=Math.floor((diff%60000)/1000);
+
+ document.getElementById("doorCount").textContent=
+  `${d}d ${h}h ${m}m ${s}s`;
+}
+
+setInterval(updateBirthday,1000);
+setInterval(updateDoor,1000);
+updateBirthday();
+updateDoor();
+</script>
+</body>
+</html>
