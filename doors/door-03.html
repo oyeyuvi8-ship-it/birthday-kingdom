@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Secret Puzzle 🗝️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(circle at 50% 15%,#fff9f1,#f2dce9 55%,#d9c8e9);
+ color:#684a68;font-family:Poppins,sans-serif;text-align:center;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;
+ background-image:radial-gradient(#fff 1.5px,transparent 1.5px);
+ background-size:35px 35px;
+}
+.wrap{position:relative;z-index:2;max-width:620px;margin:auto;padding:30px 19px 45px}
+.crown{font-size:34px}
+.tag{font-size:10px;letter-spacing:4px;color:#a0809c;margin-top:10px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(34px,8vw,48px);color:#79567e;margin:13px 0 7px}
+.subtitle{font-size:13px;color:#a0809c;line-height:1.8}
+.book{
+ margin:30px auto 22px;max-width:390px;min-height:195px;
+ background:linear-gradient(140deg,#fffaf0,#f8e7ed);
+ border:1px solid #e8c9d9;border-radius:17px;
+ padding:25px 20px;box-shadow:0 15px 35px #70527522;
+ position:relative;
+}
+.book:before{content:"✦";position:absolute;top:12px;left:16px;color:#c7a16b}
+.book:after{content:"✦";position:absolute;bottom:12px;right:16px;color:#c7a16b}
+.seal{font-size:38px}
+.book h2{font-family:'Playfair Display',serif;font-size:22px;margin:9px 0;color:#8c6487}
+.book p{font-size:13px;line-height:1.8;color:#987c94}
+.panel{
+ background:#fffaf9e8;border:1px solid #ead5e1;border-radius:22px;
+ padding:23px 17px;margin:20px auto;box-shadow:0 10px 30px #70527516;
+}
+.panel h2{font-family:'Playfair Display',serif;font-size:23px;margin:0 0 10px;color:#79567e}
+.question{font-size:14px;line-height:1.8;color:#856984;margin:10px auto 18px}
+.answers{display:grid;gap:10px;max-width:350px;margin:auto}
+.answer{
+ border:1px solid #e7cbdc;background:linear-gradient(120deg,#fff,#fbedf4);
+ color:#815d7d;border-radius:14px;padding:14px 12px;
+ font-family:Poppins,sans-serif;font-size:13px;cursor:pointer;
+ transition:.2s;
+}
+.answer:active{transform:scale(.97)}
+.answer:hover{background:#f6e3ee}
+.feedback{min-height:45px;font-size:13px;line-height:1.7;margin-top:15px;color:#9b708c}
+.progress{display:flex;justify-content:center;gap:9px;margin:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:#e8d5e3;transition:.4s}
+.dot.done{background:#b58bb2;box-shadow:0 0 8px #b58bb288}
+.primary{
+ border:0;border-radius:30px;padding:13px 24px;
+ background:linear-gradient(120deg,#98709d,#c18ab0);
+ color:white;font-family:Poppins,sans-serif;font-size:12px;
+ letter-spacing:1px;cursor:pointer;box-shadow:0 7px 18px #98709d44;
+}
+.hidden{display:none!important}
+.secret{font-family:'Great Vibes',cursive;font-size:34px;color:#a56f9c}
+.final{
+ background:linear-gradient(145deg,#fff9ed,#f4dfed);
+ border:1px solid #e8c9d9;border-radius:23px;
+ padding:28px 18px;margin:22px auto;
+ animation:reveal 1.2s ease;
+}
+.final p{font-size:13px;line-height:1.9;color:#8b6a86}
+.home{display:inline-block;color:#967894;text-decoration:none;font-size:12px;margin-top:26px}
+footer{margin-top:25px;color:#b39caf;font-size:10px;letter-spacing:2px}
+.spark{position:fixed;top:-20px;pointer-events:none;z-index:1;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+@keyframes reveal{
+ from{opacity:0;transform:translateY(20px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <div class="crown">🗝️</div>
+ <div class="tag">THE ROYAL BIRTHDAY KINGDOM</div>
+ <h1>The Secret Puzzle</h1>
+ <div class="subtitle">A mysterious letter has arrived.<br>Only a curious mind can unlock it...</div>
+
+ <section class="book" id="intro">
+  <div class="seal">💌</div>
+  <h2>The Enchanted Letter</h2>
+  <p>Three little riddles guard a secret hidden inside this kingdom.<br>Answer each one to discover what's waiting for you.</p>
+  <button class="primary" onclick="startPuzzle()">OPEN THE LETTER ✨</button>
+ </section>
+
+ <div class="progress hidden" id="progress">
+  <span class="dot" id="d0"></span>
+  <span class="dot" id="d1"></span>
+  <span class="dot" id="d2"></span>
+ </div>
+
+ <section class="panel hidden" id="game">
+  <div class="tag" id="stage">MYSTERY 01</div>
+  <h2 id="heading">The First Riddle</h2>
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback"></div>
+ </section>
+
+ <section class="final hidden" id="final">
+  <div style="font-size:38px">👑✨</div>
+  <div class="secret">The secret is revealed...</div>
+  <p>You solved every mystery!<br><br>
+  Here's what the enchanted letter wanted you to know:<br>
+  <strong>Every beautiful adventure begins with curiosity, a little courage, and the magic of discovering something new.</strong><br><br>
+  And this kingdom still has many more surprises waiting for you. 💗</p>
+  <div style="font-size:30px">🦋 🌸 🗝️</div>
+  <p style="font-size:11px;letter-spacing:2px">THREE MYSTERIES SOLVED · ONE KINGDOM UNLOCKED</p>
+ </section>
+
+<section class="panel" id="birthdayCountdown">
+  <div style="font-size:34px">🎀🎂✨</div>
+  <div class="tag">THE GRAND DAY IS APPROACHING</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#a56f9c">
+    The Birthday Countdown
+  </h2>
+
+  <p style="font-size:13px;color:#987c94;line-height:1.8">
+    A very special day is getting closer.<br>
+    The kingdom is preparing for its biggest celebration!
+  </p>
+
+  <div id="birthdayDays" style="font-family:'Playfair Display',serif;font-size:38px;color:#a56f9c">
+    Loading...
+  </div>
+
+  <div id="birthdayTimer" style="font-size:13px;color:#987c94;letter-spacing:1px">
+    00 hours · 00 minutes · 00 seconds
+  </div>
+
+  <p id="birthdayHype" style="font-family:'Playfair Display',serif;font-size:18px;color:#986b91;margin-top:20px">
+    Something magical is on its way... 💗
+  </p>
+
+  <div style="font-size:25px">🦋 🌸 👑 🌷</div>
+</section>
+
+ <section class="panel">
+  <div class="tag">YOUR NEXT ADVENTURE</div>
+  <h2>Another door awaits</h2>
+  <div id="count" style="font-family:'Playfair Display',serif;font-size:22px;color:#a56f9c">Loading...</div>
+  <p style="font-size:12px;color:#a0809c">The kingdom has more magic to reveal.</p>
+ </section>
+
+ <a class="home" href="../index.html">← RETURN TO YOUR KINGDOM</a>
+ <footer>MADE WITH A LITTLE MAGIC ♡</footer>
+</main>
+
+<script>
+const riddles=[
+ {
+  heading:"The First Riddle",
+  question:"I have a face and two hands, but no arms or legs. I help you know when a moment arrives. What am I?",
+  answers:["A mirror","A clock","A flower"],
+  correct:1,
+  success:"Correct! ⏰ Time holds the key to the next mystery."
+ },
+ {
+  heading:"The Second Riddle",
+  question:"The more you take from me, the bigger I become. What am I?",
+  answers:["A hole","A basket","A candle"],
+  correct:0,
+  success:"Brilliant! 🌟 You're getting closer to the hidden secret."
+ },
+ {
+  heading:"The Final Riddle",
+  question:"I can fly without wings, cry without eyes, and disappear when the sun comes out. What am I?",
+  answers:["A bird","A cloud","A shadow"],
+  correct:1,
+  success:"You did it! ☁️ The final seal has been unlocked."
+ }
+];
+
+let current=0;
+let locked=false;
+
+function gentleChime(){
+ try{
+  const c=new(window.AudioContext||window.webkitAudioContext)();
+  const notes=[659.25,783.99];
+  notes.forEach((freq,i)=>{
+   const o=c.createOscillator();
+   const g=c.createGain();
+   const t=c.currentTime+i*.16;
+   o.type="sine";
+   o.frequency.setValueAtTime(freq,t);
+   g.gain.setValueAtTime(.0001,t);
+   g.gain.linearRampToValueAtTime(.035,t+.04);
+   g.gain.exponentialRampToValueAtTime(.001,t+.5);
+   o.connect(g);g.connect(c.destination);
+   o.start(t);o.stop(t+.55);
+  });
+ }catch(e){}
+}
+
+function victorySound(){
+ try{
+  const c=new(window.AudioContext||window.webkitAudioContext)();
+  const notes=[
+   {f:523.25,t:0},
+   {f:659.25,t:.22},
+   {f:783.99,t:.44},
+   {f:1046.50,t:.66},
+   {f:1318.51,t:.95}
+  ];
+
+  notes.forEach(note=>{
+   const o=c.createOscillator();
+   const g=c.createGain();
+   const t=c.currentTime+note.t;
+   o.type="sine";
+   o.frequency.setValueAtTime(note.f,t);
+   g.gain.setValueAtTime(.0001,t);
+   g.gain.linearRampToValueAtTime(.045,t+.07);
+   g.gain.exponentialRampToValueAtTime(.001,t+.85);
+   o.connect(g);
+   g.connect(c.destination);
+   o.start(t);
+   o.stop(t+.9);
+  });
+ }catch(e){}
+}
+
+function sparkle(){
+ const items=["✨","🌸","🦋","💗","✦","🌷"];
+ for(let i=0;i<28;i++){
+  let p=document.createElement("div");
+  p.className="spark";
+  p.textContent=items[Math.floor(Math.random()*items.length)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(3+Math.random()*4)+"s";
+  p.style.fontSize=(13+Math.random()*12)+"px";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),7500);
+ }
+}
+
+function startPuzzle(){
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ document.getElementById("progress").classList.remove("hidden");
+ loadQuestion();
+}
+
+function loadQuestion(){
+ let r=riddles[current];
+ document.getElementById("stage").textContent="MYSTERY 0"+(current+1);
+ document.getElementById("heading").textContent=r.heading;
+ document.getElementById("question").textContent=r.question;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("answers").innerHTML="";
+ locked=false;
+
+ r.answers.forEach((a,i)=>{
+  let b=document.createElement("button");
+  b.className="answer";
+  b.textContent=a;
+  b.onclick=()=>checkAnswer(i);
+  document.getElementById("answers").appendChild(b);
+ });
+
+ for(let i=0;i<3;i++){
+  document.getElementById("d"+i).classList.toggle("done",i<current);
+ }
+}
+
+function checkAnswer(i){
+ if(locked)return;
+ let r=riddles[current];
+
+ if(i!==r.correct){
+  document.getElementById("feedback").textContent="Not quite! Try another answer. You can solve this. 💗";
+  return;
+ }
+
+ locked=true;
+ gentleChime();
+ sparkle();
+
+ document.getElementById("feedback").textContent=r.success;
+ document.getElementById("answers").innerHTML="";
+
+ let b=document.createElement("button");
+ b.className="primary";
+ b.textContent=current===2?"REVEAL THE SECRET ✨":"UNLOCK NEXT CLUE →";
+ b.onclick=nextQuestion;
+ document.getElementById("answers").appendChild(b);
+}
+
+function nextQuestion(){
+ current++;
+
+ if(current>=3){
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("progress").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+  sparkle();
+  victorySound();
+  document.getElementById("final").scrollIntoView({behavior:"smooth",block:"center"});
+ }else{
+  loadQuestion();
+ }
+}
+
+function updateCount(){
+ // Door 4 opens at midnight IST on 14 December 2026.
+ const target=new Date("2026-12-13T18:30:00Z").getTime();
+ let diff=target-Date.now();
+
+ if(diff<=0){
+  document.getElementById("count").textContent="The next door awaits! ✨";
+  return;
+ }
+
+ let d=Math.floor(diff/86400000);
+ diff%=86400000;
+ let h=Math.floor(diff/3600000);
+ diff%=3600000;
+ let m=Math.floor(diff/60000);
+ let s=Math.floor(diff%60000/1000);
+
+ document.getElementById("count").textContent=`${d}d ${h}h ${m}m ${s}s`;
+}
+
+function updateBirthdayCountdown(){
+  // Birthday: 28 December 2026, midnight IST
+  const target = new Date("2026-12-27T18:30:00Z").getTime();
+  let diff = target - Date.now();
+
+  const daysEl = document.getElementById("birthdayDays");
+  const timerEl = document.getElementById("birthdayTimer");
+  const hypeEl = document.getElementById("birthdayHype");
+
+  if(diff <= 0){
+    daysEl.textContent = "IT'S HER DAY! 🎂";
+    timerEl.textContent = "The grand celebration has begun!";
+    hypeEl.textContent = "Happy Birthday! Let the magic begin! 🎀";
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  diff %= 86400000;
+
+  const hours = Math.floor(diff / 3600000);
+  diff %= 3600000;
+
+  const minutes = Math.floor(diff / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  daysEl.textContent = days + " DAYS TO GO!";
+  timerEl.textContent =
+    String(hours).padStart(2,"0") + " hours · " +
+    String(minutes).padStart(2,"0") + " minutes · " +
+    String(seconds).padStart(2,"0") + " seconds";
+
+  if(days > 14){
+    hypeEl.textContent = "The countdown has begun... ✨";
+  }else if(days > 7){
+    hypeEl.textContent = "The birthday magic is getting closer! 💗";
+  }else if(days > 3){
+    hypeEl.textContent = "Just a few more days until the grand celebration! 🎀";
+  }else if(days > 0){
+    hypeEl.textContent = "THE KINGDOM IS ALMOST READY! 👑";
+  }else{
+    hypeEl.textContent = "Tomorrow, the magic becomes real! 🌸";
+  }
+}
+
+setInterval(updateBirthdayCountdown,1000);
+updateBirthdayCountdown();
+
+setInterval(updateCount,1000);
+updateCount();
+</script>
+</body>
+  </html>
+  
