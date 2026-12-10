@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Door 1 | The Royal Welcome 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#f6cbd8;
+  --rose:#d982a0;
+  --gold:#c99c55;
+  --cream:#fff9f2;
+  --deep:#75465a;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  color:var(--deep);
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 15%,#fff 0%,transparent 48%),
+    linear-gradient(145deg,#fff5f6,#f8dce5 48%,#f4e7d5);
+}
+
+button { font:inherit; }
+
+.scene {
+  min-height:100vh;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:35px 20px 45px;
+  text-align:center;
+  overflow:hidden;
+}
+
+.glow {
+  position:absolute;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  background:#fff8;
+  filter:blur(55px);
+  pointer-events:none;
+}
+
+.topline {
+  position:relative;
+  z-index:2;
+  letter-spacing:4px;
+  font-size:10px;
+  color:#a87879;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+h1 {
+  position:relative;
+  z-index:2;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(48px,13vw,76px);
+  font-weight:400;
+  line-height:1.12;
+  margin:0;
+  color:#b76e88;
+  text-shadow:0 3px 15px #fff;
+}
+
+.subtitle {
+  position:relative;
+  z-index:2;
+  font-family:'Playfair Display',serif;
+  font-size:14px;
+  letter-spacing:2px;
+  color:#98716f;
+  margin:12px 0 25px;
+}
+
+.door-stage {
+  width:min(290px,78vw);
+  height:380px;
+  perspective:1100px;
+  position:relative;
+  z-index:2;
+  margin:8px auto 25px;
+}
+
+.door-frame {
+  position:absolute;
+  inset:0;
+  border:7px solid #d8ae70;
+  border-radius:150px 150px 13px 13px;
+  padding:9px;
+  background:linear-gradient(135deg,#f8e2bd,#bd8c4e,#f5dfb6);
+  box-shadow:0 15px 40px #9d637333,0 0 25px #fff9;
+}
+
+.door {
+  position:absolute;
+  inset:9px;
+  border-radius:140px 140px 7px 7px;
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  transition:transform 1.8s cubic-bezier(.7,0,.2,1);
+  background:
+    radial-gradient(ellipse at 50% 15%,#fce8ed,#d98da8 60%,#b76d89);
+  border:2px solid #f8dcb0;
+  box-shadow:inset 0 0 25px #fff7;
+  overflow:hidden;
+}
+
+.door.open {
+  transform:rotateY(-112deg);
+}
+
+.door::before {
+  content:"";
+  position:absolute;
+  inset:22px;
+  border:2px solid #f5d9a9;
+  border-radius:130px 130px 5px 5px;
+  box-shadow:inset 0 0 0 5px #fff2;
+}
+
+.door::after {
+  content:"";
+  position:absolute;
+  width:65px;
+  height:65px;
+  left:50%;
+  top:32%;
+  transform:translateX(-50%);
+  border:2px solid #f6dca9;
+  border-radius:50%;
+  box-shadow:0 0 18px #fff8,inset 0 0 14px #fff5;
+}
+
+.door-number {
+  position:absolute;
+  z-index:2;
+  top:49%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Playfair Display',serif;
+  font-size:30px;
+  color:#fff4df;
+}
+
+.knob {
+  position:absolute;
+  right:23px;
+  top:54%;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#fff5cb,#c38c3f);
+  box-shadow:0 0 10px #fff;
+  z-index:3;
+}
+
+.crown {
+  position:absolute;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:32px;
+  z-index:3;
+}
+
+.inside-light {
+  position:absolute;
+  inset:15px;
+  border-radius:140px 140px 5px 5px;
+  background:radial-gradient(ellipse,#fff 0%,#ffe9bc 35%,#edb7c9 75%);
+  box-shadow:0 0 50px #fff;
+}
+
+.open-btn,.next-btn {
+  position:relative;
+  z-index:5;
+  border:1px solid #e2bd83;
+  border-radius:50px;
+  padding:15px 28px;
+  color:#805265;
+  background:linear-gradient(135deg,#fff9eb,#f8d9e2);
+  box-shadow:0 7px 20px #a76c7833,inset 0 1px #fff;
+  font-weight:700;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.open-btn:active,.next-btn:active {
+  transform:scale(.96);
+}
+
+.hint {
+  position:relative;
+  z-index:2;
+  font-size:12px;
+  color:#a77c86;
+  margin-top:16px;
+}
+
+.reveal {
+  display:none;
+  position:relative;
+  z-index:4;
+  width:min(440px,100%);
+  animation:rise 1s ease both;
+}
+
+.reveal.show { display:block; }
+
+@keyframes rise {
+  from { opacity:0; transform:translateY(25px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.card {
+  padding:28px 23px;
+  border:1px solid #e8c998;
+  border-radius:24px;
+  background:linear-gradient(145deg,#fffdf9,#fff0f3);
+  box-shadow:0 15px 45px #a76c7830;
+}
+
+.card .small {
+  font-size:10px;
+  letter-spacing:3px;
+  color:#b78b5c;
+  text-transform:uppercase;
+}
+
+.card h2 {
+  font-family:'Great Vibes',cursive;
+  font-size:43px;
+  font-weight:400;
+  color:#bb718e;
+  margin:10px 0;
+}
+
+.card p {
+  font-family:'Playfair Display',serif;
+  font-size:15px;
+  line-height:1.8;
+  color:#80616a;
+}
+
+.stars-title {
+  margin:25px 0 12px;
+  font-family:'Playfair Display',serif;
+  color:#9d6e7e;
+}
+
+.star-options {
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin:15px 0;
+}
+
+.star {
+  border:1px solid #e8c998;
+  background:#fff8e9;
+  border-radius:50%;
+  width:65px;
+  height:65px;
+  font-size:28px;
+  cursor:pointer;
+  box-shadow:0 5px 15px #d6a5a333;
+  transition:.3s;
+}
+
+.star:active { transform:scale(.88); }
+
+.message {
+  display:none;
+  margin:15px 0;
+  padding:15px;
+  border-radius:15px;
+  background:#fbe8ed;
+  color:#87576b;
+  font-family:'Playfair Display',serif;
+  line-height:1.7;
+  animation:rise .6s ease;
+}
+
+.message.show { display:block; }
+
+.countdown {
+  margin-top:25px;
+  padding:18px;
+  border-radius:18px;
+  background:#fff9ed;
+  border:1px solid #e8d2ad;
+}
+
+.countdown small {
+  letter-spacing:2px;
+  font-size:9px;
+  color:#a78360;
+}
+
+.timer {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  color:#b8788e;
+  margin-top:8px;
+  font-variant-numeric:tabular-nums;
+}
+
+.footer {
+  position:relative;
+  z-index:2;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#a77d85;
+  margin-top:30px;
+}
+
+.particle {
+  position:fixed;
+  top:-20px;
+  z-index:10;
+  pointer-events:none;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform:translateY(110vh) rotate(720deg); opacity:0; }
+}
+
+.firework {
+  position:fixed;
+  z-index:20;
+  pointer-events:none;
+  font-size:22px;
+  animation:burst 1.5s ease-out forwards;
+}
+
+@keyframes burst {
+  0% { transform:scale(.2);opacity:0; }
+  35% { transform:scale(1.5);opacity:1; }
+  100% { transform:scale(.4) translateY(-80px);opacity:0; }
+}
+
+.back {
+  display:inline-block;
+  margin-top:22px;
+  color:#a16d80;
+  text-decoration:none;
+  font-size:12px;
+}
+
+@media(max-height:740px) {
+  .door-stage { height:320px; }
+  .scene { padding-top:20px; }
+}
+</style>
+</head>
+
+<body>
+<main class="scene">
+  <div class="glow"></div>
+
+  <div class="topline">The Birthday Kingdom · Chapter One</div>
+  <h1>A Royal Beginning</h1>
+  <div class="subtitle">✧ THE FIRST OF SEVENTEEN LITTLE WONDERS ✧</div>
+
+  <section class="door-stage" id="doorStage">
+    <div class="door-frame">
+      <div class="inside-light"></div>
+      <div class="door" id="door">
+        <div class="crown">♕</div>
+        <div class="door-number">I</div>
+        <div class="knob"></div>
+      </div>
+    </div>
+  </section>
+
+  <button class="open-btn" id="openBtn" onclick="openDoor()">
+    OPEN YOUR FIRST DOOR ✨
+  </button>
+
+  <div class="hint" id="hint">A little magic is waiting on the other side.</div>
+
+  <section class="reveal" id="reveal">
+    <div class="card">
+      <div class="small">✧ A little message for you ✧</div>
+      <h2>Welcome, Princess</h2>
+      <p>
+        Every beautiful story begins somewhere.<br>
+        And today, a little kingdom has opened<br>
+        its gates just for you.
+      </p>
+      <p>
+        Seventeen doors. Seventeen surprises.<br>
+        And one very special birthday waiting<br>
+        at the end of this magical journey.
+      </p>
+
+      <div class="stars-title">Choose one little star to discover a secret</div>
+
+      <div class="star-options">
+        <button class="star" onclick="chooseStar(0)">✦</button>
+        <button class="star" onclick="chooseStar(1)">✧</button>
+        <button class="star" onclick="chooseStar(2)">★</button>
+      </div>
+
+      <div class="message" id="message"></div>
+
+      <div class="countdown">
+        <small>UNTIL THE NEXT LITTLE WONDER</small>
+        <div class="timer" id="timer">Loading...</div>
+      </div>
+
+      <a class="back" href="../index.html">← RETURN TO YOUR KINGDOM</a>
+    </div>
+  </section>
+
+  <div class="footer">MADE WITH A LITTLE MAGIC & A LOT OF THOUGHT ♡</div>
+</main>
+
+<script>
+const door = document.getElementById("door");
+const openBtn = document.getElementById("openBtn");
+const hint = document.getElementById("hint");
+const reveal = document.getElementById("reveal");
+
+let opened = false;
+let selected = false;
+
+function sound(freq=660,duration=.18,type="sine") {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq,ctx.currentTime);
+    gain.gain.setValueAtTime(.08,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime+duration);
+  } catch(e) {}
+}
+
+function sparkleRain(amount=35) {
+  const symbols=["✦","✧","❀","✨","♡"];
+  for(let i=0;i<amount;i++) {
+    setTimeout(()=>{
+      const p=document.createElement("div");
+      p.className="particle";
+      p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      p.style.left=Math.random()*100+"vw";
+      p.style.color=["#c99c55","#d982a0","#fff","#b887a0"][Math.floor(Math.random()*4)];
+      p.style.fontSize=(12+Math.random()*18)+"px";
+      p.style.animationDuration=(3+Math.random()*4)+"s";
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),7500);
+    },i*35);
+  }
+}
+
+function fireworks() {
+  const symbols=["✨","✦","🌸","💫","⭐"];
+  for(let i=0;i<35;i++) {
+    setTimeout(()=>{
+      const f=document.createElement("div");
+      f.className="firework";
+      f.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      f.style.left=Math.random()*95+"vw";
+      f.style.top=(15+Math.random()*65)+"vh";
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),1600);
+    },i*55);
+  }
+}
+
+function openDoor() {
+  if(opened) return;
+  opened=true;
+  sound(520,.3);
+  setTimeout(()=>sound(780,.4),180);
+  setTimeout(()=>sound(1040,.5),380);
+  door.classList.add("open");
+  openBtn.style.display="none";
+  hint.style.display="none";
+  sparkleRain(60);
+  fireworks();
+
+  setTimeout(()=>{
+    reveal.classList.add("show");
+    reveal.scrollIntoView({behavior:"smooth",block:"center"});
+  },1250);
+}
+
+const secrets=[
+  "A little reminder: you deserve moments that feel as magical as the stories you love. ✨",
+  "Your kingdom has 17 little doors, but the most wonderful part is the person exploring them. 🌷",
+  "Keep a little space in your heart for surprises. The biggest one is still waiting. 🎀"
+];
+
+function chooseStar(index) {
+  if(selected) return;
+  selected=true;
+  sound(880,.35);
+  document.getElementById("message").textContent=secrets[index];
+  document.getElementById("message").classList.add("show");
+  document.querySelectorAll(".star").forEach((s,i)=>{
+    s.style.opacity=i===index?"1":".35";
+    s.style.transform=i===index?"scale(1.2)":"scale(.9)";
+    s.disabled=true;
+  });
+  sparkleRain(20);
+}
+
+function updateCountdown() {
+  // Door 2 unlocks at midnight IST on 12 December 2026.
+  const target=Date.UTC(2026,11,11,18,30,0);
+  const now=Date.now();
+  let diff=target-now;
+  if(diff<=0) {
+    document.getElementById("timer").textContent="The next door awaits! ✨";
+    return;
+  }
+  const days=Math.floor(diff/86400000);
+  diff%=86400000;
+  const hours=Math.floor(diff/3600000);
+  diff%=3600000;
+  const minutes=Math.floor(diff/60000);
+  const seconds=Math.floor((diff%60000)/1000);
+  document.getElementById("timer").textContent=
+    `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+</body>
+  </html>
+  
