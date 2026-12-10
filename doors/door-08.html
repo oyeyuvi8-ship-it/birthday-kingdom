@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Door 8 — The Royal Theatre 🎭</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(ellipse at top,#713c54,#381d39 50%,#170f26);
+ color:#fff0dc;font-family:Poppins,sans-serif;text-align:center
+}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:10}
+.wrap{position:relative;z-index:2;max-width:650px;margin:auto;padding:24px 16px 45px}
+.tag{font-size:10px;letter-spacing:4px;color:#f0d3a2;margin:13px 0}
+h1{font-family:'Playfair Display',serif;font-size:clamp(38px,9vw,57px);color:#ffe5b8;margin:12px 0;text-shadow:0 0 25px #f6c87966}
+.subtitle{font-size:13px;line-height:2;color:#eedbcf}
+.card{
+ background:linear-gradient(145deg,#63344b,#38233d);
+ border:1px solid #e5bf8255;border-radius:24px;
+ padding:23px 16px;margin:22px auto;
+ box-shadow:0 14px 40px #10081799
+}
+.hidden{display:none!important}
+.script{font-family:'Great Vibes',cursive;font-size:44px;color:#ffdfa9}
+button{
+ border:1px solid #f8dda7;border-radius:30px;padding:13px 23px;
+ background:linear-gradient(120deg,#f4d59b,#dcae70);
+ color:#43263a;font-family:Poppins,sans-serif;font-weight:600;
+ font-size:12px;letter-spacing:1px;cursor:pointer;
+ box-shadow:0 5px 20px #f2d19a44
+}
+button:active{transform:scale(.96)}
+.ticket{
+ max-width:330px;margin:20px auto;padding:23px 12px;
+ border:2px dashed #f2d39b;border-radius:12px;
+ background:linear-gradient(135deg,#e9c58f,#a56e60);
+ color:#422a35;transform:rotate(-2deg);
+ box-shadow:0 8px 25px #130b20
+}
+.ticket strong{font-family:'Playfair Display',serif;font-size:25px;display:block}
+.theatre{
+ position:relative;overflow:hidden;border-radius:18px;
+ height:330px;background:
+ radial-gradient(ellipse at 50% 0%,#ffe7a255,transparent 52%),
+ linear-gradient(#1d172e,#261329 75%,#100d1c);
+ border:2px solid #d5ad7655;
+}
+.stage-light{
+ position:absolute;top:0;left:50%;transform:translateX(-50%);
+ width:85%;height:100%;
+ background:linear-gradient(180deg,#ffe5a233,transparent 75%);
+ clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);
+}
+.stage-floor{
+ position:absolute;bottom:0;left:0;right:0;height:55px;
+ background:linear-gradient(#7b4b50,#392036);
+ border-top:2px solid #c99a66
+}
+.curtain{
+ position:absolute;top:0;bottom:0;width:50%;z-index:4;
+ background:repeating-linear-gradient(90deg,#8c253d 0,#a5364a 13px,#6e2038 27px,#9e3147 42px);
+ transition:transform 2.2s cubic-bezier(.2,.7,.2,1);
+ box-shadow:inset -8px 0 18px #30101f88
+}
+#leftCurtain{left:0;border-right:4px solid #d4a76c}
+#rightCurtain{right:0;border-left:4px solid #d4a76c}
+.theatre.open #leftCurtain{transform:translateX(-105%)}
+.theatre.open #rightCurtain{transform:translateX(105%)}
+.curtain:after{
+ content:"";position:absolute;top:0;bottom:0;width:13px;
+ right:8px;background:#e4bc7c55
+}
+.stage-content{
+ position:absolute;inset:0;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:12px;
+ color:#ffe7b5
+}
+.stage-content .emoji{font-size:65px;filter:drop-shadow(0 0 20px #f8d99b)}
+.stage-content h2{font-family:'Playfair Display',serif;font-size:26px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
+.act{
+ border:1px solid #d9b77d77;border-radius:15px;
+ padding:17px 8px;background:#ffffff0c;color:#ffedcf;
+ cursor:pointer
+}
+.act span{display:block;font-size:33px;margin-bottom:8px}
+.act strong{font-family:'Playfair Display',serif;font-size:16px}
+.act small{display:block;font-size:10px;color:#e7cbb6;margin-top:6px}
+.act.selected{background:#d5ad7650;border-color:#ffe1a9}
+#actReveal{min-height:100px;padding:17px;line-height:1.9;color:#ffe5c5}
+#final{animation:appear 1s ease}
+@keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:20px 0}
+.unit{background:#ffffff12;border:1px solid #e9c98b55;border-radius:13px;padding:12px 3px}
+.unit strong{display:block;font-family:'Playfair Display',serif;font-size:23px;color:#ffe1a7}
+.unit small{font-size:9px;letter-spacing:1px;color:#e9d4bd}
+#daysBig{font-family:'Playfair Display',serif;font-size:37px;color:#ffe2ae}
+.home{display:inline-block;color:#e9d7c9;text-decoration:none;font-size:12px;margin-top:25px}
+footer{font-size:10px;letter-spacing:2px;color:#c8aeb3;margin-top:25px}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<main class="wrap">
+ <div style="font-size:34px">🎭 ✨ 👑</div>
+ <div class="tag">THE ROYAL BIRTHDAY KINGDOM · DAY 08</div>
+ <h1>The Royal Theatre</h1>
+ <p class="subtitle">
+ Tonight, the lights belong to you.<br>
+ The curtains are ready. The show is about to begin.
+ </p>
+
+ <!-- ENTRANCE -->
+ <section class="card" id="entrance">
+  <div style="font-size:76px">🎟️</div>
+  <div class="script">Your royal invitation</div>
+  <div class="ticket">
+   <div class="tag" style="color:#71414a">EXCLUSIVE ROYAL ENTRY</div>
+   <strong>THE GRAND SHOW</strong>
+   <div style="font-size:11px;letter-spacing:2px">ONE NIGHT · THREE ACTS</div>
+   <div style="font-size:25px;margin:8px">✦ ✦ ✦</div>
+   <small>ADMIT ONE VERY SPECIAL PERSON</small>
+  </div>
+  <p class="subtitle">
+ A little celebration is waiting behind the curtains.<br>
+ Tap below to begin the grand opening!
+  </p>
+  <button onclick="openShow()">RING THE GOLDEN BELL 🔔</button>
+  <p style="font-size:10px;color:#e5c9bd;margin-top:15px">
+   Sound works after tapping. Check your phone's volume.
+  </p>
+ </section>
+
+ <!-- THEATRE -->
+ <section class="card hidden" id="show">
+  <div class="tag">LADIES AND GENTLEMEN...</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#ffe4b5">THE ROYAL STAGE</h2>
+
+  <div class="theatre" id="theatre">
+   <div class="stage-light"></div>
+   <div class="stage-content">
+    <div class="emoji" id="stageEmoji">👑</div>
+    <h2 id="stageTitle">The Show Begins</h2>
+    <p id="stageText" class="subtitle">A little magic is waiting...</p>
+   </div>
+   <div class="stage-floor"></div>
+   <div class="curtain" id="leftCurtain"></div>
+   <div class="curtain" id="rightCurtain"></div>
+  </div>
+
+  <p class="subtitle" id="stageHint">The curtains have opened. Choose your royal act!</p>
+
+  <div class="tag">CHOOSE YOUR PERFORMANCE</div>
+  <div class="acts">
+   <div class="act" onclick="chooseAct(0)">
+    <span>🪄</span><strong>The Magic Show</strong>
+    <small>A little wonder</small>
+   </div>
+   <div class="act" onclick="chooseAct(1)">
+    <span>🎶</span><strong>The Music Hall</strong>
+    <small>A melody for you</small>
+   </div>
+   <div class="act" onclick="chooseAct(2)">
+    <span>🦋</span><strong>The Dream Ballet</strong>
+    <small>A dreamy surprise</small>
+   </div>
+   <div class="act" onclick="chooseAct(3)">
+    <span>🎁</span><strong>The Mystery Act</strong>
+    <small>Something unexpected</small>
+   </div>
+  </div>
+
+  <div id="actReveal">Choose any act to reveal its secret. ✨</div>
+  <button id="finalButton" class="hidden" onclick="finishShow()">UNLOCK THE GRAND FINALE 👑</button>
+ </section>
+
+ <!-- FINALE -->
+ <section class="card hidden" id="final">
+  <div style="font-size:55px">👑🎭✨</div>
+  <div class="tag">THE ROYAL PREMIERE IS COMPLETE</div>
+  <div class="script">And the star of tonight is...</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:30px;color:#ffe4b2">
+   YOU, OF COURSE! 🌟
+  </h2>
+  <p class="subtitle">
+ Every theatre needs a star.<br>
+ And tonight, the entire stage was created to celebrate one.
+ </p>
+ <div style="font-size:40px;margin:18px">🌹 🎀 🦋 🎁</div>
+ <div class="tag">THE BIRTHDAY PREMIERE IS GETTING CLOSER</div>
+ <div id="daysBig">Loading...</div>
+ <div class="countdown">
+  <div class="unit"><strong id="days">00</strong><small>DAYS</small></div>
+  <div class="unit"><strong id="hours">00</strong><small>HOURS</small></div>
+  <div class="unit"><strong id="minutes">00</strong><small>MINUTES</small></div>
+  <div class="unit"><strong id="seconds">00</strong><small>SECONDS</small></div>
+ </div>
+ <h2 style="font-family:'Playfair Display',serif;color:#ffe4b2">28 DECEMBER 2026 🎂</h2>
+ <p class="subtitle">The biggest show of all is still ahead. 💗</p>
+ </section>
+
+ <section class="card" id="nextDoor">
+  <div class="tag">COMING NEXT</div>
+  <h2 style="font-family:'Playfair Display',serif;color:#ffe4b2">Door 9</h2>
+  <div id="doorCountdown" style="font-family:'Playfair Display',serif;font-size:23px;color:#ffe4b2">Loading...</div>
+  <p class="subtitle">The next chapter of this kingdom awaits.</p>
+ </section>
+
+ <a class="home" href="../index.html">← RETURN TO THE KINGDOM</a>
+ <footer>MADE WITH A LITTLE MAGIC ♡</footer>
+</main>
+
+<script>
+/* FIREWORKS */
+const canvas=document.getElementById("fx");
+const ctx=canvas.getContext("2d");
+let particles=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();window.addEventListener("resize",resize);
+
+function explode(x,y){
+ const colors=["#ffe5a5","#f3a8b8","#ffffff","#e6c0ff","#ffcf78"];
+ for(let i=0;i<65;i++){
+  const a=Math.random()*Math.PI*2;
+  const speed=1.5+Math.random()*4.5;
+  particles.push({
+   x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
+   life:65+Math.random()*25,color:colors[Math.floor(Math.random()*colors.length)]
+  });
+ }
+}
+function fireworks(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/90);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ particles=particles.filter(p=>p.life>0);
+ requestAnimationFrame(fireworks);
+}
+fireworks();
+
+function showFireworks(){
+ for(let i=0;i<9;i++){
+  setTimeout(()=>{
+   explode(canvas.width*(.1+Math.random()*.8),canvas.height*(.12+Math.random()*.45));
+  },i*320);
+ }
+}
+
+/* THEATRE SOUND */
+let audio;
+function sound(){
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+
+  const master=audio.createGain();
+  master.gain.value=.22;
+  master.connect(audio.destination);
+
+  // Dramatic brass-like opening fanfare
+  [392,523,659,784,988,1175].forEach((f,i)=>{
+   const o=audio.createOscillator(),g=audio.createGain();
+   o.type="sawtooth";o.frequency.value=f;
+   g.gain.setValueAtTime(.001,audio.currentTime+i*.17);
+   g.gain.linearRampToValueAtTime(.13,audio.currentTime+i*.17+.06);
+   g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+i*.17+.65);
+   o.connect(g);g.connect(master);
+   o.start(audio.currentTime+i*.17);
+   o.stop(audio.currentTime+i*.17+.7);
+  });
+
+  // Layered celebratory crackles, kept at a controlled level
+  for(let i=0;i<10;i++){
+   const buffer=audio.createBuffer(1,audio.sampleRate*.13,audio.sampleRate);
+   const data=buffer.getChannelData(0);
+   for(let j=0;j<data.length;j++){
+    data[j]=(Math.random()*2-1)*Math.pow(1-j/data.length,2);
+   }
+   const src=audio.createBufferSource(),g=audio.createGain();
+   const filter=audio.createBiquadFilter();
+   filter.type="highpass";filter.frequency.value=850;
+   src.buffer=buffer;g.gain.value=.10;
+   src.connect(filter);filter.connect(g);g.connect(master);
+   src.start(audio.currentTime+.2+i*.25);
+  }
+  setTimeout(()=>master.disconnect(),5000);
+ }catch(e){}
+}
+
+function bell(){
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+  [880,1175,1568].forEach((f,i)=>{
+   const o=audio.createOscillator(),g=audio.createGain();
+   o.type="sine";o.frequency.value=f;
+   g.gain.setValueAtTime(.08,audio.currentTime+i*.12);
+   g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+i*.12+.8);
+   o.connect(g);g.connect(audio.destination);
+   o.start(audio.currentTime+i*.12);o.stop(audio.currentTime+i*.12+.85);
+  });
+ }catch(e){}
+}
+
+function openShow(){
+ sound();
+ showFireworks();
+ document.getElementById("entrance").classList.add("hidden");
+ document.getElementById("show").classList.remove("hidden");
+ setTimeout(()=>{
+  document.getElementById("theatre").classList.add("open");
+  bell();
+ },500);
+}
+
+/* FOUR STAGE ACTS */
+const acts=[
+ {
+  emoji:"🪄",title:"The Magic Show",
+  text:"A little magic for a person who deserves extraordinary moments.",
+  message:"✨ MAGIC REVEALED! May your days always have a little sparkle, a little wonder and lots of happiness."
+ },
+ {
+  emoji:"🎶",title:"The Music Hall",
+  text:"Tonight, the stage has its own melody.",
+  message:"🎵 EVERY NOTE FOR YOU! May life always bring you beautiful melodies, lovely memories and reasons to dance."
+ },
+ {
+  emoji:"🦋",title:"The Dream Ballet",
+  text:"A dreamy performance just for this special occasion.",
+  message:"🦋 DREAMS UNLOCKED! May all your beautiful dreams find their way into reality, one by one."
+ },
+ {
+  emoji:"🎁",title:"The Mystery Act",
+  text:"The final act has a secret inside.",
+  message:"🎁 SECRET UNLOCKED! The best surprises are sometimes the little moments that make an ordinary day unforgettable."
+ }
+];
+let chosen=new Set();
+
+function chooseAct(i){
+ if(chosen.has(i))return;
+ chosen.add(i);
+ document.querySelectorAll(".act")[i].classList.add("selected");
+ document.getElementById("stageEmoji").textContent=acts[i].emoji;
+ document.getElementById("stageTitle").textContent=acts[i].title;
+ document.getElementById("stageText").textContent=acts[i].text;
+ document.getElementById("actReveal").textContent=acts[i].message;
+ bell();
+
+ if(chosen.size===4){
+  document.getElementById("stageHint").textContent="All four performances are complete. The grand finale is ready!";
+  document.getElementById("finalButton").classList.remove("hidden");
+ }
+}
+
+function finishShow(){
+ document.getElementById("show").classList.add("hidden");
+ document.getElementById("final").classList.remove("hidden");
+ document.getElementById("nextDoor").classList.add("hidden");
+ showFireworks();
+ setInterval(showFireworks,5000);
+ bell();
+ document.getElementById("final").scrollIntoView({behavior:"smooth"});
+}
+
+/* BIRTHDAY COUNTDOWN — MIDNIGHT IST */
+function updateBirthday(){
+ const target=new Date("2026-12-27T18:30:00Z").getTime();
+ let diff=target-Date.now();
+ if(diff<=0){
+  document.getElementById("daysBig").textContent="IT'S YOUR DAY! 🎂";
+  ["days","hours","minutes","seconds"].forEach(id=>document.getElementById(id).textContent="00");
+  return;
+ }
+ const d=Math.floor(diff/86400000);diff%=86400000;
+ const h=Math.floor(diff/3600000);diff%=3600000;
+ const m=Math.floor(diff/60000),s=Math.floor((diff%60000)/1000);
+ document.getElementById("daysBig").textContent=d+" DAYS TO GO!";
+ document.getElementById("days").textContent=String(d).padStart(2,"0");
+ document.getElementById("hours").textContent=String(h).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+}
+
+/* DOOR 9 — 19 DECEMBER MIDNIGHT IST */
+function updateDoor(){
+ const target=new Date("2026-12-18T18:30:00Z").getTime();
+ let diff=target-Date.now();
+ if(diff<=0){document.getElementById("doorCountdown").textContent="Door 9 is waiting! ✨";return}
+ const d=Math.floor(diff/86400000);diff%=86400000;
+ const h=Math.floor(diff/3600000);diff%=3600000;
+ const m=Math.floor(diff/60000),s=Math.floor((diff%60000)/1000);
+ document.getElementById("doorCountdown").textContent=`${d}d ${h}h ${m}m ${s}s`;
+}
+updateBirthday();updateDoor();
+setInterval(updateBirthday,1000);
+setInterval(updateDoor,1000);
+</script>
+</body>
+</html>
