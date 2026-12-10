@@ -11,356 +11,267 @@
 
 <style>
 :root {
-  --pink: #f8dce7;
-  --rose: #e9b4c8;
-  --deep: #a94e70;
-  --gold: #c79b58;
-  --cream: #fffaf3;
-  --text: #805064;
+  --pink:#f8dce7;
+  --rose:#e9b4c8;
+  --deep:#a94e70;
+  --gold:#c79b58;
+  --cream:#fffaf3;
+  --text:#805064;
 }
-* { box-sizing: border-box; }
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  min-height: 100vh;
-  overflow-x: hidden;
-  font-family: 'DM Sans', sans-serif;
-  color: var(--text);
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
   background:
-    radial-gradient(ellipse at 50% 0%, #fff8f5 0%, transparent 55%),
-    linear-gradient(180deg, #fcebf0, #f9dfe9 55%, #fff1e9);
+    radial-gradient(ellipse at 50% 0%,#fff8f5 0%,transparent 55%),
+    linear-gradient(180deg,#fcebf0,#f9dfe9 55%,#fff1e9);
 }
-button { font-family: inherit; }
+button {font-family:inherit;cursor:pointer}
 .background-decor {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
 }
 .floaty {
-  position: absolute;
-  opacity: .55;
-  animation: float 7s ease-in-out infinite;
+  position:absolute;
+  opacity:.55;
+  animation:float 7s ease-in-out infinite;
 }
 @keyframes float {
-  0%,100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(-22px) rotate(10deg); }
+  0%,100% {transform:translateY(0) rotate(-8deg)}
+  50% {transform:translateY(-22px) rotate(10deg)}
 }
 main {
-  position: relative;
-  z-index: 1;
-  max-width: 760px;
-  margin: auto;
-  padding: 25px 15px 55px;
+  position:relative;
+  z-index:1;
+  max-width:760px;
+  margin:auto;
+  padding:25px 15px 55px;
 }
 .topline {
-  text-align: center;
-  color: #b47b8e;
-  font-size: 10px;
-  letter-spacing: 4px;
-  margin-top: 8px;
+  text-align:center;
+  color:#b47b8e;
+  font-size:10px;
+  letter-spacing:4px;
+  margin-top:8px;
 }
 .castle {
-  text-align: center;
-  font-size: 60px;
-  margin: 12px 0 0;
-  filter: drop-shadow(0 8px 8px #c887a644);
-  animation: castleFloat 4s ease-in-out infinite;
+  text-align:center;
+  font-size:60px;
+  margin:12px 0 0;
+  filter:drop-shadow(0 8px 8px #c887a644);
+  animation:castleFloat 4s ease-in-out infinite;
 }
 @keyframes castleFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-7px)}
 }
 h1 {
-  text-align: center;
-  font-family: 'Great Vibes', cursive;
-  color: #b45c7c;
-  font-size: clamp(45px, 10vw, 70px);
-  font-weight: 400;
-  line-height: 1.15;
-  margin: 3px 0;
-  text-shadow: 2px 3px 0 #fff;
+  text-align:center;
+  font-family:'Great Vibes',cursive;
+  color:#b45c7c;
+  font-size:clamp(45px,10vw,70px);
+  font-weight:400;
+  line-height:1.15;
+  margin:3px 0;
+  text-shadow:2px 3px 0 #fff;
 }
 .subtitle {
-  text-align: center;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  color: #a9788a;
-  font-size: 15px;
-  margin: 8px 0;
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  color:#a9788a;
+  font-size:15px;
+  margin:8px 0;
 }
 .ornament {
-  text-align: center;
-  color: #c79b58;
-  letter-spacing: 7px;
-  margin: 13px 0;
+  text-align:center;
+  color:#c79b58;
+  letter-spacing:7px;
+  margin:13px 0;
 }
 .intro {
-  max-width: 430px;
-  margin: 15px auto 22px;
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.9;
-  color: #987082;
+  max-width:430px;
+  margin:15px auto 22px;
+  text-align:center;
+  font-size:12px;
+  line-height:1.9;
+  color:#987082;
 }
 .countdown {
-  max-width: 420px;
-  margin: 22px auto 27px;
-  padding: 19px 12px;
-  border: 1px solid #e4c49b;
-  border-radius: 23px;
-  text-align: center;
-  background: linear-gradient(135deg, #fffaf4, #fce5ec);
-  box-shadow: 0 9px 28px #c783a426;
+  max-width:420px;
+  margin:22px auto 27px;
+  padding:19px 12px;
+  border:1px solid #e4c49b;
+  border-radius:23px;
+  text-align:center;
+  background:linear-gradient(135deg,#fffaf4,#fce5ec);
+  box-shadow:0 9px 28px #c783a426;
 }
 .countdown-label {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #a77968;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#a77968;
 }
 #timer {
-  margin-top: 10px;
-  font-family: 'Playfair Display', serif;
-  color: #b35d7d;
-  font-size: clamp(22px, 6vw, 30px);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  margin-top:10px;
+  font-family:'Playfair Display',serif;
+  color:#b35d7d;
+  font-size:clamp(22px,6vw,30px);
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
 }
 #nextDoor {
-  font-size: 11px;
-  color: #a77b8b;
-  margin-top: 7px;
+  font-size:11px;
+  color:#a77b8b;
+  margin-top:7px;
 }
 .progress {
-  text-align: center;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #b47b8e;
-  margin: 25px 0 9px;
+  text-align:center;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#b47b8e;
+  margin:25px 0 9px;
 }
 .section-title {
-  text-align: center;
-  font-family: 'Playfair Display', serif;
-  color: #a95173;
-  font-size: 22px;
-  margin: 0;
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  color:#a95173;
+  font-size:22px;
+  margin:0;
 }
 .section-sub {
-  text-align: center;
-  color: #ad8292;
-  font-size: 11px;
-  margin: 8px 0 22px;
+  text-align:center;
+  color:#ad8292;
+  font-size:11px;
+  margin:8px 0 22px;
 }
 .doors {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
 }
 .door-card {
-  border: 1px solid #efd3d9;
-  border-radius: 19px;
-  padding: 12px 5px 13px;
-  text-align: center;
-  background: linear-gradient(160deg, #fffdf9, #fceaf0);
-  box-shadow: 0 5px 15px #b9788d20;
-  color: var(--text);
-  cursor: pointer;
-  transition: transform .25s, box-shadow .25s;
-  min-width: 0;
+  border:1px solid #efd3d9;
+  border-radius:19px;
+  padding:12px 5px 13px;
+  text-align:center;
+  background:linear-gradient(160deg,#fffdf9,#fceaf0);
+  box-shadow:0 5px 15px #b9788d20;
+  color:var(--text);
+  cursor:pointer;
+  transition:transform .25s,box-shadow .25s;
+  min-width:0;
+  width:100%;
 }
-.door-card:active { transform: scale(.96); }
+.door-card:active {transform:scale(.96)}
 .door-card.unlocked {
-  border-color: #d5b17a;
-  box-shadow: 0 5px 19px #d5a45c35;
+  border-color:#d5b17a;
+  box-shadow:0 5px 19px #d5a45c35;
 }
 .door-card.unlocked .door {
-  background: linear-gradient(145deg, #f7bfd1, #e89bb8);
-  box-shadow: 0 0 18px #e6abc455;
+  background:linear-gradient(145deg,#f7bfd1,#e89bb8);
+  box-shadow:0 0 18px #e6abc455;
 }
 .door {
-  position: relative;
-  width: 78%;
-  max-width: 105px;
-  height: 104px;
-  margin: 0 auto 10px;
-  border: 3px solid #d4ad77;
-  border-radius: 52px 52px 8px 8px;
-  background: linear-gradient(145deg, #f2d4df, #dfaabd);
-  box-shadow: inset 0 0 0 4px #f9e7e8, 0 5px 10px #a45d7522;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  position:relative;
+  width:78%;
+  max-width:105px;
+  height:104px;
+  margin:0 auto 10px;
+  border:3px solid #d4ad77;
+  border-radius:52px 52px 8px 8px;
+  background:linear-gradient(145deg,#f2d4df,#dfaabd);
+  box-shadow:inset 0 0 0 4px #f9e7e8,0 5px 10px #a45d7522;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
 }
 .door::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid #f9e8c7;
-  border-radius: 45px 45px 4px 4px;
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid #f9e8c7;
+  border-radius:45px 45px 4px 4px;
 }
 .door::after {
-  content: "✿";
-  position: absolute;
-  top: 12px;
-  color: #fff4e6;
-  font-size: 15px;
+  content:"✿";
+  position:absolute;
+  top:12px;
+  color:#fff4e6;
+  font-size:15px;
 }
 .door-number {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  color: #fff9f0;
-  text-shadow: 0 2px 6px #a45c75;
-  z-index: 1;
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  color:#fff9f0;
+  text-shadow:0 2px 6px #a45c75;
+  z-index:1;
 }
 .door-knob {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #fff0c7;
-  right: 10px;
-  bottom: 34px;
-  box-shadow: 0 0 7px #fff0c7;
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#fff0c7;
+  right:10px;
+  bottom:34px;
+  box-shadow:0 0 7px #fff0c7;
 }
 .door-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 13px;
-  color: #a95e79;
-  margin-bottom: 5px;
+  font-family:'Playfair Display',serif;
+  font-size:13px;
+  color:#a95e79;
+  margin-bottom:5px;
 }
 .door-date {
-  font-size: 10px;
-  color: #b28b99;
+  font-size:10px;
+  color:#b28b99;
 }
 .status {
-  margin-top: 8px;
-  font-size: 10px;
-  color: #bd9560;
+  margin-top:8px;
+  font-size:10px;
+  color:#bd9560;
 }
-.unlocked .status { color: #ad6580; }
+.unlocked .status {color:#ad6580}
 
-.bottom-note {
-  text-align: center;
-  margin: 36px auto 0;
-  color: #a77789;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 15px;
-  line-height: 1.9;
-}
-.bottom-note strong {
-  color: #b35c7c;
-  font-weight: 600;
-}
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  background: #573144aa;
-  backdrop-filter: blur(7px);
-}
-.modal.show { display: flex; }
-.modal-box {
-  width: 100%;
-  max-width: 380px;
-  padding: 28px 20px;
-  text-align: center;
-  border: 1px solid #e3c18e;
-  border-radius: 26px;
-  background: linear-gradient(145deg, #fffaf6, #fbe3eb);
-  box-shadow: 0 15px 55px #63324844;
-  animation: pop .4s ease;
-}
-@keyframes pop {
-  from { opacity: 0; transform: scale(.82) translateY(18px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-.modal-icon { font-size: 48px; }
-.modal-box h2 {
-  font-family: 'Playfair Display', serif;
-  color: #ad5b7b;
-  font-size: 23px;
-  margin: 12px 0;
-}
-.modal-box p {
-  color: #967181;
-  font-size: 13px;
-  line-height: 1.9;
-}
-.modal-timer {
-  font-size: 12px;
-  color: #b27a8b;
-  margin-top: 12px;
-}
-.close-btn {
-  margin-top: 18px;
-  padding: 12px 23px;
-  border: none;
-  border-radius: 30px;
-  background: linear-gradient(100deg, #eab2c7, #d78eaa);
-  color: white;
-  font-weight: 600;
-  box-shadow: 0 4px 12px #bd829733;
-}
-.particles {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 20;
-  overflow: hidden;
-}
-.particle {
-  position: absolute;
-  font-size: 19px;
-  animation: fly 1.8s ease-out forwards;
-}
-@keyframes fly {
-  0% { transform: translate(0,0) scale(.5) rotate(0); opacity: 1; }
-  100% { transform: translate(var(--x),var(--y)) scale(1.3) rotate(160deg); opacity: 0; }
-}
-
-/* THE SPECIAL EIGHTEENTH ROOM */
+/* SPECIAL 18TH GATE */
 .eighteenth-section {
-  margin: 44px auto 0;
-  max-width: 580px;
-  text-align: center;
+  margin:45px auto 0;
+  max-width:580px;
+  text-align:center;
 }
 .eighteenth-kicker {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: #b17c91;
-  margin-bottom: 12px;
+  font-size:10px;
+  letter-spacing:4px;
+  color:#b17c91;
+  margin-bottom:13px;
 }
 .special-room {
-  width: 100%;
-  position: relative;
-  border: 1px solid #d9b078;
-  border-radius: 30px;
-  padding: 22px 15px 25px;
-  overflow: hidden;
-  cursor: pointer;
-  color: #8f4b68;
+  width:100%;
+  position:relative;
+  border:1px solid #d9b078;
+  border-radius:30px;
+  padding:22px 15px 25px;
+  overflow:hidden;
+  color:#8f4b68;
   background:
     radial-gradient(ellipse at 50% 10%,#fff 0%,transparent 50%),
     linear-gradient(145deg,#fff8f0,#f8d5e3 48%,#f2c5d5);
-  box-shadow: 0 14px 38px #ad638d30, inset 0 0 0 5px #fff8edaa;
-  transition: transform .3s, box-shadow .3s;
-  animation: royalGlow 3s ease-in-out infinite;
-}
-.special-room:active { transform: scale(.98); }
-@keyframes royalGlow {
-  0%,100% { box-shadow:0 14px 38px #ad638d30,0 0 0 0 #edb8d000,inset 0 0 0 5px #fff8edaa; }
-  50% { box-shadow:0 14px 42px #ad638d55,0 0 28px 5px #f1c0d455,inset 0 0 0 5px #fff8edaa; }
+  box-shadow:0 14px 38px #ad638d30,inset 0 0 0 5px #fff8edaa;
+  animation:royalGlow 3s ease-in-out infinite;
 }
 .special-room:before,.special-room:after {
-  content:"✧  ♡  ✧  ♡  ✧";
+  content:"✧ ♡ ✧ ♡ ✧";
   position:absolute;
-  left:0;right:0;
+  left:0;
+  right:0;
   color:#c79b58;
   letter-spacing:12px;
   font-size:13px;
@@ -368,6 +279,10 @@ h1 {
 }
 .special-room:before {top:12px}
 .special-room:after {bottom:10px}
+@keyframes royalGlow {
+  0%,100% {box-shadow:0 14px 38px #ad638d30,inset 0 0 0 5px #fff8edaa}
+  50% {box-shadow:0 14px 42px #ad638d55,0 0 28px 5px #f1c0d455,inset 0 0 0 5px #fff8edaa}
+}
 .room-number {
   font-family:'Playfair Display',serif;
   color:#c18b51;
@@ -378,7 +293,7 @@ h1 {
   width:190px;
   height:190px;
   max-width:65vw;
-  margin:12px auto 13px;
+  margin:12px auto;
   position:relative;
   display:flex;
   align-items:center;
@@ -424,8 +339,8 @@ h1 {
   filter:drop-shadow(0 5px 5px #9f587533);
 }
 @keyframes bowFloat {
-  0%,100% { transform:translateX(-50%) rotate(-3deg) translateY(0); }
-  50% { transform:translateX(-50%) rotate(3deg) translateY(-5px); }
+  0%,100% {transform:translateX(-50%) rotate(-3deg) translateY(0)}
+  50% {transform:translateX(-50%) rotate(3deg) translateY(-5px)}
 }
 .bow-loop {
   position:absolute;
@@ -470,15 +385,12 @@ h1 {
   background:linear-gradient(90deg,#d77c9d,#ffe0e7,#d77c9d);
   border-left:1px solid #fff0d8;
   border-right:1px solid #fff0d8;
-  opacity:.95;
 }
 .room-ribbon.horizontal {
   top:95px;
   bottom:auto;
-  left:50%;
   width:145px;
   height:17px;
-  transform:translateX(-50%);
 }
 .room-sparkle {
   position:absolute;
@@ -499,7 +411,6 @@ h1 {
   font-size:clamp(22px,6vw,30px);
   color:#a34d70;
   margin:4px 0 7px;
-  text-shadow:1px 2px white;
 }
 .room-subtitle {
   color:#a8788b;
@@ -523,8 +434,73 @@ h1 {
   letter-spacing:2px;
   color:#b2768e;
 }
+.bottom-note {
+  text-align:center;
+  margin:36px auto 0;
+  color:#a77789;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:15px;
+  line-height:1.9;
+}
+.bottom-note strong {color:#b35c7c}
 
-/* Birthday room animation overlay */
+/* MODAL */
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:#573144aa;
+  backdrop-filter:blur(7px);
+}
+.modal.show {display:flex}
+.modal-box {
+  width:100%;
+  max-width:380px;
+  padding:28px 20px;
+  text-align:center;
+  border:1px solid #e3c18e;
+  border-radius:26px;
+  background:linear-gradient(145deg,#fffaf6,#fbe3eb);
+  box-shadow:0 15px 55px #63324844;
+  animation:pop .4s ease;
+}
+@keyframes pop {
+  from {opacity:0;transform:scale(.82) translateY(18px)}
+  to {opacity:1;transform:scale(1) translateY(0)}
+}
+.modal-icon {font-size:48px}
+.modal-box h2 {
+  font-family:'Playfair Display',serif;
+  color:#ad5b7b;
+  font-size:23px;
+  margin:12px 0;
+}
+.modal-box p {
+  color:#967181;
+  font-size:13px;
+  line-height:1.9;
+}
+.modal-timer {
+  font-size:12px;
+  color:#b27a8b;
+  margin-top:12px;
+}
+.close-btn {
+  margin-top:18px;
+  padding:12px 23px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(100deg,#eab2c7,#d78eaa);
+  color:white;
+  font-weight:600;
+}
+
+/* GRAND BIRTHDAY REVEAL */
 .birthday-portal {
   position:fixed;
   inset:0;
@@ -534,8 +510,7 @@ h1 {
   justify-content:center;
   padding:18px;
   overflow-y:auto;
-  background:
-    radial-gradient(ellipse at center,#fff7f2 0%,#f7d8e4 45%,#a65d7d 100%);
+  background:radial-gradient(ellipse at center,#fff7f2 0%,#f7d8e4 45%,#a65d7d 100%);
 }
 .birthday-portal.active {display:flex}
 .portal-inner {
@@ -544,11 +519,6 @@ h1 {
   text-align:center;
   position:relative;
   padding:25px 15px;
-  animation:portalAppear 1s ease both;
-}
-@keyframes portalAppear {
-  from {opacity:0;transform:scale(.8)}
-  to {opacity:1;transform:scale(1)}
 }
 .portal-label {
   font-size:10px;
@@ -583,7 +553,8 @@ h1 {
 }
 .portal-panel {
   position:absolute;
-  top:0;bottom:0;
+  top:0;
+  bottom:0;
   width:50%;
   background:linear-gradient(145deg,#f7c7d9,#d783a3);
   border:2px solid #fff0d5;
@@ -609,12 +580,15 @@ h1 {
   transform:translateX(-50%);
   font-size:68px;
   filter:drop-shadow(0 6px 5px #87445b44);
-  animation:bowFloat 2s infinite;
+  transition:all .8s;
 }
+.portal-bow.gone {opacity:0;transform:translate(-50%,-70px) rotate(35deg)}
 .portal-ribbon {
   position:absolute;
   z-index:4;
-  top:0;bottom:0;left:50%;
+  top:0;
+  bottom:0;
+  left:50%;
   width:20px;
   transform:translateX(-50%);
   background:linear-gradient(90deg,#c45e85,#ffe3e8,#c45e85);
@@ -642,7 +616,7 @@ h1 {
   animation:pop .7s ease both;
 }
 .invitation.show {display:block}
-.invitation .small-crown {font-size:34px}
+.small-crown {font-size:34px}
 .invitation h2 {
   font-family:'Great Vibes',cursive;
   font-size:43px;
@@ -676,7 +650,6 @@ h1 {
   color:white;
   font-weight:700;
   box-shadow:0 8px 20px #a34d7040;
-  cursor:pointer;
 }
 .portal-close {
   display:block;
@@ -701,13 +674,17 @@ h1 {
 @keyframes portalFall {
   to {transform:translateY(110vh) rotate(700deg);opacity:0}
 }
+
 @media(max-width:380px) {
-  .doors { gap: 9px; }
-  .door { height: 91px; }
-  .door-name { font-size: 12px; }
+  .doors {gap:9px}
+  .door {height:91px}
+  .door-name {font-size:12px}
 }
 @media(prefers-reduced-motion:reduce) {
-  *,*:before,*:after {animation-duration:.01ms!important;transition-duration:.01ms!important}
+  *,*:before,*:after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
@@ -740,17 +717,17 @@ h1 {
   <div class="section-sub">Every door has a different little story ♡</div>
   <div class="doors" id="doors"></div>
 
-  <!-- THE SPECIAL EIGHTEENTH ROOM -->
   <section class="eighteenth-section">
     <div class="eighteenth-kicker">✧ SOMETHING EXTRAORDINARY ✧</div>
 
-    <button class="special-room" id="specialRoom" type="button" onclick="tapSpecialRoom()">
+    <button class="special-room" type="button" onclick="tapSpecialRoom()">
       <div class="room-number">ROOM NUMBER XVIII</div>
 
       <div class="special-door-art">
         <div class="special-door-shape"></div>
         <div class="room-ribbon"></div>
         <div class="room-ribbon horizontal"></div>
+
         <div class="big-bow">
           <div class="bow-loop left"></div>
           <div class="bow-loop right"></div>
@@ -758,6 +735,7 @@ h1 {
           <div class="bow-tail one"></div>
           <div class="bow-tail two"></div>
         </div>
+
         <span class="room-sparkle s1">✧</span>
         <span class="room-sparkle s2">✦</span>
         <span class="room-sparkle s3">✧</span>
@@ -791,9 +769,6 @@ h1 {
   </div>
 </div>
 
-<div class="particles" id="particles"></div>
-
-<!-- EIGHTEENTH ROOM GRAND REVEAL -->
 <div class="birthday-portal" id="birthdayPortal">
   <div class="portal-particles" id="portalParticles"></div>
 
@@ -826,18 +801,20 @@ h1 {
         Your next adventure is waiting beyond this invitation.
       </p>
       <p><strong>Made especially for you. ♡</strong></p>
-      <a class="grand-link" href="https://oyeyuvi8-ship-it.github.io/" target="_blank" rel="noopener">
+      <a class="grand-link"
+         href="https://oyeyuvi8-ship-it.github.io/birthday-kingdom/princess.html"
+         target="_blank" rel="noopener">
         ENTER YOUR GRAND BIRTHDAY WORLD ✨
       </a>
     </div>
 
-    <button class="portal-close"
-      onclick="closeBirthdayPortal()">Return to the kingdom</button>
+    <button class="portal-close" onclick="closeBirthdayPortal()">Return to the kingdom</button>
   </div>
 </div>
 
 <script>
-const names = [
+/* ALL 17 ROOMS AND THEIR FILE PATHS */
+const rooms = [
   "The Beginning",
   "Mystery Box",
   "Little Puzzle",
@@ -857,178 +834,163 @@ const names = [
   "Almost There"
 ];
 
-const doors = document.getElementById("doors");
-const modal = document.getElementById("modal");
-const pad = n => String(n).padStart(2, "0");
+/* IST TIME HELPERS */
+const IST_OFFSET = 330 * 60 * 1000;
 
-function unlockTime(day) {
-  return Date.UTC(2026, 11, day) - 19800000;
-}
-function unlocked(day) {
-  return Date.now() >= unlockTime(day);
+function istNow() {
+  return new Date(Date.now() + IST_OFFSET);
 }
 
+function istMidnight(day) {
+  return Date.UTC(2026, 11, day) - IST_OFFSET;
+}
+
+function pad(number) {
+  return String(number).padStart(2, "0");
+}
+
+function timeParts(milliseconds) {
+  const total = Math.max(0, Math.floor(milliseconds / 1000));
+  return {
+    days: Math.floor(total / 86400),
+    hours: Math.floor((total % 86400) / 3600),
+    minutes: Math.floor((total % 3600) / 60),
+    seconds: total % 60
+  };
+}
+
+function isUnlocked(day) {
+  return Date.now() >= istMidnight(day);
+}
+
+
+/* BUILD ALL 17 DOORS */
 function createDoors() {
-  doors.innerHTML = "";
+  const container = document.getElementById("doors");
+  container.innerHTML = "";
 
-  for (let i = 1; i <= 17; i++) {
-    const day = i + 10;
-    const open = unlocked(day);
+  let openedCount = 0;
+
+  rooms.forEach((name, index) => {
+    const number = index + 1;
+    const unlockDay = 10 + number;
+    const unlocked = isUnlocked(unlockDay);
+
+    if (unlocked) openedCount++;
 
     const card = document.createElement("button");
     card.type = "button";
-    card.className = "door-card" + (open ? " unlocked" : "");
+    card.className = "door-card" + (unlocked ? " unlocked" : "");
 
     card.innerHTML = `
       <div class="door">
-        <div class="door-number">${pad(i)}</div>
-        <div class="door-knob"></div>
+        <span class="door-number">${pad(number)}</span>
+        <span class="door-knob"></span>
       </div>
-      <div class="door-name">${names[i - 1]}</div>
-      <div class="door-date">December ${day}</div>
-      <div class="status">${open ? "♡ OPEN ♡" : "🔒 Waiting..."}</div>
+      <div class="door-name">${name}</div>
+      <div class="door-date">DEC ${unlockDay}</div>
+      <div class="status">${unlocked ? "✧ OPEN YOUR DOOR ✧" : "🔒 SEALED"}</div>
     `;
 
-    card.addEventListener("click", () => tapDoor(i, day));
-    doors.appendChild(card);
-  }
+    card.addEventListener("click", () => {
+      openRoom(number, unlockDay, name);
+    });
 
-  const count = Array.from({length: 17}, (_, i) =>
-    unlocked(i + 11)
-  ).filter(Boolean).length;
+    container.appendChild(card);
+  });
 
   document.getElementById("progress").textContent =
-    `${count} OF 17 DOORS OPEN`;
+    `${openedCount} OF 17 DOORS OPEN`;
 }
 
-function nextOpening() {
-  for (let day = 11; day <= 27; day++) {
-    if (!unlocked(day)) return {day, time: unlockTime(day)};
+/* OPEN THE CORRECT PAGE */
+function openRoom(number, unlockDay, name) {
+  if (!isUnlocked(unlockDay)) {
+    showModal(
+      "🔒",
+      "A little patience, princess!",
+      `The door called "${name}" is still sealed. Its surprise arrives on December ${unlockDay}, 2026.`,
+      getCountdownText(istMidnight(unlockDay))
+    );
+    return;
   }
-  return {day: 28, time: unlockTime(28)};
+
+  const page = `doors/door-${pad(number)}.html`;
+  window.location.href = page;
 }
 
+/* COUNTDOWN TEXT */
+function getCountdownText(target) {
+  const remaining = target - Date.now();
+
+  if (remaining <= 0) return "Your surprise is ready!";
+
+  const t = timeParts(remaining);
+  return `${t.days} days · ${pad(t.hours)}:${pad(t.minutes)}:${pad(t.seconds)}`;
+}
+
+/* MAIN COUNTDOWN */
 function updateTimer() {
-  const next = nextOpening();
-  const left = Math.max(0, next.time - Date.now());
+  const now = Date.now();
 
-  const days = Math.floor(left / 86400000);
-  const hours = Math.floor(left % 86400000 / 3600000);
-  const minutes = Math.floor(left % 3600000 / 60000);
-  const seconds = Math.floor(left % 60000 / 1000);
+  let nextDay = null;
 
-  document.getElementById("timer").textContent =
-    `${pad(days)}d : ${pad(hours)}h : ${pad(minutes)}m : ${pad(seconds)}s`;
-
-  document.getElementById("nextDoor").textContent =
-    next.day === 28
-      ? "The grand finale opens December 28 at midnight! 👑"
-      : `Door ${pad(next.day - 10)} opens December ${next.day} at midnight IST ♡`;
-}
-
-function makeParticles() {
-  const area = document.getElementById("particles");
-  const icons = ["✨", "💗", "🌸", "⭐", "🎀", "🦋"];
-
-  for (let i = 0; i < 45; i++) {
-    const p = document.createElement("span");
-    p.className = "particle";
-    p.textContent = icons[Math.floor(Math.random() * icons.length)];
-    p.style.left = (10 + Math.random() * 80) + "%";
-    p.style.top = (20 + Math.random() * 60) + "%";
-    p.style.setProperty("--x", (Math.random() - .5) * 350 + "px");
-    p.style.setProperty("--y", (Math.random() - .5) * 400 + "px");
-    area.appendChild(p);
+  for (let day = 11; day <= 28; day++) {
+    if (now < istMidnight(day)) {
+      nextDay = day;
+      break;
+    }
   }
 
-  setTimeout(() => area.innerHTML = "", 1900);
-}
-
-function celebrationSound() {
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-
-    const ctx = new AC();
-    [523, 659, 784, 1047, 1318].forEach((f, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      const t = ctx.currentTime + i * .13;
-
-      osc.type = "sine";
-      osc.frequency.value = f;
-      gain.gain.setValueAtTime(.0001, t);
-      gain.gain.exponentialRampToValueAtTime(.08, t + .03);
-      gain.gain.exponentialRampToValueAtTime(.0001, t + .3);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + .32);
-    });
-
-    setTimeout(() => ctx.close(), 1800);
-  } catch (e) {}
-}
-
-function tapDoor(number, day) {
-  if (!unlocked(day)) {
-    const left = Math.max(0, unlockTime(day) - Date.now());
-    const d = Math.floor(left / 86400000);
-    const h = Math.floor(left % 86400000 / 3600000);
-    const m = Math.floor(left % 3600000 / 60000);
-    const s = Math.floor(left % 60000 / 1000);
-
-    document.getElementById("modalIcon").textContent = "🔒";
-    document.getElementById("modalTitle").textContent = "Not just yet, princess!";
-    document.getElementById("modalText").textContent =
-      `Your little Door ${pad(number)} is waiting for its special day. Come back on December ${day}!`;
-    document.getElementById("modalTimer").textContent =
-      `${d} days · ${h} hours · ${m} minutes · ${s} seconds`;
+  if (nextDay === null) {
+    document.getElementById("timer").textContent =
+      "THE KINGDOM IS OPEN ✨";
+    document.getElementById("nextDoor").textContent =
+      "Every little surprise is waiting for you!";
   } else {
-    document.getElementById("modalIcon").textContent = "🎀";
-    document.getElementById("modalTitle").textContent =
-      `Yay! Door ${pad(number)} is open!`;
-    document.getElementById("modalText").textContent =
-      "A special little adventure is waiting behind this door. We're going to add its own unique surprise here!";
-    document.getElementById("modalTimer").textContent =
-      "Your magical adventure begins here. ♡";
+    const target = istMidnight(nextDay);
+    const t = timeParts(target - now);
 
-    makeParticles();
-    celebrationSound();
+    document.getElementById("timer").textContent =
+      `${t.days}d : ${pad(t.hours)}h : ${pad(t.minutes)}m : ${pad(t.seconds)}s`;
+
+    document.getElementById("nextDoor").textContent =
+      nextDay === 28
+        ? "The grand birthday finale opens December 28 at midnight! 👑"
+        : `Door ${nextDay - 10} opens on December ${nextDay}! 🎀`;
   }
 
-  modal.classList.add("show");
+  const status = document.getElementById("specialStatus");
+
+  status.textContent = now >= istMidnight(28)
+    ? "✨ THE GRAND GATE IS UNLOCKED ✨"
+    : "🎀 SEALED WITH A LITTLE MAGIC 🎀";
+
+  createDoors();
+}
+
+/* MODAL */
+function showModal(icon, title, message, timer) {
+  document.getElementById("modalIcon").textContent = icon;
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalText").textContent = message;
+  document.getElementById("modalTimer").textContent = timer || "";
+  document.getElementById("modal").classList.add("show");
 }
 
 function closeModal() {
-  modal.classList.remove("show");
+  document.getElementById("modal").classList.remove("show");
 }
-modal.addEventListener("click", e => {
-  if (e.target === modal) closeModal();
-});
 
-/* THE EIGHTEENTH ROOM */
-const birthdayTime = unlockTime(28);
-let revealStarted = false;
-
+/* SPECIAL 18TH GATE */
 function tapSpecialRoom() {
-  if (Date.now() < birthdayTime) {
-    const left = birthdayTime - Date.now();
-    const d = Math.floor(left / 86400000);
-    const h = Math.floor(left % 86400000 / 3600000);
-    const m = Math.floor(left % 3600000 / 60000);
-    const s = Math.floor(left % 60000 / 1000);
-
-    document.getElementById("modalIcon").textContent = "🎀";
-    document.getElementById("modalTitle").textContent =
-      "The Princess's Room Is Sealed!";
-    document.getElementById("modalText").textContent =
-      "This room is wrapped especially for your eighteenth birthday. Its ribbons will open only when your special day arrives. ♡";
-    document.getElementById("modalTimer").textContent =
-      `${d} days · ${h} hours · ${m} minutes · ${s} seconds until the grand opening`;
-
-    modal.classList.add("show");
+  if (Date.now() < istMidnight(28)) {
+    showModal(
+      "👑",
+      "The royal gate is sealed!",
+      "This is your most special surprise. The grand birthday gate opens on December 28, 2026 at midnight.",
+      getCountdownText(istMidnight(28))
+    );
     return;
   }
 
@@ -1037,212 +999,102 @@ function tapSpecialRoom() {
 
 function openBirthdayPortal() {
   document.getElementById("birthdayPortal").classList.add("active");
-  document.body.style.overflow = "hidden";
-  portalCelebration(55);
-  celebrationSound();
-}
 
-function portalCelebration(amount) {
-  const area = document.getElementById("portalParticles");
-  const icons = ["🎀","✨","🌸","🦋","💗","👑","✧","🌷","⭐"];
-   for (let i = 0; i < 45; i++) {
-    const p = document.createElement("span");
-    p.className = "particle";
-    p.textContent = icons[Math.floor(Math.random() * icons.length)];
-    p.style.left = (10 + Math.random() * 80) + "%";
-    p.style.top = (20 + Math.random() * 60) + "%";
-    p.style.setProperty("--x", (Math.random() - .5) * 350 + "px");
-    p.style.setProperty("--y", (Math.random() - .5) * 400 + "px");
-    area.appendChild(p);
-  }
+  document.getElementById("portalLeft").classList.remove("open");
+  document.getElementById("portalRight").classList.remove("open");
+  document.getElementById("portalRibbon").classList.remove("loose");
+  document.getElementById("portalBow").classList.remove("gone");
+  document.getElementById("invitation").classList.remove("show");
+  document.getElementById("untieButton").style.display = "inline-block";
+  document.getElementById("untieButton").disabled = false;
+  document.getElementById("untieButton").textContent =
+    "UNWRAP YOUR SURPRISE 🎀";
 
-  setTimeout(() => area.innerHTML = "", 1900);
-}
+  document.getElementById("portalMessage").textContent =
+    "A little gift has been waiting behind these doors…";
 
-function celebrationSound() {
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-
-    const ctx = new AC();
-    [523, 659, 784, 1047, 1318].forEach((f, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      const t = ctx.currentTime + i * .13;
-
-      osc.type = "sine";
-      osc.frequency.value = f;
-      gain.gain.setValueAtTime(.0001, t);
-      gain.gain.exponentialRampToValueAtTime(.08, t + .03);
-      gain.gain.exponentialRampToValueAtTime(.0001, t + .3);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + .32);
-    });
-
-    setTimeout(() => ctx.close(), 1800);
-  } catch (e) {}
-}
-
-function tapDoor(number, day) {
-  if (!unlocked(day)) {
-    const left = Math.max(0, unlockTime(day) - Date.now());
-    const d = Math.floor(left / 86400000);
-    const h = Math.floor(left % 86400000 / 3600000);
-    const m = Math.floor(left % 3600000 / 60000);
-    const s = Math.floor(left % 60000 / 1000);
-
-    document.getElementById("modalIcon").textContent = "🔒";
-    document.getElementById("modalTitle").textContent = "Not just yet, princess!";
-    document.getElementById("modalText").textContent =
-      `Your little Door ${pad(number)} is waiting for its special day. Come back on December ${day}!`;
-    document.getElementById("modalTimer").textContent =
-      `${d} days · ${h} hours · ${m} minutes · ${s} seconds`;
-  } else {
-    document.getElementById("modalIcon").textContent = "🎀";
-    document.getElementById("modalTitle").textContent =
-      `Yay! Door ${pad(number)} is open!`;
-    document.getElementById("modalText").textContent =
-      "A special little adventure is waiting behind this door. We're going to add its own unique surprise here!";
-    document.getElementById("modalTimer").textContent =
-      "Your magical adventure begins here. ♡";
-
-    makeParticles();
-    celebrationSound();
-  }
-
-  modal.classList.add("show");
-}
-
-function closeModal() {
-  modal.classList.remove("show");
-}
-modal.addEventListener("click", e => {
-  if (e.target === modal) closeModal();
-});
-
-/* THE EIGHTEENTH ROOM */
-const birthdayTime = unlockTime(28);
-let revealStarted = false;
-
-function tapSpecialRoom() {
-  if (Date.now() < birthdayTime) {
-    const left = birthdayTime - Date.now();
-    const d = Math.floor(left / 86400000);
-    const h = Math.floor(left % 86400000 / 3600000);
-    const m = Math.floor(left % 3600000 / 60000);
-    const s = Math.floor(left % 60000 / 1000);
-
-    document.getElementById("modalIcon").textContent = "🎀";
-    document.getElementById("modalTitle").textContent =
-      "The Princess's Room Is Sealed!";
-    document.getElementById("modalText").textContent =
-      "This room is wrapped especially for your eighteenth birthday. Its ribbons will open only when your special day arrives. ♡";
-    document.getElementById("modalTimer").textContent =
-      `${d} days · ${h} hours · ${m} minutes · ${s} seconds until the grand opening`;
-
-    modal.classList.add("show");
-    return;
-  }
-
-  openBirthdayPortal();
-}
-
-function openBirthdayPortal() {
-  document.getElementById("birthdayPortal").classList.add("active");
-  document.body.style.overflow = "hidden";
-  portalCelebration(55);
-  celebrationSound();
-}
-
-function portalCelebration(amount) {
-  const area = document.getElementById("portalParticles");
-  const icons = ["🎀","✨","🌸","🦋","💗","👑","✧","🌷","⭐"];
-
-  for (let i = 0; i < amount; i++) {
-    const p = document.createElement("span");
-    p.className = "portal-particle";
-    p.textContent = icons[Math.floor(Math.random() * icons.length)];
-    p.style.left = Math.random() * 100 + "%";
-    p.style.animationDuration = (3 + Math.random() * 4) + "s";
-    p.style.animationDelay = Math.random() * 1.5 + "s";
-    p.style.fontSize = (14 + Math.random() * 18) + "px";
-    area.appendChild(p);
-    setTimeout(() => p.remove(), 8000);
-  }
+  makePortalCelebration();
 }
 
 function startGrandReveal() {
-  if (revealStarted) return;
-  revealStarted = true;
-
   const button = document.getElementById("untieButton");
-  const message = document.getElementById("portalMessage");
   button.disabled = true;
-  button.textContent = "UNWRAPPING YOUR GIFT...";
+  button.textContent = "UNWRAPPING YOUR MAGIC... ✨";
 
-  message.textContent = "The ribbons are coming undone… a little more magic is waiting inside.";
-
-  celebrationSound();
-  portalCelebration(75);
+  document.getElementById("portalMessage").textContent =
+    "The ribbon is coming undone...";
 
   setTimeout(() => {
     document.getElementById("portalRibbon").classList.add("loose");
-    document.getElementById("portalBow").style.transform =
-      "translateX(-50%) translateY(-100px) rotate(35deg)";
-    document.getElementById("portalBow").style.opacity = "0";
-    message.textContent = "The bow has been untied. The doors are opening…";
-    celebrationSound();
-  }, 1300);
+    document.getElementById("portalBow").classList.add("gone");
+  }, 700);
 
   setTimeout(() => {
     document.getElementById("portalLeft").classList.add("open");
     document.getElementById("portalRight").classList.add("open");
-    portalCelebration(100);
-    message.textContent = "WELCOME TO YOUR EIGHTEENTH BIRTHDAY, PRINCESS! 👑";
-  }, 2500);
+    document.getElementById("portalMessage").textContent =
+      "And now... your next little adventure awaits! 👑";
+    makePortalCelebration();
+  }, 1700);
 
   setTimeout(() => {
     document.getElementById("invitation").classList.add("show");
     button.style.display = "none";
-    message.textContent = "Seventeen little surprises led to this one special invitation. Your next adventure awaits. ♡";
-    celebrationSound();
-    portalCelebration(110);
-  }, 4500);
+    makePortalCelebration();
+  }, 3500);
 }
 
 function closeBirthdayPortal() {
   document.getElementById("birthdayPortal").classList.remove("active");
-  document.body.style.overflow = "";
 }
 
-/* Floating decorations */
-const decor = document.getElementById("decor");
-["♡", "✧", "🦋", "✿", "♡", "✨", "🌸", "✧"].forEach((symbol, i) => {
-  const el = document.createElement("span");
-  el.className = "floaty";
-  el.textContent = symbol;
-  el.style.left = (5 + i * 12) + "%";
-  el.style.top = (10 + (i % 4) * 21) + "%";
-  el.style.fontSize = (14 + i % 3 * 7) + "px";
-  el.style.animationDelay = (i * -.8) + "s";
-  decor.appendChild(el);
-});
+/* CONFETTI */
+function makePortalCelebration() {
+  const container = document.getElementById("portalParticles");
+  const decorations = ["✨", "💗", "🌸", "🎀", "👑", "⭐", "🦋"];
 
+  for (let i = 0; i < 32; i++) {
+    const particle = document.createElement("span");
+    particle.className = "portal-particle";
+    particle.textContent =
+      decorations[Math.floor(Math.random() * decorations.length)];
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration =
+      (3 + Math.random() * 4) + "s";
+    particle.style.animationDelay =
+      (Math.random() * 1.5) + "s";
+    particle.style.fontSize =
+      (13 + Math.random() * 17) + "px";
+
+    container.appendChild(particle);
+    setTimeout(() => particle.remove(), 8500);
+  }
+}
+
+/* BACKGROUND DECORATIONS */
+const backgroundDecor = document.getElementById("decor");
+const floatingItems = ["♡", "✧", "✿", "🦋", "✦", "·"];
+
+for (let i = 0; i < 22; i++) {
+  const item = document.createElement("span");
+  item.className = "floaty";
+  item.textContent =
+    floatingItems[Math.floor(Math.random() * floatingItems.length)];
+
+  item.style.left = Math.random() * 100 + "%";
+  item.style.top = Math.random() * 100 + "%";
+  item.style.fontSize = (12 + Math.random() * 18) + "px";
+  item.style.animationDelay = Math.random() * 5 + "s";
+
+  backgroundDecor.appendChild(item);
+}
+
+/* START */
 createDoors();
 updateTimer();
-
-setInterval(() => {
-  updateTimer();
-  createDoors();
-  const specialOpen = Date.now() >= birthdayTime;
-  document.getElementById("specialStatus").textContent =
-    specialOpen
-      ? "✧ THE ROYAL ROOM IS OPEN · ENTER ✧"
-      : "🎀 SEALED WITH A LITTLE MAGIC 🎀";
-}, 1000);
+setInterval(updateTimer, 1000);
 </script>
+
 </body>
 </html>
