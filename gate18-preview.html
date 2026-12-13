@@ -648,19 +648,7 @@ button{font-family:inherit;cursor:pointer}
 }
 
 /* MESSAGE */
-
-#celebration{
-  position:absolute;
-  z-index:8;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  text-align:center;
-  padding:20px;
-  pointer-events:none;
-}
+/* HIDE THE COMPLETE BIRTHDAY MESSAGE INITIALLY */
 
 #celebration{
   position:absolute;
@@ -673,22 +661,44 @@ button{font-family:inherit;cursor:pointer}
   text-align:center;
   pointer-events:none;
   padding:15px;
+
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 1s ease;
 }
+
+#celebration.visible{
+  opacity:1;
+  visibility:visible;
+}
+
+/* WORDS INSIDE THE TOP OF THE DOORWAY */
 
 .arch-message{
   position:absolute;
-  top:13%;
-  width:100%;
+  top:32%;
+  left:5%;
+  width:90%;
   display:flex;
-  justify-content:space-around;
+  justify-content:space-between;
   align-items:center;
   font-family:'Cinzel',serif;
-  font-size:clamp(18px,5vw,34px);
+  font-size:clamp(17px,4.5vw,32px);
   font-weight:700;
-  letter-spacing:2px;
+  letter-spacing:1px;
   color:#a65f7c;
   text-shadow:0 0 12px white,0 0 20px #e9b3c7;
 }
+
+#happyWord{
+  transform:rotate(-12deg);
+}
+
+#birthdayWord{
+  transform:rotate(12deg);
+}
+
+
 
 #happyWord{
   transform:rotate(-12deg);
@@ -1245,6 +1255,10 @@ function petalRain(){
 
 function showBirthdayMessage(){
 
+  const celebration = document.getElementById("celebration");
+
+  celebration.classList.add("visible");
+
   const words = [
     ["HAPPIESTT","happyWord"],
     ["BIRTHDAY","birthdayWord"],
@@ -1294,7 +1308,7 @@ function showBirthdayMessage(){
   }
 
   typeNext();
-  }
+}
 
 /* GRAND OPENING */
 
