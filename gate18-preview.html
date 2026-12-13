@@ -648,7 +648,6 @@ button{font-family:inherit;cursor:pointer}
 }
 
 /* MESSAGE */
-/* HIDE THE COMPLETE BIRTHDAY MESSAGE INITIALLY */
 
 #celebration{
   position:absolute;
@@ -661,7 +660,6 @@ button{font-family:inherit;cursor:pointer}
   text-align:center;
   pointer-events:none;
   padding:15px;
-
   opacity:0;
   visibility:hidden;
   transition:opacity 1s ease;
@@ -672,61 +670,18 @@ button{font-family:inherit;cursor:pointer}
   visibility:visible;
 }
 
-/* WORDS INSIDE THE TOP OF THE DOORWAY */
+/* ORIGINAL SINGLE-LINE MESSAGE */
 
-.arch-message{
+#birthdayMessage{
   position:absolute;
-  top:23%;
-  left:5%;
-  width:90%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-
-  /* KEEP YOUR ORIGINAL FONT */
-  font-size:clamp(13px,3vw,21px);
-  font-weight:700;
-  letter-spacing:1px;
-  color:#a65f7c;
-  text-shadow:0 0 12px white,0 0 20px #e9b3c7;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:95%;
+  text-align:center;
+  white-space:nowrap;
+  font-size:clamp(14px,4.2vw,28px);
 }
-
-#happyWord{
-  transform:rotate(-12deg);
-}
-
-#birthdayWord{
-  transform:rotate(12deg);
-}
-
-
-
-#happyWord{
-  transform:rotate(-12deg);
-}
-
-#birthdayWord{
-  transform:rotate(12deg);
-}
-
-.center-message{
-  margin-top:5%;
-  font-family:'Bodoni Moda',serif;
-  font-size:clamp(32px,7vw,48px);
-  font-weight:700;
-  color:#a65f7c;
-  text-shadow:0 0 15px white,0 0 25px #e9b3c7;
-}
-
-#birthdayEmoji{
-  font-family:Arial,sans-serif;
-  font-size:35px;
-  margin-top:5px;
-  opacity:0;
-visibility:hidden;
-}
-
-#birthdayMessage.visible{opacity:1}
 
 #birthdayMessage .letter{
   display:inline-block;
@@ -928,19 +883,11 @@ visibility:hidden;
 
   <canvas id="fireworks"></canvas>
 
-  <!-- ROYAL BIRTHDAY MESSAGE -->
+<!-- ROYAL BIRTHDAY MESSAGE -->
 
 <div id="celebration">
 
-  <div class="arch-message">
-    <span id="happyWord"></span>
-    <span id="birthdayWord"></span>
-  </div>
-
-  <div class="center-message">
-    <div id="madamjiWord"></div>
-    <div id="birthdayEmoji">🎀❤️</div>
-  </div>
+  <div id="birthdayMessage"></div>
 
   <div class="invitation" id="invitation">
     YOUR ROYAL CELEBRATION BEGINS HERE
@@ -1258,64 +1205,49 @@ function petalRain(){
 
 function showBirthdayMessage(){
 
+  const message = document.getElementById("birthdayMessage");
   const celebration = document.getElementById("celebration");
+  const invitation = document.getElementById("invitation");
+  const enterBtn = document.getElementById("enterBtn");
 
+  const text = "HAPPIESTT BIRTHDAY MADAMJI";
+
+  message.innerHTML = "";
   celebration.classList.add("visible");
+  message.classList.add("visible");
 
-  const words = [
-    ["HAPPIESTT","happyWord"],
-    ["BIRTHDAY","birthdayWord"],
-    ["MADAMJI","madamjiWord"]
-  ];
+  let index = 0;
 
-  let wordIndex=0;
-  let letterIndex=0;
+  const interval = setInterval(() => {
 
-  function typeNext(){
+    if(index >= text.length){
 
-    if(wordIndex>=words.length){
+      clearInterval(interval);
 
-      const emoji = document.getElementById("birthdayEmoji");
+      const emoji = document.createElement("span");
+      emoji.textContent = " 🎀❤️";
+      emoji.style.fontFamily = "Arial, sans-serif";
 
-emoji.style.visibility = "visible";
-emoji.style.opacity = "1";
-emoji.style.animation = "letterIn .8s ease both";
+      message.appendChild(emoji);
 
-      setTimeout(()=>{
+      setTimeout(() => {
         invitation.classList.add("show");
         enterBtn.classList.add("show");
-      },1200);
+      }, 1000);
 
       return;
     }
 
-    const [word,id]=words[wordIndex];
-    const element=document.getElementById(id);
+    const span = document.createElement("span");
+    span.className = "letter";
+    span.textContent = text[index] === " " ? "\u00A0" : text[index];
 
-    if(letterIndex<word.length){
+    message.appendChild(span);
 
-      const span=document.createElement("span");
-      span.className="letter";
-      span.textContent=word[letterIndex];
+    index++;
 
-      element.appendChild(span);
-
-      letterIndex++;
-
-      setTimeout(typeNext,150);
-
-    }else{
-
-      wordIndex++;
-      letterIndex=0;
-
-      setTimeout(typeNext,400);
-    }
-  }
-
-  typeNext();
+  }, 155);
 }
-
 /* GRAND OPENING */
 
 let started=false;
