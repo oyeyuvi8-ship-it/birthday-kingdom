@@ -662,21 +662,55 @@ button{font-family:inherit;cursor:pointer}
   pointer-events:none;
 }
 
-#birthdayMessage{
-  font-family:'Bodoni Moda',serif;
-  font-weight:600;
-  font-size:clamp(32px,7vw,65px);
-  line-height:1.5;
-  letter-spacing:1px;
+#celebration{
+  position:absolute;
+  z-index:8;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  pointer-events:none;
+  padding:15px;
+}
+
+.arch-message{
+  position:absolute;
+  top:13%;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  font-family:'Cinzel',serif;
+  font-size:clamp(18px,5vw,34px);
+  font-weight:700;
+  letter-spacing:2px;
   color:#a65f7c;
-  text-shadow:
-    0 2px 0 #fff,
-    0 0 12px #fff,
-    0 0 25px #e9b3c7;
-  max-width:95%;
-  overflow-wrap:anywhere;
-  opacity:0;
-  transition:opacity .5s;
+  text-shadow:0 0 12px white,0 0 20px #e9b3c7;
+}
+
+#happyWord{
+  transform:rotate(-12deg);
+}
+
+#birthdayWord{
+  transform:rotate(12deg);
+}
+
+.center-message{
+  margin-top:5%;
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(38px,9vw,65px);
+  font-weight:700;
+  color:#a65f7c;
+  text-shadow:0 0 15px white,0 0 25px #e9b3c7;
+}
+
+#birthdayEmoji{
+  font-family:Arial,sans-serif;
+  font-size:35px;
+  margin-top:5px;
 }
 
 #birthdayMessage.visible{opacity:1}
@@ -881,19 +915,29 @@ button{font-family:inherit;cursor:pointer}
 
   <canvas id="fireworks"></canvas>
 
-  <!-- BIRTHDAY MESSAGE -->
+  <!-- ROYAL BIRTHDAY MESSAGE -->
 
-  <div id="celebration">
-    <div id="birthdayMessage"></div>
+<div id="celebration">
 
-    <div class="invitation" id="invitation">
-      YOUR ROYAL CELEBRATION BEGINS HERE
-    </div>
-
-    <button class="enter-btn" id="enterBtn">
-      ENTER YOUR BIRTHDAY KINGDOM ♛
-    </button>
+  <div class="arch-message">
+    <span id="happyWord"></span>
+    <span id="birthdayWord"></span>
   </div>
+
+  <div class="center-message">
+    <div id="madamjiWord"></div>
+    <div id="birthdayEmoji">🎀❤️</div>
+  </div>
+
+  <div class="invitation" id="invitation">
+    YOUR ROYAL CELEBRATION BEGINS HERE
+  </div>
+
+  <button class="enter-btn" id="enterBtn">
+    ENTER YOUR BIRTHDAY KINGDOM ♛
+  </button>
+
+</div>
 
 </div>
 
@@ -1200,40 +1244,57 @@ function petalRain(){
 /* MESSAGE LETTER BY LETTER */
 
 function showBirthdayMessage(){
-  const text="HAPPIESTT BIRTHDAY MADAMJI";
 
-  message.innerHTML="";
-  message.classList.add("visible");
+  const words = [
+    ["HAPPIESTT","happyWord"],
+    ["BIRTHDAY","birthdayWord"],
+    ["MADAMJI","madamjiWord"]
+  ];
 
-  let index=0;
+  let wordIndex=0;
+  let letterIndex=0;
 
-  const interval=setInterval(()=>{
-    if(index>=text.length){
-      clearInterval(interval);
+  function typeNext(){
 
-      // Add emojis separately to avoid missing-glyph boxes
-      const emoji=document.createElement("span");
-      emoji.textContent=" 🎀❤️";
-      emoji.style.fontFamily="Arial, sans-serif";
-      message.appendChild(emoji);
+    if(wordIndex>=words.length){
+
+      document.getElementById("birthdayEmoji")
+        .style.animation="letterIn .8s ease both";
 
       setTimeout(()=>{
         invitation.classList.add("show");
         enterBtn.classList.add("show");
-      },1000);
+      },1200);
 
       return;
     }
 
-    const char=text[index];
-    const span=document.createElement("span");
-    span.className="letter";
-    span.textContent=char===" "?"\u00A0":char;
-    message.appendChild(span);
+    const [word,id]=words[wordIndex];
+    const element=document.getElementById(id);
 
-    index++;
-  },155);
-}
+    if(letterIndex<word.length){
+
+      const span=document.createElement("span");
+      span.className="letter";
+      span.textContent=word[letterIndex];
+
+      element.appendChild(span);
+
+      letterIndex++;
+
+      setTimeout(typeNext,150);
+
+    }else{
+
+      wordIndex++;
+      letterIndex=0;
+
+      setTimeout(typeNext,400);
+    }
+  }
+
+  typeNext();
+  }
 
 /* GRAND OPENING */
 
