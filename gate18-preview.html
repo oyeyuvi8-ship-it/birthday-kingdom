@@ -681,6 +681,10 @@ button{font-family:inherit;cursor:pointer}
   text-align:center;
   white-space:nowrap;
   font-size:clamp(12px,3.4vw,23px);
+  display:flex;
+flex-direction:column;
+align-items:center;
+gap:3px;
 }
 
 #birthdayMessage .letter{
@@ -1210,44 +1214,67 @@ function showBirthdayMessage(){
   const invitation = document.getElementById("invitation");
   const enterBtn = document.getElementById("enterBtn");
 
-  const text = "HAPPIESTT BIRTHDAY MADAMJI";
-
   message.innerHTML = "";
   celebration.classList.add("visible");
   message.classList.add("visible");
 
-  let index = 0;
+  const topLine = document.createElement("div");
+  const bottomLine = document.createElement("div");
 
-  const interval = setInterval(() => {
+  message.appendChild(topLine);
+  message.appendChild(bottomLine);
 
-    if(index >= text.length){
+  const lines = [
+    ["HAPPIESTT BIRTHDAY", topLine],
+    ["MADAMJI", bottomLine]
+  ];
 
-      clearInterval(interval);
+  let lineIndex = 0;
+  let letterIndex = 0;
+
+  function typeNext(){
+
+    if(lineIndex >= lines.length){
 
       const emoji = document.createElement("span");
       emoji.textContent = " 🎀❤️";
       emoji.style.fontFamily = "Arial, sans-serif";
+      bottomLine.appendChild(emoji);
 
-      message.appendChild(emoji);
-
-      setTimeout(() => {
+      setTimeout(()=>{
         invitation.classList.add("show");
         enterBtn.classList.add("show");
-      }, 1000);
+      },1000);
 
       return;
     }
 
-    const span = document.createElement("span");
-    span.className = "letter";
-    span.textContent = text[index] === " " ? "\u00A0" : text[index];
+    const [word, element] = lines[lineIndex];
 
-    message.appendChild(span);
+    if(letterIndex < word.length){
 
-    index++;
+      const span = document.createElement("span");
+      span.className = "letter";
+      span.textContent = word[letterIndex] === " "
+        ? "\u00A0"
+        : word[letterIndex];
 
-  }, 155);
-}
+      element.appendChild(span);
+      letterIndex++;
+
+      setTimeout(typeNext,155);
+
+    }else{
+
+      lineIndex++;
+      letterIndex = 0;
+
+      setTimeout(typeNext,400);
+    }
+  }
+
+  typeNext();
+  }
 /* GRAND OPENING */
 
 let started=false;
