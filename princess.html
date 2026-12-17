@@ -1,0 +1,1129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madamji's Birthday Kingdom</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root{
+  --pink:#f2d6df;
+  --rose:#bd7189;
+  --deep:#71394e;
+  --gold:#c49b58;
+  --ivory:#fff9f1;
+  --wine:#542b3d;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--wine);
+  font-family:'Cormorant Garamond',serif;
+  background:
+    radial-gradient(circle at 12% 12%,#fffaf5 0,transparent 34%),
+    radial-gradient(circle at 88% 85%,#e8c3d0 0,transparent 38%),
+    linear-gradient(135deg,#f8e9e9,#ead0d6,#f9eee5);
+  overflow-x:hidden;
+}
+
+button{font:inherit;cursor:pointer}
+
+.page{
+  min-height:100vh;
+  display:none;
+  position:relative;
+  padding:35px 18px 55px;
+  overflow:hidden;
+  animation:pageIn .9s ease both;
+}
+
+.page.active{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.ambient{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+
+.sparkle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#fff9d9;
+  box-shadow:0 0 12px 4px #fff2bd;
+  animation:twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:.15;transform:scale(.6)}
+  50%{opacity:1;transform:scale(1.6)}
+}
+
+.float-star{
+  position:absolute;
+  color:#c17b91;
+  opacity:0;
+  animation:floatUp 12s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(30px) rotate(0);opacity:0}
+  15%{opacity:.4}
+  85%{opacity:.3}
+  100%{transform:translateY(-110vh) rotate(45deg);opacity:0}
+}
+
+.content{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:950px;
+  text-align:center;
+}
+
+.eyebrow{
+  font-family:'Playfair Display',serif;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#9b6475;
+  font-size:11px;
+}
+
+.gold-line{
+  width:125px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:18px auto;
+}
+
+.script{
+  font-family:'Great Vibes',cursive;
+  font-weight:400;
+  color:var(--deep);
+}
+
+.royal-btn{
+  border:1px solid #d0ae75;
+  border-radius:40px;
+  padding:14px 29px;
+  color:#fffaf3;
+  background:linear-gradient(120deg,#a66b7e,#71394e,#a66b7e);
+  box-shadow:0 8px 22px #75405235,inset 0 1px 1px #ffffff70;
+  letter-spacing:1.5px;
+  font-family:'Playfair Display',serif;
+  font-size:12px;
+  transition:.35s;
+}
+
+.royal-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 13px 28px #75405245;
+}
+
+/* FIRST PAGE */
+
+#welcome{
+  justify-content:flex-start;
+  padding-top:25px;
+}
+
+.garland-area{
+  width:min(850px,100%);
+  margin:0 auto;
+  position:relative;
+}
+
+.garland{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:clamp(3px,1.5vw,13px);
+  width:100%;
+  padding:0 5px;
+}
+
+.garland::before{
+  content:"";
+  position:absolute;
+  height:35px;
+  left:3%;
+  right:3%;
+  top:0;
+  border-top:2px solid #b78b58;
+  border-radius:50%;
+  transform:translateY(10px);
+}
+
+.flag{
+  position:relative;
+  z-index:1;
+  width:clamp(28px,6vw,54px);
+  height:clamp(42px,8vw,68px);
+  margin-top:10px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding-bottom:7px;
+  color:#754052;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(15px,3.7vw,27px);
+  font-weight:700;
+  background:linear-gradient(145deg,#fff9f2,#eac3cf);
+  border:1px solid #c8a16b;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+  filter:drop-shadow(0 5px 5px #85566b30);
+  transform-origin:top center;
+  animation:swing 3s ease-in-out infinite alternate;
+}
+
+.flag:nth-child(even){animation-delay:-1.5s}
+.flag:nth-child(3n){background:linear-gradient(145deg,#fffaf0,#e8d3b4)}
+
+@keyframes swing{
+  from{transform:rotate(-4deg)}
+  to{transform:rotate(4deg)}
+}
+
+.second-garland{margin-top:4px}
+.second-garland .flag{margin-top:8px}
+
+.welcome-stage{
+  width:min(790px,100%);
+  margin:30px auto 0;
+  padding:clamp(34px,7vw,70px) 20px;
+  position:relative;
+  border:1px solid #c6a36e;
+  outline:1px solid #c6a36e70;
+  outline-offset:7px;
+  border-radius:48% 48% 20px 20px / 18% 18% 20px 20px;
+  background:
+    radial-gradient(ellipse at top,#fffdf8 0,transparent 68%),
+    linear-gradient(145deg,#fff7f0ed,#f0d8dfed);
+  box-shadow:0 25px 70px #79465c25,inset 0 0 45px #fff;
+}
+
+.welcome-stage::before,
+.welcome-stage::after{
+  content:"✧";
+  position:absolute;
+  color:#c39b5c;
+  font-size:30px;
+  animation:twinkle 3s infinite;
+}
+.welcome-stage::before{top:18px;left:25px}
+.welcome-stage::after{top:18px;right:25px}
+
+.crown{
+  font-size:45px;
+  color:#c49b58;
+  text-shadow:0 4px 12px #d6b77c;
+  animation:crownGlow 3s infinite;
+}
+
+@keyframes crownGlow{
+  50%{filter:drop-shadow(0 0 14px #e4c47d)}
+}
+
+.welcome-title{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(48px,10vw,85px);
+  margin:13px 0 0;
+  line-height:1.12;
+  color:#754052;
+  text-shadow:0 3px 0 #fff8ef,0 8px 25px #9d607344;
+  animation:titleReveal 1.5s ease both;
+}
+
+@keyframes titleReveal{
+  from{opacity:0;transform:translateY(18px);letter-spacing:5px}
+  to{opacity:1;transform:translateY(0);letter-spacing:0}
+}
+
+.welcome-sub{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(13px,3vw,17px);
+  letter-spacing:2px;
+  color:#936174;
+  margin:16px 0;
+  line-height:1.7;
+}
+
+.welcome-note{
+  max-width:480px;
+  margin:20px auto 27px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(23px,5vw,29px);
+  line-height:1.35;
+  font-weight:600;
+  color:#815064;
+  text-shadow:0 1px 0 #fff;
+}
+
+.ornament{
+  color:#bd9560;
+  letter-spacing:8px;
+  font-size:18px;
+  margin:17px 0;
+}
+
+.small-note{
+  font-size:15px;
+  color:#9d7584;
+  margin-top:17px;
+}
+
+/* LETTER PAGE */
+
+#letterPage{justify-content:center}
+
+.letter-heading{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(45px,9vw,68px);
+  margin:0 0 5px;
+  color:#754052;
+}
+
+.envelope-scene{
+  width:min(490px,92vw);
+  height:390px;
+  margin:35px auto 10px;
+  position:relative;
+  perspective:1100px;
+}
+
+.envelope{
+  position:absolute;
+  bottom:25px;
+  width:100%;
+  height:235px;
+  border:1px solid #c69c68;
+  border-radius:5px 5px 12px 12px;
+  background:linear-gradient(145deg,#f6dce2,#e8becb);
+  box-shadow:0 18px 38px #74465a30;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.envelope-back{
+  position:absolute;
+  inset:0;
+  border-radius:5px 5px 12px 12px;
+  background:linear-gradient(145deg,#f8e7e9,#e9c6d0);
+  z-index:0;
+}
+
+/* Letter is completely hidden before opening */
+.letter-paper{
+  position:absolute;
+  z-index:1;
+  left:5%;
+  width:90%;
+  bottom:20px;
+  height:280px;
+  padding:22px 19px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#fffdf6,#fff4e9);
+  border:1px solid #d1b47e;
+  box-shadow:0 4px 15px #69415220;
+  transform:translateY(135px) scale(.94);
+  opacity:0;
+  visibility:hidden;
+  transition:
+    transform 1.8s cubic-bezier(.2,.7,.2,1),
+    opacity .5s ease,
+    visibility 0s linear 1.8s;
+}
+
+.letter-paper h2{
+  font-family:'Great Vibes',cursive;
+  font-size:34px;
+  color:#8d5267;
+  margin:0 0 10px;
+}
+
+.letter-copy{
+  font-size:16px;
+  line-height:1.42;
+  text-align:left;
+  color:#705565;
+}
+
+.letter-sign{
+  font-family:'Great Vibes',cursive;
+  font-size:25px;
+  text-align:right;
+  color:#995e73;
+  margin-top:8px;
+}
+
+/* Envelope front folds cover the letter */
+.envelope-front{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  border-radius:5px 5px 12px 12px;
+  background:linear-gradient(145deg,#f1d1db,#e8bfcc);
+  clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);
+  pointer-events:none;
+}
+
+.envelope-flap{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:130px;
+  background:linear-gradient(145deg,#fff0f1,#e9c5d0);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform 1s ease;
+  z-index:6;
+  filter:drop-shadow(0 3px 3px #8c596455);
+  pointer-events:none;
+}
+
+.seal{
+  position:absolute;
+  left:50%;
+  top:82px;
+  transform:translateX(-50%);
+  z-index:8;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 35% 30%,#d9a2ad,#9d536a);
+  color:#fff3e6;
+  font-size:25px;
+  border:2px solid #d8b778;
+  box-shadow:0 4px 12px #75405245;
+  transition:opacity .35s,transform .5s;
+  pointer-events:none;
+}
+
+.envelope.open .seal{
+  opacity:0;
+  transform:translateX(-50%) scale(.3);
+}
+
+.envelope.open .envelope-flap{
+  transform:rotateX(180deg);
+  z-index:0;
+}
+
+.envelope.open .letter-paper{
+  z-index:3;
+  opacity:1;
+  visibility:visible;
+  transform:translateY(-155px) scale(1);
+  transition:
+    transform 2s cubic-bezier(.2,.7,.2,1) .65s,
+    opacity .5s ease .65s,
+    visibility 0s;
+}
+
+.envelope-hint{
+  font-family:'Playfair Display',serif;
+  color:#916779;
+  font-size:13px;
+  letter-spacing:1px;
+  margin-top:12px;
+  animation:hintPulse 2s infinite;
+}
+
+@keyframes hintPulse{
+  50%{opacity:.5}
+}
+
+.continue-letter{display:none;margin-top:18px}
+
+/* PALACE PAGE */
+
+#palacePage{justify-content:center}
+
+.palace-frame{
+  width:min(760px,100%);
+  padding:clamp(28px,6vw,55px) 18px;
+  border:1px solid #c6a36e;
+  outline:1px solid #c6a36e70;
+  outline-offset:7px;
+  border-radius:220px 220px 18px 18px;
+  background:linear-gradient(160deg,#fffaf2ed,#f0d9e0ed);
+  box-shadow:0 20px 55px #70445825,inset 0 0 35px #fff;
+  overflow:hidden;
+}
+
+.palace-title{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(48px,9vw,75px);
+  margin:8px 0;
+  color:#754052;
+}
+
+.identity{
+  margin:20px auto;
+  padding:22px 12px;
+  border-top:1px solid #c7a36c;
+  border-bottom:1px solid #c7a36c;
+  width:100%;
+  overflow:hidden;
+}
+
+.identity small{
+  letter-spacing:4px;
+  font-family:'Playfair Display',serif;
+  color:#a27a55;
+  font-size:12px;
+}
+
+.identity h2{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(48px,11vw,80px);
+  line-height:1.25;
+  margin:10px auto 2px;
+  padding:0 4px;
+  color:#8b4d65;
+  white-space:nowrap;
+  animation:revealGlow 3s infinite;
+
+}
+
+@keyframes revealGlow{
+  50%{text-shadow:0 0 18px #e9b9c8}
+}
+
+.identity p{
+  font-size:19px;
+  margin:5px;
+}
+
+.palace-cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:25px;
+}
+
+.palace-card{
+  border:1px solid #c7a36c;
+  border-radius:12px;
+  padding:20px 9px;
+  background:linear-gradient(145deg,#fffaf3,#f0dce1);
+  box-shadow:0 8px 20px #80526818;
+  color:#744356;
+  transition:.3s;
+  min-width:0;
+}
+
+.palace-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 14px 25px #80526830;
+}
+
+.palace-card .symbol{
+  font-size:27px;
+  display:block;
+  margin-bottom:8px;
+}
+
+.palace-card strong{
+  font-family:'Playfair Display',serif;
+  font-size:14px;
+  display:block;
+}
+
+.palace-card small{
+  display:block;
+  font-size:13px;
+  margin-top:7px;
+}
+
+/* KINGDOM MAP */
+
+#mapPage{
+  justify-content:flex-start;
+  padding-top:55px;
+}
+
+.map-title{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(48px,9vw,72px);
+  margin:5px 0;
+  color:#754052;
+}
+
+.map-subtitle{
+  font-size:18px;
+  color:#8c6374;
+}
+
+.map-frame{
+  width:min(850px,100%);
+  margin:25px auto 0;
+  padding:25px 15px;
+  border:1px solid #c7a36c;
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at center,#fffaf2e8,#f1dce2e8);
+  box-shadow:0 15px 45px #75405220,inset 0 0 35px #fff;
+  position:relative;
+}
+
+.map-decoration{
+  font-size:23px;
+  color:#c19a60;
+  letter-spacing:10px;
+  margin:5px 0 20px;
+}
+
+.map-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  max-width:680px;
+  margin:auto;
+}
+
+.destination{
+  min-height:120px;
+  padding:17px 9px;
+  border:1px solid #c9a879;
+  border-radius:15px;
+  background:linear-gradient(145deg,#fffdf8,#f2dfe4);
+  box-shadow:0 7px 17px #74465a18;
+  color:#754052;
+  transition:.35s;
+  position:relative;
+  overflow:hidden;
+}
+
+.destination:before{
+  content:"";
+  position:absolute;
+  top:-45px;
+  right:-35px;
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  background:#e8c8d2;
+  opacity:.35;
+}
+
+.destination:hover{
+  transform:translateY(-5px) scale(1.015);
+  box-shadow:0 13px 25px #74465a30;
+}
+
+.destination .number{
+  display:block;
+  font-size:11px;
+  letter-spacing:2px;
+  color:#b28a58;
+}
+
+.destination .dest-icon{
+  display:block;
+  font-size:27px;
+  margin:6px 0;
+}
+
+.destination strong{
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+}
+
+.back-btn{
+  margin-top:25px;
+  background:transparent;
+  border:1px solid #b99467;
+  border-radius:30px;
+  color:#815366;
+  padding:10px 22px;
+  font-size:14px;
+}
+
+/* POPUP */
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#3d2134a8;
+  backdrop-filter:blur(7px);
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
+
+.overlay.show{
+  display:flex;
+  animation:pageIn .4s ease;
+}
+
+.popup{
+  width:min(470px,100%);
+  padding:35px 24px;
+  background:linear-gradient(145deg,#fffaf2,#f1dce3);
+  border:1px solid #c9a36a;
+  border-radius:18px;
+  box-shadow:0 20px 60px #2a1024;
+  text-align:center;
+  position:relative;
+}
+
+.popup:before{
+  content:"✧";
+  color:#c49b58;
+  font-size:28px;
+  position:absolute;
+  top:10px;
+  left:15px;
+}
+
+.popup h2{
+  font-family:'Great Vibes',cursive;
+  font-size:45px;
+  color:#81475e;
+  margin:7px 0 15px;
+}
+
+.popup p{
+  font-size:20px;
+  line-height:1.55;
+  color:#755667;
+}
+
+.popup-close{
+  margin-top:16px;
+  padding:10px 25px;
+  border:1px solid #c4a06d;
+  border-radius:30px;
+  background:#87536a;
+  color:white;
+}
+
+/* MOBILE */
+
+@media(max-width:520px){
+  .page{padding-left:13px;padding-right:13px}
+  .welcome-stage{margin-top:25px}
+  .flag{height:47px}
+  .envelope-scene{height:390px}
+  .letter-paper{height:270px;padding:17px 13px}
+  .letter-copy{font-size:14px}
+  .letter-paper h2{font-size:30px}
+  .letter-sign{font-size:22px}
+  .identity h2{font-size:clamp(43px,11vw,65px)}
+  .palace-cards{gap:7px}
+  .palace-card{padding:15px 5px}
+  .palace-card strong{font-size:11px}
+  .palace-card small{font-size:11px}
+  .map-grid{gap:9px}
+  .destination{min-height:110px;padding:13px 5px}
+  .destination strong{font-size:14px}
+}
+
+@media(max-width:360px){
+  .flag{width:26px;font-size:14px}
+  .identity h2{font-size:42px}
+  .palace-card strong{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient" id="ambient"></div>
+
+<!-- PAGE 1: ROYAL WELCOME -->
+<section class="page active" id="welcome">
+  <div class="content">
+
+    <div class="garland-area">
+      <div class="garland">
+        <span class="flag">H</span>
+        <span class="flag">A</span>
+        <span class="flag">P</span>
+        <span class="flag">P</span>
+        <span class="flag">Y</span>
+      </div>
+
+      <div class="garland second-garland">
+        <span class="flag">B</span>
+        <span class="flag">I</span>
+        <span class="flag">R</span>
+        <span class="flag">T</span>
+        <span class="flag">H</span>
+        <span class="flag">D</span>
+        <span class="flag">A</span>
+        <span class="flag">Y</span>
+      </div>
+    </div>
+
+    <div class="welcome-stage">
+      <div class="crown">♛</div>
+      <div class="eyebrow">A celebration made extraordinary</div>
+
+      <h1 class="welcome-title">A Royal Celebration</h1>
+
+      <div class="gold-line"></div>
+
+      <p class="welcome-sub">
+        A LITTLE KINGDOM. ONE VERY SPECIAL PRINCESS.
+      </p>
+
+      <div class="ornament">✧ ❀ ✧</div>
+
+      <p class="welcome-note">
+        Some celebrations deserve more than candles and cake.
+        Some deserve an entire kingdom.
+      </p>
+
+      <button class="royal-btn" onclick="goTo('letterPage')">
+        ENTER THE CELEBRATION ♛
+      </button>
+
+      <div class="small-note">
+        Your special little world awaits...
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2: LETTER -->
+<section class="page" id="letterPage">
+  <div class="content">
+
+    <h1 class="letter-heading">A Letter for You</h1>
+    <div class="gold-line"></div>
+
+    <div class="envelope-scene">
+
+      <div class="envelope" id="envelope"
+           role="button" tabindex="0"
+           aria-label="Open your birthday letter"
+           onclick="openLetter()"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
+
+        <div class="envelope-back"></div>
+
+        <div class="letter-paper" id="letterPaper">
+          <h2>Dear Princess,</h2>
+
+          <div class="letter-copy">
+            Today is not just another date on the calendar.
+            It is a day to celebrate someone who makes ordinary
+            moments feel a little more special.
+
+            <br><br>
+
+            May your days be filled with laughter, beautiful
+            surprises, little victories and countless reasons
+            to smile. May you always find magic in the smallest
+            things and remember how special your presence is.
+
+            <br><br>
+
+            This little kingdom was made to celebrate you.
+          </div>
+
+          <div class="letter-sign">With lots of wishes ♡</div>
+        </div>
+
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="seal">♥</div>
+      </div>
+    </div>
+
+    <div class="envelope-hint" id="envelopeHint">
+      ✧ TAP THE ENVELOPE TO OPEN ✧
+    </div>
+
+    <button class="royal-btn continue-letter" id="continueLetter"
+      onclick="goTo('palacePage')">
+      CONTINUE TO YOUR KINGDOM ♛
+    </button>
+
+  </div>
+</section>
+
+<!-- PAGE 3: ROYAL PALACE -->
+<section class="page" id="palacePage">
+  <div class="content">
+
+    <div class="palace-frame">
+      <div class="crown">♛</div>
+
+      <div class="eyebrow">The royal palace welcomes you</div>
+
+      <h1 class="palace-title">Your Majesty</h1>
+
+      <div class="identity">
+        <small>HER ROYAL HIGHNESS</small>
+        <h2>MADAMJI<span>🎀</span></h2>
+        <p>The one and only princess of this kingdom.</p>
+      </div>
+
+      <p style="font-size:19px;color:#805b6c">
+        Every little corner of this kingdom has been prepared
+        for a celebration as special as you.
+      </p>
+
+      <div class="palace-cards">
+
+        <button class="palace-card" onclick="showPopup('decree')">
+          <span class="symbol">📜</span>
+          <strong>ROYAL DECREE</strong>
+          <small>A royal announcement</small>
+        </button>
+
+        <button class="palace-card" onclick="showPopup('promise')">
+          <span class="symbol">💌</span>
+          <strong>ROYAL PROMISE</strong>
+          <small>A little promise</small>
+        </button>
+
+        <button class="palace-card" onclick="goTo('mapPage')">
+          <span class="symbol">✧</span>
+          <strong>KINGDOM MAP</strong>
+          <small>Explore your kingdom</small>
+        </button>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4: KINGDOM MAP -->
+<section class="page" id="mapPage">
+  <div class="content">
+
+    <div class="eyebrow">Your kingdom is ready</div>
+
+    <h1 class="map-title">The Kingdom Map</h1>
+
+    <div class="gold-line"></div>
+
+    <p class="map-subtitle">
+      Eight little destinations. Eight different surprises.
+    </p>
+
+    <div class="map-frame">
+
+      <div class="map-decoration">✧ ❀ ♛ ❀ ✧</div>
+
+      <div class="map-grid">
+
+        <button class="destination" onclick="openDestination(0)">
+          <span class="number">DESTINATION 01</span>
+          <span class="dest-icon">♛</span>
+          <strong>Royal Palace</strong>
+        </button>
+
+        <button class="destination" onclick="openDestination(1)">
+          <span class="number">DESTINATION 02</span>
+          <span class="dest-icon">🌸</span>
+          <strong>Memory Garden</strong>
+        </button>
+
+        <button class="destination" onclick="openDestination(2)">
+          <span class="number">DESTINATION 03</span>
+          <span class="dest-icon">📖</span>
+          <strong>Secret Library</strong>
+  </button>
+
+        <button class="destination" onclick="openDestination(6)">
+          <span class="number">DESTINATION 07</span>
+          <span class="dest-icon">🎭</span>
+          <strong>Royal Theatre</strong>
+        </button>
+
+        <button class="destination" onclick="openDestination(7)">
+          <span class="number">DESTINATION 08</span>
+          <span class="dest-icon">🎂</span>
+          <strong>Crystal Ballroom</strong>
+        </button>
+
+      </div>
+
+      <div class="map-decoration" style="margin-top:22px">
+        ✧ ♡ ✧
+      </div>
+    </div>
+
+    <button class="back-btn" onclick="goTo('palacePage')">
+      ← Return to Royal Palace
+    </button>
+
+  </div>
+</section>
+
+<!-- POPUP -->
+<div class="overlay" id="overlay" onclick="closePopup(event)">
+  <div class="popup" onclick="event.stopPropagation()">
+
+    <div class="crown">♛</div>
+    <h2 id="popupTitle">A Royal Message</h2>
+    <p id="popupText"></p>
+
+    <button class="popup-close" onclick="hidePopup()">
+      CLOSE ✧
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+/* AMBIENT DECORATIONS */
+
+const ambient=document.getElementById("ambient");
+
+for(let i=0;i<35;i++){
+  const s=document.createElement("span");
+  s.className="sparkle";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*4+"s";
+  s.style.animationDuration=(2+Math.random()*4)+"s";
+  ambient.appendChild(s);
+}
+
+for(let i=0;i<14;i++){
+  const h=document.createElement("span");
+  h.className="float-star";
+  h.textContent="✧";
+  h.style.left=Math.random()*100+"%";
+  h.style.bottom="-20px";
+  h.style.animationDelay=Math.random()*10+"s";
+  h.style.animationDuration=(8+Math.random()*8)+"s";
+  ambient.appendChild(h);
+}
+
+/* PAGE NAVIGATION */
+
+function goTo(id){
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ENVELOPE OPENING SEQUENCE */
+
+let letterOpened=false;
+
+function openLetter(){
+
+  if(letterOpened) return;
+
+  letterOpened=true;
+
+  const envelope=document.getElementById("envelope");
+  const hint=document.getElementById("envelopeHint");
+  const continueButton=document.getElementById("continueLetter");
+
+  hint.textContent="Your letter is being revealed...";
+
+  // Seal fades, then flap opens and the letter rises.
+  envelope.classList.add("open");
+
+  // Show the next button after the letter has emerged.
+  setTimeout(()=>{
+    hint.textContent="A little message, written especially for you.";
+    continueButton.style.display="inline-block";
+  },2900);
+}
+
+/* ROYAL DECREE AND PROMISE */
+
+function showPopup(type){
+
+  const title=document.getElementById("popupTitle");
+  const text=document.getElementById("popupText");
+
+  if(type==="decree"){
+
+    title.textContent="The Royal Decree";
+
+    text.textContent=
+      "By the royal order of this kingdom, today is officially declared a day of happiness, laughter, celebration and unlimited princess treatment. The royal subject of this decree is none other than MADAMJI🎀. Let the celebrations begin!";
+
+  }else{
+
+    title.textContent="The Royal Promise";
+
+    text.textContent=
+      "A little promise from this kingdom: may this celebration remind you to keep smiling, keep believing in yourself and never forget that you deserve kindness, happiness and beautiful moments. And may this little kingdom always remain a reminder of a special day.";
+
+  }
+
+  document.getElementById("overlay").classList.add("show");
+}
+
+function hidePopup(){
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function closePopup(event){
+  if(event.target.id==="overlay") hidePopup();
+}
+
+/* KINGDOM DESTINATIONS */
+
+const destinations=[
+  "Royal Palace",
+  "Memory Garden",
+  "Secret Library",
+  "Treasure Vault",
+  "Wonder Tower",
+  "Wishing Garden",
+  "Royal Theatre",
+  "Crystal Ballroom"
+];
+
+function openDestination(index){
+
+  if(index===0){
+    goTo("palacePage");
+    return;
+  }
+
+  document.getElementById("popupTitle").textContent=
+    destinations[index];
+
+  document.getElementById("popupText").textContent=
+    "A special experience is being prepared for this destination. Its own decorations, animations and interactive surprise will be designed as part of the next stage of the kingdom.";
+
+  document.getElementById("overlay").classList.add("show");
+}
+
+</script>
+
+</body>
+</html
