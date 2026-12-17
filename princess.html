@@ -723,6 +723,247 @@ button{font:inherit;cursor:pointer}
   color:white;
 }
 
+/* MEMORY GARDEN */
+#memoryGardenPage {
+  justify-content: flex-start;
+  padding-top: 35px;
+  background:
+    radial-gradient(ellipse at 50% 20%, #fffdf5 0%, transparent 55%),
+    linear-gradient(160deg, #f8e9e9, #ead0d9, #f8eee5);
+}
+
+.memory-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 10vw, 76px);
+  color: #754052;
+  margin: 5px 0;
+}
+
+.memory-subtitle {
+  font-size: 19px;
+  color: #8c6374;
+  margin: 8px 0 25px;
+}
+
+.memory-ornament {
+  color: #bd9560;
+  letter-spacing: 8px;
+  margin: 15px;
+  font-size: 20px;
+}
+
+.memory-panel {
+  width: 100%;
+  padding: 24px 14px;
+  border: 1px solid #c6a36e;
+  outline: 1px solid #c6a36e55;
+  outline-offset: 5px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fffaf2ed, #f0dce3ed);
+  box-shadow: 0 18px 45px #75405225, inset 0 0 30px #fff;
+}
+
+.memory-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: #986276;
+  margin: 12px 0 20px;
+}
+
+.featured-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.featured-card {
+  padding: 7px;
+  background: linear-gradient(145deg, #fffdf8, #f4e3df);
+  border: 1px solid #c5a16c;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px #70445825;
+  transform: rotate(-2deg);
+  min-width: 0;
+  cursor: pointer;
+}
+
+.featured-card:nth-child(2) {
+  transform: translateY(-10px) rotate(2deg);
+}
+
+.featured-card:nth-child(3) {
+  transform: rotate(-1deg);
+}
+
+.featured-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #dfc9b9;
+}
+
+.featured-card p {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  color: #805064;
+  margin: 9px 2px 5px;
+  line-height: 1.4;
+}
+
+.memory-divider {
+  height: 1px;
+  margin: 30px auto;
+  width: 75%;
+  background: linear-gradient(90deg, transparent, #c49b58, transparent);
+}
+
+.release-btn {
+  margin: 12px auto;
+}
+
+.bubble-stage {
+  position: relative;
+  height: 390px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid #d5b58d;
+  background:
+    radial-gradient(circle at 50% 100%, #fff8f1, transparent 65%),
+    linear-gradient(180deg, #f9e9ec, #f1d6df);
+  display: none;
+  margin-top: 20px;
+}
+
+.bubble-stage.active {
+  display: block;
+}
+
+.memory-bubble {
+  position: absolute;
+  bottom: -155px;
+  width: clamp(76px, 23vw, 125px);
+  padding: 5px;
+  border: 1px solid #c5a16c;
+  border-radius: 8px;
+  background: #fffaf3;
+  box-shadow: 0 7px 20px #75405230;
+  cursor: pointer;
+  animation: memoryRise var(--duration) linear forwards;
+  animation-delay: var(--delay);
+}
+
+.memory-bubble img {
+  width: 100%;
+  height: 115px;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
+
+@keyframes memoryRise {
+  0% {
+    transform: translateY(0) rotate(-7deg);
+    opacity: 0;
+  }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% {
+    transform: translateY(-570px) rotate(9deg);
+    opacity: 0;
+  }
+}
+
+.solo-frame {
+  width: min(290px, 85%);
+  margin: 20px auto;
+  padding: 12px;
+  border: 1px solid #c6a36e;
+  background: linear-gradient(145deg, #fffdf7, #f1dce2);
+  border-radius: 12px;
+  box-shadow: 0 14px 35px #75405230;
+  display: none;
+  animation: pageIn 1s ease both;
+}
+
+.solo-frame.revealed {
+  display: block;
+}
+
+.solo-frame img {
+  display: block;
+  width: 100%;
+  max-height: 390px;
+  object-fit: cover;
+  border: 1px solid #ddc6b6;
+}
+
+.solo-caption {
+  font-family: 'Great Vibes', cursive;
+  font-size: 29px;
+  color: #854c63;
+  margin: 13px 0 3px;
+}
+
+.memory-closing {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(29px, 6vw, 42px);
+  line-height: 1.3;
+  color: #854c63;
+  margin: 25px auto 15px;
+}
+
+.memory-back {
+  margin: 25px auto 5px;
+}
+
+.photo-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #24131fdc;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-lightbox.show {
+  display: flex;
+}
+
+.photo-lightbox img {
+  max-width: 95%;
+  max-height: 82vh;
+  object-fit: contain;
+  border: 5px solid #fff8ee;
+  border-radius: 5px;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.photo-lightbox button {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  border: 1px solid #e4c99b;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  color: white;
+  background: #805064;
+  font-size: 23px;
+}
+
+@media(max-width:380px) {
+  .featured-gallery { gap: 6px; }
+  .featured-card { padding: 5px; }
+  .featured-card p { font-size: 10px; }
+  .bubble-stage { height: 350px; }
+  }
+  
 /* MOBILE */
 
 @media(max-width:520px){
@@ -1000,6 +1241,125 @@ button{font:inherit;cursor:pointer}
   </div>
 </section>
 
+<!-- PAGE 5: MEMORY GARDEN -->
+<section class="page" id="memoryGardenPage">
+  <div class="content">
+
+    <div class="eyebrow">A garden of treasured moments</div>
+    <h1 class="memory-heading">Memory Garden</h1>
+
+    <div class="gold-line"></div>
+
+    <p class="memory-subtitle">
+      Some moments deserve to bloom forever.
+    </p>
+
+    <div class="memory-panel">
+
+      <div class="memory-ornament">✧ ❀ ♛ ❀ ✧</div>
+
+      <div class="memory-section-title">
+        THREE LITTLE TREASURES
+      </div>
+
+      <div class="featured-gallery">
+
+        <div class="featured-card"
+             onclick="openPhoto('memories/blue.jpg')">
+          <img src="memories/blue.jpg"
+               alt="Featured memory one">
+          <p>A moment worth keeping ✧</p>
+        </div>
+
+        <div class="featured-card"
+             onclick="openPhoto('memories/IMG-20251228-WA0081.jpg')">
+          <img src="memories/IMG-20251228-WA0081.jpg"
+               alt="Featured memory two">
+          <p>One for the memories ♡</p>
+        </div>
+
+        <div class="featured-card"
+             onclick="openPhoto('memories/saree.jpg')">
+          <img src="memories/saree.jpg"
+               alt="Featured memory three">
+          <p>A little piece of magic ✧</p>
+        </div>
+
+      </div>
+
+      <div class="memory-divider"></div>
+
+      <div class="memory-ornament">✧ ✧ ✧</div>
+
+      <div class="memory-section-title">
+        THE FLOATING MEMORIES
+      </div>
+
+      <p style="font-size:18px;color:#805b6c;line-height:1.5">
+        Twelve little moments are waiting to take flight.
+      </p>
+
+      <button class="royal-btn release-btn"
+              onclick="releaseMemories()">
+        RELEASE THE MEMORIES ✨
+      </button>
+
+      <div class="bubble-stage" id="bubbleStage"></div>
+
+      <div class="memory-divider"></div>
+
+      <div class="memory-ornament">✧ ♡ ✧</div>
+
+      <div class="memory-section-title">
+        ONE LAST SPECIAL REVEAL
+      </div>
+
+      <p style="font-size:18px;color:#805b6c">
+        Some pictures deserve their own little moment.
+      </p>
+
+      <button class="royal-btn"
+              onclick="revealSoloPhoto()">
+        REVEAL THE PRINCESS ♛
+      </button>
+
+      <div class="solo-frame" id="soloFrame">
+        <img
+          src="memories/Screenshot_20261009-002236.Photos.png"
+          alt="A special portrait"
+          onclick="openPhoto('memories/Screenshot_20261009-002236.Photos.png')">
+
+        <div class="solo-caption">
+          Simply unforgettable.
+        </div>
+      </div>
+
+      <div class="memory-divider"></div>
+
+      <div class="memory-closing">
+        Every memory has a place here.
+        And every moment is worth keeping.
+      </div>
+
+      <div class="memory-ornament">✧ ❀ ✧</div>
+
+    </div>
+
+    <button class="back-btn memory-back"
+            onclick="goTo('mapPage')">
+      ← Return to Kingdom Map
+    </button>
+
+  </div>
+</section>
+
+<!-- PHOTO VIEWER -->
+<div class="photo-lightbox" id="photoLightbox"
+     onclick="closePhoto(event)">
+  <button onclick="closePhoto(event)" aria-label="Close">×</button>
+  <img id="lightboxImage" src="" alt="Enlarged memory">
+    </div>
+  
 <!-- POPUP -->
 <div class="overlay" id="overlay" onclick="closePopup(event)">
   <div class="popup" onclick="event.stopPropagation()">
@@ -1130,9 +1490,14 @@ const destinations=[
 function openDestination(index){
 
   if(index===0){
-    goTo("palacePage");
-    return;
-  }
+  goTo("palacePage");
+  return;
+}
+
+if(index===1){
+  goTo("memoryGardenPage");
+  return;
+}
 
   document.getElementById("popupTitle").textContent=
     destinations[index];
@@ -1143,6 +1508,103 @@ function openDestination(index){
   document.getElementById("overlay").classList.add("show");
 }
 
+/* MEMORY GARDEN PHOTO COLLECTION */
+
+const floatingMemories = [
+  "IMG-20261212-WA0007.jpg",
+  "Screenshot_20261211-105414.Snapchat.png",
+  "IMG-20261118-WA0023.jpg",
+  "IMG-20261108-WA0057.jpg",
+  "IMG-20250928-WA0009.jpg",
+  "IMG-20261118-WA0013.jpg",
+  "IMG-20261118-WA0006.jpg",
+  "IMG-20261206-WA0003.jpg",
+  "Screenshot_20261103-154440.Photos~2.jpg",
+  "Screenshot_20261027-221755.WhatsApp~2.jpg",
+  "Snapchat-1813079287.jpg",
+  "IMG-20261001-WA0043.jpg"
+];
+
+let memoriesReleased = false;
+
+function releaseMemories() {
+  const stage = document.getElementById("bubbleStage");
+
+  stage.classList.add("active");
+
+  // Allow another release after the first group finishes.
+  if (memoriesReleased) {
+    stage.innerHTML = "";
+  }
+
+  memoriesReleased = true;
+
+  floatingMemories.forEach((filename, index) => {
+    const card = document.createElement("div");
+    card.className = "memory-bubble";
+
+    const img = document.createElement("img");
+    img.src = "memories/" + filename;
+    img.alt = "Floating memory " + (index + 1);
+    img.loading = "lazy";
+
+    img.onerror = function() {
+      card.remove();
+      console.error("Could not load photo:", img.src);
+    };
+
+    card.appendChild(img);
+
+    card.onclick = function() {
+      openPhoto("memories/" + filename);
+    };
+
+    const left = 3 + Math.random() * 78;
+    const duration = 8 + Math.random() * 5;
+    const delay = index * 0.35;
+
+    card.style.left = left + "%";
+    card.style.setProperty("--duration", duration + "s");
+    card.style.setProperty("--delay", delay + "s");
+
+    stage.appendChild(card);
+  });
+}
+
+function revealSoloPhoto() {
+  const frame = document.getElementById("soloFrame");
+  frame.classList.add("revealed");
+
+  setTimeout(() => {
+    frame.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 150);
+}
+
+/* ENLARGE ANY MEMORY */
+
+function openPhoto(src) {
+  const viewer = document.getElementById("photoLightbox");
+  const image = document.getElementById("lightboxImage");
+
+  image.src = src;
+  viewer.classList.add("show");
+}
+
+function closePhoto(event) {
+  if (
+    event.target.id === "photoLightbox" ||
+    event.target.tagName === "BUTTON"
+  ) {
+    document.getElementById("photoLightbox")
+      .classList.remove("show");
+
+    document.getElementById("lightboxImage").src = "";
+  }
+}
+  
 </script>
 
 </body>
