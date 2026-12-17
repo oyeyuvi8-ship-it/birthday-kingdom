@@ -864,19 +864,31 @@ button{font:inherit;cursor:pointer}
   border-radius: 4px;
 }
 
+
 @keyframes memoryRise {
   0% {
-    transform: translateY(0) rotate(-7deg);
+    transform: translate(0, 0) rotate(var(--rotation));
     opacity: 0;
   }
-  12% { opacity: 1; }
-  85% { opacity: 1; }
+  12% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate(35px, -130px) rotate(7deg);
+  }
+  50% {
+    transform: translate(-30px, -270px) rotate(-8deg);
+  }
+  75% {
+    transform: translate(30px, -420px) rotate(8deg);
+    opacity: 1;
+  }
   100% {
-    transform: translateY(-570px) rotate(9deg);
+    transform: translate(-15px, -620px) rotate(-5deg);
     opacity: 0;
   }
 }
-
+  
 .solo-frame {
   width: min(290px, 85%);
   margin: 20px auto;
@@ -1337,8 +1349,7 @@ button{font:inherit;cursor:pointer}
       <div class="memory-divider"></div>
 
       <div class="memory-closing">
-        Every memory has a place here.
-        And every moment is worth keeping.
+        Oncee againn happiestttt birthhdayyy cutiee🎀🫶🏻😁
       </div>
 
       <div class="memory-ornament">✧ ❀ ✧</div>
@@ -1527,17 +1538,17 @@ const floatingMemories = [
 
 let memoriesReleased = false;
 
+
 function releaseMemories() {
   const stage = document.getElementById("bubbleStage");
 
   stage.classList.add("active");
+  stage.innerHTML = "";
 
-  // Allow another release after the first group finishes.
-  if (memoriesReleased) {
-    stage.innerHTML = "";
-  }
-
-  memoriesReleased = true;
+  const positions = [
+    3, 68, 24, 78, 43, 8,
+    57, 30, 83, 13, 48, 70
+  ];
 
   floatingMemories.forEach((filename, index) => {
     const card = document.createElement("div");
@@ -1546,7 +1557,6 @@ function releaseMemories() {
     const img = document.createElement("img");
     img.src = "memories/" + filename;
     img.alt = "Floating memory " + (index + 1);
-    img.loading = "lazy";
 
     img.onerror = function() {
       card.remove();
@@ -1559,18 +1569,23 @@ function releaseMemories() {
       openPhoto("memories/" + filename);
     };
 
-    const left = 3 + Math.random() * 78;
-    const duration = 8 + Math.random() * 5;
-    const delay = index * 0.35;
+    const left = positions[index];
+    const duration = 10 + (index % 4) * 1.5;
+    const delay = index * 0.8;
+    const rotation = (index % 2 === 0 ? -1 : 1) *
+                     (4 + Math.random() * 8);
 
     card.style.left = left + "%";
     card.style.setProperty("--duration", duration + "s");
     card.style.setProperty("--delay", delay + "s");
+    card.style.setProperty("--rotation", rotation + "deg");
+
+    card.style.zIndex = index % 3 + 1;
 
     stage.appendChild(card);
   });
-}
-
+  }
+  
 function revealSoloPhoto() {
   const frame = document.getElementById("soloFrame");
   frame.classList.add("revealed");
