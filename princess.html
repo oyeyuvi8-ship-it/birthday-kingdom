@@ -3192,6 +3192,38 @@ button{font:inherit;cursor:pointer}
   100% { transform: translate(180px,-350px) scale(.3) rotate(30deg); opacity: 0; }
 }
   
+.vault-butterfly-flight {
+  position: fixed;
+  z-index: 99999;
+  left: 50%;
+  top: 55%;
+  font-size: 65px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 15px gold);
+  animation: vaultButterflyFly 5.5s ease-in-out forwards;
+}
+
+@keyframes vaultButterflyFly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.2);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+  40% {
+    transform: translate(80px, -100px) scale(1.3) rotate(25deg);
+  }
+  70% {
+    transform: translate(-90px, -220px) scale(1.1) rotate(-20deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(160px, -350px) scale(.5) rotate(30deg);
+  }
+    }
+  
 /* MOBILE */
 
 @media(max-width:520px){
@@ -4790,17 +4822,22 @@ function updateVaultProgress(){
 
 /* FINAL CROWN REVEAL */
 
-function unlockVaultHeart(){
+function playVaultButterflyAnimation(){
 
-  const reveal = document.getElementById("vaultGrandReveal");
+  const butterfly = document.createElement("div");
 
-  reveal.classList.add("show");
+  butterfly.className = "vault-butterfly-flight";
+  butterfly.innerHTML = "🦋";
 
-  reveal.scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
-}
+  document.body.appendChild(butterfly);
+
+  setTimeout(function(){
+    butterfly.remove();
+    unlockVaultHeart();
+  }, 5500);
+
+  }
+  
 
 
 /* CLOSE DISCOVERY WINDOW */
