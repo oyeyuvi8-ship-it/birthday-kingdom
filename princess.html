@@ -3701,7 +3701,64 @@ button{font:inherit;cursor:pointer}
   margin-top: 30px;
   text-align: center;
                     }
-  
+  /* THE GRAND ROYAL FINALE */
+
+.wonder-finale {
+  border: 1px solid rgba(255,225,174,.8);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,220,170,.19), transparent 55%),
+    radial-gradient(ellipse at 50% 60%, rgba(190,150,220,.22), transparent 70%),
+    linear-gradient(145deg,#292247,#11152f);
+  box-shadow:
+    0 0 35px rgba(255,218,164,.18),
+    0 0 85px rgba(190,150,220,.2),
+    inset 0 0 35px rgba(255,225,180,.07);
+}
+
+.wonder-finale::before {
+  content: "✦     ✧     ✦     ✧     ✦";
+  display: block;
+  color: #f8dfb6;
+  font-size: 19px;
+  letter-spacing: 12px;
+  margin-bottom: 18px;
+  animation: finaleSparkles 3s ease-in-out infinite alternate;
+}
+
+.wonder-final-crown {
+  display: inline-block;
+  position: relative;
+  padding: 10px 25px;
+  font-size: 105px;
+  animation: royalCrownRise 2s ease both,
+             wonderCrownGlow 2.5s ease-in-out infinite alternate;
+}
+
+.wonder-finale-title {
+  text-shadow: 0 0 20px rgba(255,220,170,.3);
+  letter-spacing: 1px;
+}
+
+.wonder-finale-message {
+  line-height: 1.85;
+  text-shadow: 0 0 12px rgba(230,210,245,.15);
+}
+
+@keyframes royalCrownRise {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.65);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes finaleSparkles {
+  from { opacity: .45; letter-spacing: 8px; }
+  to { opacity: 1; letter-spacing: 13px; }
+}
 /* =========================================
    THE LIVING CROWN CONSTELLATION
 ========================================= */
@@ -3777,14 +3834,6 @@ button{font:inherit;cursor:pointer}
   right: 38.9%;
   bottom: 16.1%;
 }
-/* Correct star positions after adding the SVG */
-.wonder-star:nth-of-type(1) { left: 17.2%; top: 17.9%; }
-.wonder-star:nth-of-type(2) { left: 50%; top: 4.3%; }
-.wonder-star:nth-of-type(3) { right: 17.2%; top: 17.9%; }
-.wonder-star:nth-of-type(4) { left: 29.2%; top: 51.8%; }
-.wonder-star:nth-of-type(5) { right: 29.2%; top: 51.8%; }
-.wonder-star:nth-of-type(6) { left: 38.9%; bottom: 16.1%; }
-.wonder-star:nth-of-type(7) { right: 38.9%; bottom: 16.1%; }
   /* CELESTIAL GATE OPENING */
 
 .wonder-entrance{
@@ -3908,7 +3957,36 @@ button{font:inherit;cursor:pointer}
   .map-grid{gap:9px}
   .destination{min-height:110px;padding:13px 5px}
   .destination strong{font-size:14px}
-}
+  /* WONDER TOWER MOBILE REFINEMENT */
+
+  .wonder-world {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .wonder-star-map {
+    min-height: 260px;
+  }
+
+  .wonder-star {
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+  }
+
+  .wonder-finale {
+    margin: 28px 4px 15px;
+    padding: 32px 16px;
+  }
+
+  .wonder-final-crown {
+    font-size: 82px;
+  }
+
+  .wonder-finale-message {
+    font-size: 19px;
+    line-height: 1.7;
+  }}
 
 @media(max-width:360px){
   .flag{width:26px;font-size:14px}
