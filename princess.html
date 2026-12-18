@@ -3224,203 +3224,187 @@ button{font:inherit;cursor:pointer}
   }
     }
   
+
 /* =========================================
-   DESTINATION 5 — THE WONDER TOWER
-   THE OBSERVATORY OF HER UNIVERSE
+   DESTINATION 5 — ROYAL CELESTIAL OBSERVATORY
 ========================================= */
 
 #wonderTowerPage {
-  background: #090d24;
-  color: #fff4e5;
+  background: #080b20;
+  color: #fff4df;
   overflow: hidden;
 }
 
 .wonder-world {
   position: relative;
-  min-height: 100vh;
-  padding: 35px 16px 65px;
-  overflow: hidden;
   isolation: isolate;
+  min-height: 100vh;
+  padding: 30px 15px 65px;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 35%, rgba(83,70,135,.38), transparent 48%),
-    radial-gradient(ellipse at 15% 80%, rgba(139,78,120,.19), transparent 40%),
-    linear-gradient(180deg,#090d24 0%,#15142f 52%,#090d24 100%);
-}
-
-.wonder-world::before,
-.wonder-world::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
+    radial-gradient(ellipse at 50% 35%, rgba(104,78,153,.42), transparent 48%),
+    radial-gradient(ellipse at 15% 80%, rgba(173,105,133,.18), transparent 42%),
+    linear-gradient(180deg,#080b20,#17152f 55%,#080b20);
 }
 
 .wonder-world::before {
-  opacity: .65;
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
   background-image:
     radial-gradient(2px 2px at 10% 15%,#fff 99%,transparent),
-    radial-gradient(2px 2px at 80% 20%,#ffe4a8 99%,transparent),
+    radial-gradient(2px 2px at 80% 20%,#ffe4aa 99%,transparent),
     radial-gradient(1px 1px at 35% 45%,#fff 99%,transparent),
     radial-gradient(2px 2px at 65% 65%,#fff 99%,transparent),
-    radial-gradient(1px 1px at 90% 80%,#ffe4a8 99%,transparent),
-    radial-gradient(2px 2px at 20% 75%,#fff 99%,transparent);
-  background-size: 230px 230px;
-  animation: wonderStarDrift 35s linear infinite;
+    radial-gradient(1px 1px at 90% 80%,#ffe4aa 99%,transparent);
+  background-size: 210px 210px;
+  animation: wonderSkyDrift 45s linear infinite;
 }
 
-.wonder-world::after {
-  background: radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.38) 100%);
-}
-
-@keyframes wonderStarDrift {
+@keyframes wonderSkyDrift {
   from { transform: translateY(0); }
-  to { transform: translateY(-230px); }
+  to { transform: translateY(-210px); }
 }
-
-/* Heading */
 
 .wonder-heading {
   position: relative;
   z-index: 2;
-  text-align: center;
   max-width: 650px;
-  margin: 0 auto 30px;
+  margin: 0 auto 25px;
+  text-align: center;
 }
 
 .wonder-eyebrow {
-  color: #e7c58d;
-  letter-spacing: 5px;
+  color: #e8c990;
   font-size: 10px;
-  font-weight: 600;
+  letter-spacing: 5px;
 }
 
 .wonder-title {
-  font-family: "Cormorant Garamond",serif;
-  font-size: clamp(40px,9vw,68px);
-  font-weight: 500;
-  letter-spacing: 2px;
-  margin: 13px 0 8px;
+  margin: 13px 0;
   color: #fff0d6;
-  text-shadow: 0 0 25px rgba(230,190,125,.3);
+  font-family: "Cormorant Garamond",serif;
+  font-size: clamp(38px,9vw,66px);
+  font-weight: 500;
+  text-shadow: 0 0 30px rgba(255,218,161,.35);
 }
 
 .wonder-subtitle {
-  color: #c7b8d8;
+  color: #d2c2df;
   font-family: "Cormorant Garamond",serif;
   font-size: 19px;
-  letter-spacing: 1px;
   line-height: 1.6;
 }
 
-/* Tower entrance */
+/* Grand observatory entrance */
 
 .wonder-entrance {
+  position: relative;
   max-width: 650px;
-  margin: 25px auto;
+  margin: 30px auto;
   padding: 30px 18px;
-  border: 1px solid rgba(224,193,145,.25);
-  border-radius: 180px 180px 18px 18px;
   text-align: center;
+  border: 1px solid rgba(232,202,153,.42);
+  border-radius: 190px 190px 22px 22px;
   background:
-    radial-gradient(ellipse at 50% 25%,rgba(132,108,177,.28),transparent 65%),
-    linear-gradient(180deg,rgba(32,34,69,.8),rgba(12,16,40,.96));
+    radial-gradient(ellipse at 50% 18%,rgba(193,151,206,.25),transparent 58%),
+    linear-gradient(180deg,rgba(42,39,78,.92),rgba(10,15,39,.98));
   box-shadow:
-    0 0 55px rgba(118,93,178,.15),
-    inset 0 0 35px rgba(255,224,172,.05);
+    0 0 70px rgba(157,116,190,.2),
+    inset 0 0 45px rgba(255,220,170,.06);
 }
 
 .wonder-tower-art {
-  width: min(250px,75vw);
-  height: 310px;
-  margin: 15px auto 24px;
   position: relative;
-  border: 1px solid rgba(234,204,154,.45);
-  border-radius: 125px 125px 12px 12px;
-  background:
-    radial-gradient(ellipse at 50% 25%,rgba(239,201,138,.45),transparent 42%),
-    linear-gradient(180deg,#34345f,#171c3e 70%,#10142e);
-  box-shadow:
-    0 0 35px rgba(211,171,111,.18),
-    inset 0 0 35px rgba(231,196,143,.12);
+  width: min(280px,78vw);
+  height: 320px;
+  margin: 15px auto 25px;
   overflow: hidden;
+  border: 1px solid rgba(244,214,168,.65);
+  border-radius: 150px 150px 12px 12px;
+  background:
+    radial-gradient(ellipse at 50% 25%,rgba(255,219,160,.55),transparent 38%),
+    linear-gradient(180deg,#55507e,#282748 65%,#12172f);
+  box-shadow:
+    0 0 55px rgba(235,190,128,.3),
+    inset 0 0 45px rgba(255,229,180,.16);
 }
 
 .wonder-tower-spire {
   position: absolute;
+  top: -42px;
+  left: 50%;
   width: 0;
   height: 0;
-  border-left: 48px solid transparent;
-  border-right: 48px solid transparent;
-  border-bottom: 95px solid #b58b65;
-  top: -55px;
-  left: 50%;
   transform: translateX(-50%);
-  filter: drop-shadow(0 0 12px rgba(255,211,140,.4));
+  border-left: 52px solid transparent;
+  border-right: 52px solid transparent;
+  border-bottom: 100px solid #d1ad7b;
+  filter: drop-shadow(0 0 18px #f4d49d);
 }
 
 .wonder-tower-window {
   position: absolute;
-  width: 62px;
-  height: 115px;
+  top: 70px;
   left: 50%;
-  top: 75px;
+  width: 76px;
+  height: 125px;
   transform: translateX(-50%);
-  border: 2px solid #e9c895;
-  border-radius: 40px 40px 5px 5px;
-  background: radial-gradient(ellipse,#fff2bd 0%,#d5a86e 28%,#514c7c 75%);
-  box-shadow: 0 0 35px rgba(255,222,154,.65);
-  animation: wonderWindowGlow 3s ease-in-out infinite alternate;
+  border: 2px solid #f2d49e;
+  border-radius: 45px 45px 7px 7px;
+  background: radial-gradient(ellipse,#fff7d7,#d9ad79 35%,#655a91 80%);
+  box-shadow: 0 0 45px rgba(255,224,158,.8);
+  animation: wonderWindowGlow 2.8s ease-in-out infinite alternate;
 }
 
 @keyframes wonderWindowGlow {
-  to { box-shadow: 0 0 55px rgba(255,222,154,.9); }
+  to { box-shadow: 0 0 70px #ffe4a7; }
 }
 
 .wonder-tower-base {
   position: absolute;
   bottom: 0;
-  left: 8%;
-  width: 84%;
-  height: 100px;
-  border-top: 2px solid #d7b27e;
-  background: linear-gradient(90deg,#292748,#51405c,#292748);
+  left: 7%;
+  width: 86%;
+  height: 105px;
+  border-top: 2px solid #e5c58f;
+  background: linear-gradient(90deg,#292443,#756083,#292443);
 }
 
 .wonder-tower-door {
   position: absolute;
   bottom: 0;
   left: 50%;
+  width: 68px;
+  height: 88px;
   transform: translateX(-50%);
-  width: 62px;
-  height: 85px;
-  border: 2px solid #d9b77e;
-  border-radius: 35px 35px 0 0;
-  background: linear-gradient(90deg,#151831,#615071,#151831);
+  border: 2px solid #e9ca91;
+  border-radius: 38px 38px 0 0;
+  background: linear-gradient(90deg,#15162e,#786286,#15162e);
 }
 
 .wonder-entrance-copy {
-  color: #e4d5e7;
-  font-family: "Cormorant Garamond",serif;
-  font-size: 19px;
-  line-height: 1.7;
   max-width: 430px;
-  margin: 0 auto 20px;
+  margin: 0 auto 22px;
+  color: #eee0ef;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 20px;
+  line-height: 1.7;
 }
-
-/* Buttons */
 
 .wonder-button {
   display: inline-block;
-  border: 1px solid #e6c38c;
-  border-radius: 40px;
-  padding: 14px 27px;
+  padding: 15px 28px;
+  border: 1px solid #f1d49d;
+  border-radius: 50px;
   color: #211a2b;
-  background: linear-gradient(110deg,#f2d8a7,#cda66e,#f7e4bd);
+  background: linear-gradient(110deg,#fff0c9,#d5ac75,#fff0c9);
+  box-shadow: 0 0 30px rgba(242,207,147,.35);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
-  box-shadow: 0 0 25px rgba(225,186,121,.22);
   cursor: pointer;
   transition: .3s ease;
 }
@@ -3428,97 +3412,142 @@ button{font:inherit;cursor:pointer}
 .wonder-button:active {
   transform: scale(.96);
 }
-
-/* Observatory */
+  
+/* =========================================
+   THE CELESTIAL OBSERVATORY
+========================================= */
 
 .wonder-observatory {
   display: none;
-  max-width: 760px;
-  margin: 45px auto 0;
-  animation: wonderAppear 1.5s ease both;
+  position: relative;
+  max-width: 780px;
+  margin: 35px auto 0;
+  animation: wonderReveal 1.5s ease both;
 }
 
 .wonder-observatory.show {
   display: block;
 }
 
-@keyframes wonderAppear {
+@keyframes wonderReveal {
   from { opacity: 0; transform: translateY(35px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .wonder-dome {
   position: relative;
-  min-height: 450px;
-  padding: 30px 14px;
-  border: 1px solid rgba(222,191,143,.35);
-  border-radius: 220px 220px 18px 18px;
-  background:
-    radial-gradient(ellipse at 50% 45%,rgba(106,92,155,.32),transparent 65%),
-    linear-gradient(180deg,#111630,#17152e);
-  box-shadow: 0 0 55px rgba(126,104,181,.18);
+  min-height: 510px;
+  padding: 35px 15px 30px;
   overflow: hidden;
+  border: 1px solid rgba(239,207,155,.55);
+  border-radius: 240px 240px 22px 22px;
+  background:
+    radial-gradient(ellipse at 50% 25%,rgba(151,123,190,.35),transparent 58%),
+    radial-gradient(ellipse at 50% 75%,rgba(67,76,139,.22),transparent 60%),
+    linear-gradient(180deg,#171b42,#10132e 75%,#17142f);
+  box-shadow:
+    0 0 65px rgba(151,117,194,.22),
+    inset 0 0 55px rgba(255,224,172,.08);
+}
+
+.wonder-dome::before {
+  content: "✦";
+  position: absolute;
+  top: 85px;
+  left: 12%;
+  color: #ffe5b0;
+  font-size: 20px;
+  text-shadow: 0 0 20px #ffe4ad;
+  animation: wonderTwinkle 2s infinite alternate;
+}
+
+.wonder-dome::after {
+  content: "✧";
+  position: absolute;
+  top: 155px;
+  right: 12%;
+  color: #fff0ce;
+  font-size: 28px;
+  text-shadow: 0 0 22px #ffe5ad;
+  animation: wonderTwinkle 2.7s infinite alternate;
+}
+
+@keyframes wonderTwinkle {
+  from { opacity: .35; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.25); }
 }
 
 .wonder-dome-heading {
+  position: relative;
+  z-index: 2;
+  margin: 28px 0 12px;
   text-align: center;
-  color: #e9c997;
+  color: #f1d29c;
   font-size: 10px;
   letter-spacing: 4px;
-  margin: 25px 0 10px;
 }
 
 .wonder-dome-description {
-  text-align: center;
-  color: #c9bdd9;
-  font-family: "Cormorant Garamond",serif;
-  font-size: 19px;
-  line-height: 1.5;
-  max-width: 400px;
+  position: relative;
+  z-index: 2;
+  max-width: 410px;
   margin: 0 auto;
+  text-align: center;
+  color: #e0d3ed;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 20px;
+  line-height: 1.6;
 }
 
-/* Interactive stars */
+/* Seven celestial stars */
 
 .wonder-star-map {
   position: relative;
-  width: min(340px,90%);
-  height: 255px;
-  margin: 30px auto 15px;
+  width: min(360px,92%);
+  height: 280px;
+  margin: 35px auto 20px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center,rgba(189,158,214,.09),transparent 68%);
+}
+
+/* Constellation paths behind the stars */
+
+.wonder-star-map::before {
+  content: "";
+  position: absolute;
+  inset: 12% 9%;
+  opacity: .23;
+  background:
+    linear-gradient(24deg,transparent 49.6%,#e8ca99 49.9%,#e8ca99 50.1%,transparent 50.4%) 0 0/100% 100%,
+    linear-gradient(-24deg,transparent 49.6%,#e8ca99 49.9%,#e8ca99 50.1%,transparent 50.4%) 0 0/100% 100%;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.wonder-star-map.constellation-awake::before {
+  opacity: .85;
+  filter: drop-shadow(0 0 5px #f6dca9);
 }
 
 .wonder-star {
   position: absolute;
-  width: 42px;
-  height: 42px;
-  border: 1px solid rgba(245,216,166,.45);
-  border-radius: 50%;
-  color: #fff0c8;
-  background: rgba(215,183,126,.12);
-  font-size: 22px;
-  cursor: pointer;
+  z-index: 2;
   display: grid;
   place-items: center;
-  text-shadow: 0 0 12px #ffe5a9;
-  box-shadow: 0 0 18px rgba(246,212,158,.15);
-  animation: wonderStarPulse 2.5s ease-in-out infinite alternate;
-  transition: .4s ease;
-}
-
-@keyframes wonderStarPulse {
-  to { box-shadow: 0 0 25px rgba(255,220,157,.55); }
-}
-
-.wonder-star.found {
-  color: #fff;
-  background: rgba(244,207,134,.48);
-  border-color: #ffe3aa;
-  box-shadow: 0 0 30px #f6d28c;
-  transform: scale(1.15);
-}
-
-.wonder-star:disabled {
-  cursor: default;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  border: 1px solid rgba(249,220,168,.55);
+  border-radius: 50%;
+  color: #fff1ce;
+  background: radial-gradient(circle,rgba(238,204,150,.27),rgba(92,79,133,.35));
+  font-size: 24px;
+  text-shadow: 0 0 15px #ffe5a9;
+  box-shadow: 0 0 22px rgba(245,211,156,.22);
+  cursor: pointer;
+  animation: wonderStarPulse 2.4s ease-in-out infinite alternate;
+  transition: .5s ease;
 }
 
 .wonder-star:nth-child(1) { left: 12%; top: 14%; }
@@ -3529,110 +3558,337 @@ button{font:inherit;cursor:pointer}
 .wonder-star:nth-child(6) { left: 25%; bottom: 5%; }
 .wonder-star:nth-child(7) { right: 25%; bottom: 5%; }
 
-/* Discovery message */
+@keyframes wonderStarPulse {
+  from { box-shadow: 0 0 12px rgba(245,211,156,.2); }
+  to { box-shadow: 0 0 28px rgba(255,224,163,.7); }
+}
+
+.wonder-star.found {
+  color: #fff;
+  background: radial-gradient(circle,#fff4cf,#d5a96e);
+  border-color: #fff0c4;
+  box-shadow: 0 0 18px #ffe8b7,0 0 45px rgba(255,217,146,.8);
+  transform: scale(1.2);
+}
+
+.wonder-star:disabled {
+  cursor: default;
+}
+
+/* Star discovery chamber */
 
 .wonder-discovery {
-  min-height: 125px;
-  max-width: 490px;
-  margin: 18px auto;
-  padding: 22px 20px;
-  border: 1px solid rgba(221,188,139,.3);
-  border-radius: 15px;
+  position: relative;
+  z-index: 2;
+  max-width: 510px;
+  min-height: 135px;
+  margin: 25px auto 18px;
+  padding: 24px 20px;
+  border: 1px solid rgba(231,197,147,.42);
+  border-radius: 18px;
   text-align: center;
-  background: rgba(255,255,255,.045);
-  box-shadow: inset 0 0 25px rgba(255,220,169,.035);
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+  box-shadow: inset 0 0 35px rgba(255,218,168,.05),0 12px 35px rgba(0,0,0,.15);
 }
 
 .wonder-discovery-title {
-  color: #e9c995;
+  margin-bottom: 13px;
+  color: #edcd96;
   font-size: 10px;
   letter-spacing: 3px;
-  margin-bottom: 12px;
 }
 
 .wonder-discovery-text {
-  color: #f8e9d9;
+  color: #fff0dc;
   font-family: "Cormorant Garamond",serif;
-  font-size: 21px;
-  line-height: 1.6;
+  font-size: 22px;
+  line-height: 1.65;
 }
 
-/* Progress */
+/* Celestial progress */
 
 .wonder-progress {
+  position: relative;
+  z-index: 2;
+  margin: 25px auto;
+  color: #e8d7ed;
   text-align: center;
-  margin: 22px auto;
-  color: #d7c4dc;
   font-size: 11px;
   letter-spacing: 2px;
 }
 
 .wonder-progress-track {
-  max-width: 300px;
-  height: 4px;
-  border-radius: 10px;
-  background: rgba(255,255,255,.13);
-  margin: 13px auto;
+  width: min(310px,85%);
+  height: 5px;
+  margin: 15px auto;
   overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255,255,255,.14);
 }
 
 .wonder-progress-fill {
-  height: 100%;
   width: 0%;
-  background: linear-gradient(90deg,#c59b70,#ffe5ad);
-  box-shadow: 0 0 12px #f5d59b;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#b995d9,#ffe6ad);
+  box-shadow: 0 0 15px #ffe2a4;
   transition: width 1s ease;
 }
 
-/* Final constellation */
+/* Grand celestial revelation */
 
 .wonder-finale {
   display: none;
+  position: relative;
+  max-width: 650px;
+  margin: 40px auto 15px;
+  padding: 42px 20px;
+  overflow: hidden;
+  border: 1px solid rgba(248,214,160,.55);
+  border-radius: 24px;
   text-align: center;
-  margin: 35px auto 10px;
-  padding: 35px 18px;
-  border: 1px solid rgba(237,204,153,.4);
-  border-radius: 18px;
-  background: radial-gradient(ellipse at center,rgba(153,116,164,.24),transparent 75%);
-  animation: wonderAppear 2s ease both;
+  background:
+    radial-gradient(ellipse at 50% 40%,rgba(198,158,205,.32),transparent 65%),
+    linear-gradient(145deg,#242044,#11152f);
+  box-shadow: 0 0 65px rgba(208,170,218,.2);
 }
 
 .wonder-finale.show {
   display: block;
+  animation: wonderFinalReveal 2s ease both;
+}
+
+@keyframes wonderFinalReveal {
+  0% { opacity: 0; transform: scale(.85); }
+  65% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
 .wonder-final-crown {
-  font-size: 76px;
-  color: #f9dda6;
-  text-shadow: 0 0 20px #f6d28c,0 0 55px #cba0e5;
-  animation: wonderCrownGlow 2s ease-in-out infinite alternate;
+  color: #ffe4aa;
+  font-size: 88px;
+  text-shadow: 0 0 25px #f6d28c,0 0 65px #cba0e5;
+  animation: wonderCrownGlow 2.5s ease-in-out infinite alternate;
 }
 
 @keyframes wonderCrownGlow {
-  to { transform: translateY(-9px) scale(1.08); text-shadow: 0 0 35px #ffe9b5,0 0 75px #cba0e5; }
+  to {
+    transform: translateY(-10px) scale(1.08);
+    text-shadow: 0 0 40px #ffe9b5,0 0 85px #cba0e5;
+  }
 }
 
 .wonder-finale-title {
-  font-family: "Cormorant Garamond",serif;
-  font-size: clamp(29px,7vw,43px);
-  color: #f6dfb9;
   margin: 18px 0;
+  color: #f8dfb6;
+  font-family: "Cormorant Garamond",serif;
+  font-size: clamp(30px,7vw,45px);
 }
 
 .wonder-finale-message {
-  max-width: 460px;
+  max-width: 470px;
   margin: 0 auto 25px;
-  color: #e4d5e7;
+  color: #eee0ef;
   font-family: "Cormorant Garamond",serif;
   font-size: 22px;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 .wonder-return {
+  position: relative;
+  z-index: 2;
   margin-top: 30px;
   text-align: center;
-}
+                    }
   
+/* =========================================
+   THE LIVING CROWN CONSTELLATION
+========================================= */
+
+.wonder-star-map {
+  overflow: visible;
+}
+
+/* Remove the old decorative diagonal lines */
+.wonder-star-map::before {
+  content: none;
+}
+
+/* SVG constellation */
+.wonder-constellation-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wonder-constellation-path {
+  fill: none;
+  stroke: #f6dba5;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px #ffe2a7);
+  transition:
+    stroke-dashoffset 3s ease,
+    opacity 1.5s ease;
+}
+
+/* MATCH STARS TO CONSTELLATION POINTS */
+
+.wonder-star:nth-of-type(1) {
+  left: 17.2%;
+  top: 17.9%;
+}
+
+.wonder-star:nth-of-type(2) {
+  left: 50%;
+  top: 4.3%;
+}
+
+.wonder-star:nth-of-type(3) {
+  right: 17.2%;
+  top: 17.9%;
+}
+
+.wonder-star:nth-of-type(4) {
+  left: 29.2%;
+  top: 51.8%;
+}
+
+.wonder-star:nth-of-type(5) {
+  right: 29.2%;
+  top: 51.8%;
+}
+
+.wonder-star:nth-of-type(6) {
+  left: 38.9%;
+  bottom: 16.1%;
+}
+
+.wonder-star:nth-of-type(7) {
+  right: 38.9%;
+  bottom: 16.1%;
+}
+/* Correct star positions after adding the SVG */
+.wonder-star:nth-of-type(1) { left: 17.2%; top: 17.9%; }
+.wonder-star:nth-of-type(2) { left: 50%; top: 4.3%; }
+.wonder-star:nth-of-type(3) { right: 17.2%; top: 17.9%; }
+.wonder-star:nth-of-type(4) { left: 29.2%; top: 51.8%; }
+.wonder-star:nth-of-type(5) { right: 29.2%; top: 51.8%; }
+.wonder-star:nth-of-type(6) { left: 38.9%; bottom: 16.1%; }
+.wonder-star:nth-of-type(7) { right: 38.9%; bottom: 16.1%; }
+  /* CELESTIAL GATE OPENING */
+
+.wonder-entrance{
+  transform-origin: center;
+  transition:
+    opacity 1.4s ease,
+    transform 1.4s ease,
+    filter 1.4s ease;
+}
+
+.wonder-entrance.wonder-gate-opening{
+  opacity: 0;
+  transform: scale(1.12);
+  filter: brightness(2.2) blur(8px);
+}
+
+.wonder-observatory.wonder-arrival{
+  animation: wonderArrival 1.8s ease both;
+}
+
+@keyframes wonderArrival{
+  0%{
+    opacity: 0;
+    transform: translateY(35px) scale(.96);
+    filter: brightness(1.8);
+  }
+  100%{
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+  /* LIVING CELESTIAL STARS */
+
+.wonder-star:not(.found) {
+  animation: wonderStarTwinkle 2.8s ease-in-out infinite;
+}
+
+.wonder-star:nth-of-type(2) {
+  animation-delay: .4s;
+}
+
+.wonder-star:nth-of-type(3) {
+  animation-delay: .8s;
+}
+
+.wonder-star:nth-of-type(4) {
+  animation-delay: 1.2s;
+}
+
+.wonder-star:nth-of-type(5) {
+  animation-delay: 1.6s;
+}
+
+.wonder-star:nth-of-type(6) {
+  animation-delay: 2s;
+}
+
+.wonder-star:nth-of-type(7) {
+  animation-delay: 2.4s;
+}
+
+@keyframes wonderStarTwinkle {
+  0%, 100% {
+    filter: brightness(.85);
+    box-shadow: 0 0 10px rgba(255,225,170,.35);
+  }
+
+  50% {
+    filter: brightness(1.5);
+    box-shadow:
+      0 0 18px rgba(255,225,170,.85),
+      0 0 32px rgba(220,190,255,.45);
+  }
+    }
+  /* THE ROYAL CONSTELLATION FINALE */
+
+.wonder-star-map.constellation-awake {
+  animation: royalSkyGlow 3s ease-in-out infinite alternate;
+}
+
+.wonder-star-map.constellation-awake .wonder-star {
+  filter: brightness(1.7);
+  box-shadow:
+    0 0 20px rgba(255, 225, 170, .9),
+    0 0 40px rgba(225, 190, 255, .7);
+}
+
+.wonder-star-map.constellation-awake .wonder-constellation-path {
+  stroke: #ffe9b9;
+  opacity: 1;
+  filter:
+    drop-shadow(0 0 7px #ffe2a7)
+    drop-shadow(0 0 15px #e8c5ff);
+}
+
+@keyframes royalSkyGlow {
+  from {
+    box-shadow: 0 0 20px rgba(255, 220, 170, .12);
+  }
+  to {
+    box-shadow: 0 0 55px rgba(255, 220, 170, .38);
+  }
+}
 /* MOBILE */
 
 @media(max-width:520px){
@@ -4527,22 +4783,23 @@ button{font:inherit;cursor:pointer}
 
   <div class="wonder-world">
 
-    <!-- INTRODUCTION -->
+    <!-- CELESTIAL INTRODUCTION -->
 
     <div class="wonder-heading">
       <div class="wonder-eyebrow">
-        DESTINATION FIVE · THE CELESTIAL REALM
+        DESTINATION FIVE · THE ROYAL CELESTIAL REALM
       </div>
 
       <h1 class="wonder-title">The Wonder Tower</h1>
 
       <p class="wonder-subtitle">
-        An observatory built to celebrate a universe unlike any other.
+        Some places are built with stone.
+        This one was made from starlight.
       </p>
     </div>
 
 
-    <!-- TOWER ENTRANCE -->
+    <!-- GRAND ENTRANCE -->
 
     <div class="wonder-entrance" id="wonderEntrance">
 
@@ -4553,15 +4810,21 @@ button{font:inherit;cursor:pointer}
         <div class="wonder-tower-door"></div>
       </div>
 
-      <div class="wonder-entrance-copy">
-        Beyond these doors lies a sky filled with seven hidden stars.
+      <div class="wonder-eyebrow">
+        THE DOORS OF THE CELESTIAL REALM
+      </div>
 
-        Each one holds a little discovery waiting to be made.
+      <div class="wonder-entrance-copy">
+        Above the kingdom, beyond the clouds,
+        an observatory has been waiting.
+
+        Seven lights are hidden within its sky.
+        And every one of them has a story to reveal.
       </div>
 
       <button class="wonder-button"
         onclick="enterWonderTower()">
-        ENTER THE OBSERVATORY ✦
+        OPEN THE CELESTIAL GATES ✦
       </button>
 
     </div>
@@ -4574,55 +4837,75 @@ button{font:inherit;cursor:pointer}
       <div class="wonder-dome">
 
         <div class="wonder-dome-heading">
-          THE CELESTIAL OBSERVATORY
+          ✧ THE ROYAL OBSERVATORY ✧
         </div>
 
-        <p class="wonder-dome-description">
-          Seven stars are waiting to be awakened.
+        <h2 class="wonder-title">
+          A Universe of Her Own
+        </h2>
 
-          Touch each one and discover what it holds.
+        <p class="wonder-dome-description">
+          Seven lights. Seven discoveries.
+          One constellation waiting to be completed.
         </p>
 
-        <!-- SEVEN STARS -->
 
-        <div class="wonder-star-map">
+        <!-- CROWN CONSTELLATION -->
+
+        <div class="wonder-star-map" id="wonderStarMap">
+
+          <svg class="wonder-constellation-lines"
+            viewBox="0 0 360 280"
+            preserveAspectRatio="none"
+            aria-hidden="true">
+
+            <path class="wonder-constellation-path"
+              d="M62 50 L180 12 L298 50 L255 145 L220 235 L140 235 L105 145 Z"/>
+          </svg>
 
           <button class="wonder-star"
+            aria-label="Discover star one"
             onclick="discoverWonderStar(0)">✦</button>
 
           <button class="wonder-star"
+            aria-label="Discover star two"
             onclick="discoverWonderStar(1)">✧</button>
 
           <button class="wonder-star"
+            aria-label="Discover star three"
             onclick="discoverWonderStar(2)">✦</button>
 
           <button class="wonder-star"
+            aria-label="Discover star four"
             onclick="discoverWonderStar(3)">✧</button>
 
           <button class="wonder-star"
+            aria-label="Discover star five"
             onclick="discoverWonderStar(4)">✦</button>
 
           <button class="wonder-star"
+            aria-label="Discover star six"
             onclick="discoverWonderStar(5)">✧</button>
 
           <button class="wonder-star"
+            aria-label="Discover star seven"
             onclick="discoverWonderStar(6)">✦</button>
 
         </div>
 
 
-        <!-- DISCOVERY MESSAGE -->
+        <!-- DISCOVERY CHAMBER -->
 
         <div class="wonder-discovery">
 
           <div class="wonder-discovery-title">
-            YOUR CELESTIAL DISCOVERY
+            ✧ A MESSAGE FROM THE STARS ✧
           </div>
 
           <div class="wonder-discovery-text"
             id="wonderDiscoveryText">
-            Choose a shining star above.
-            Your first discovery is waiting.
+            The universe is quiet.
+            Choose your first star to awaken it.
           </div>
 
         </div>
@@ -4632,7 +4915,9 @@ button{font:inherit;cursor:pointer}
 
         <div class="wonder-progress">
 
-          <span id="wonderProgressCount">0 / 7 STARS AWAKENED</span>
+          <span id="wonderProgressCount">
+            0 / 7 STARS AWAKENED
+          </span>
 
           <div class="wonder-progress-track">
             <div class="wonder-progress-fill"
@@ -4640,7 +4925,7 @@ button{font:inherit;cursor:pointer}
           </div>
 
           <div id="wonderProgressNote">
-            The constellation is waiting for you.
+            Seven little lights are waiting for their moment.
           </div>
 
         </div>
@@ -4648,9 +4933,13 @@ button{font:inherit;cursor:pointer}
       </div>
 
 
-      <!-- FINAL CONSTELLATION -->
+      <!-- FINAL REVELATION -->
 
       <div class="wonder-finale" id="wonderFinale">
+
+        <div class="wonder-eyebrow">
+          THE SKY HAS CHOSEN ITS PRINCESS
+        </div>
 
         <div class="wonder-final-crown">♛</div>
 
@@ -4662,8 +4951,9 @@ button{font:inherit;cursor:pointer}
           Some stars are found in the sky.
           Some make the entire universe feel brighter.
 
-          Tonight, seven little lights have come together
-          to celebrate one extraordinary princess.
+          Seven lights have found one another,
+          and together they have formed
+          a constellation worthy of a princess.
         </p>
 
         <div class="wonder-eyebrow">
@@ -5486,58 +5776,68 @@ function playVaultButterflyAnimation(){
 ========================================= */
 
 let wonderStarsFound = [];
-
 const wonderStarStories = [
   {
-    title: "A LIGHT OF KINDNESS",
-    message: "There is something beautiful about a person who can make others feel cared for, even through the smallest gestures."
+    title: "THE LIGHT YOU CARRY",
+    message: "Some people don't need to do anything extraordinary to make a moment special. Their presence alone makes ordinary days feel a little more beautiful."
   },
   {
-    title: "A LITTLE COURAGE",
-    message: "May you always remember that you are capable of more than you sometimes imagine. Your journey is yours to make."
+    title: "A COURAGE ALL YOUR OWN",
+    message: "May you never underestimate the strength within you. Even on the days when you doubt yourself, there is so much more in you than you realise."
   },
   {
-    title: "THE GIFT OF LAUGHTER",
-    message: "Some moments become unforgettable simply because of the happiness and laughter shared in them."
+    title: "THE MAGIC OF YOUR LAUGHTER",
+    message: "Some laughter stays in our memories long after the moment has passed. May life keep giving you countless reasons to laugh that freely."
   },
   {
-    title: "A WORLD OF DREAMS",
-    message: "May the things your heart quietly dreams about find their way into your life, one beautiful chapter at a time."
+    title: "A SKY FULL OF DREAMS",
+    message: "Every little dream you carry deserves a chance to become real. May your future surprise you with beautiful things you haven't even imagined yet."
   },
   {
-    title: "YOUR OWN KIND OF MAGIC",
-    message: "You don't need to be like anybody else. The little things that make you uniquely you are worth celebrating."
+    title: "THE UNREPEATABLE YOU",
+    message: "There is no second version of you anywhere in this universe. Never feel that you have to become somebody else to be wonderful."
   },
   {
-    title: "A THOUSAND POSSIBILITIES",
-    message: "There are so many beautiful experiences still waiting for you. May curiosity always lead you towards new adventures."
+    title: "A UNIVERSE OF POSSIBILITIES",
+    message: "Your story has so many chapters left to unfold. New places, unexpected happiness, beautiful memories and adventures are still waiting ahead."
   },
   {
-    title: "THE BRIGHTEST STAR",
-    message: "And after all these discoveries, remember this: you deserve to be celebrated, appreciated and genuinely happy."
+    title: "THE STAR THIS KINGDOM WAS MADE FOR",
+    message: "Seven stars have awakened, but the most precious discovery was never hidden in the sky. It was the princess this entire universe was created to celebrate — Madamji🎀."
   }
 ];
-
 
 function enterWonderTower(){
 
   const entrance = document.getElementById("wonderEntrance");
   const observatory = document.getElementById("wonderObservatory");
 
-  entrance.style.transition = "opacity 1s ease";
-  entrance.style.opacity = "0";
+  const button = entrance.querySelector(".wonder-button");
+
+  if(button.disabled) return;
+
+  button.disabled = true;
+  button.textContent = "THE STARS ARE AWAKENING... ✦";
+
+  entrance.classList.add("wonder-gate-opening");
 
   setTimeout(function(){
 
     entrance.style.display = "none";
+
     observatory.classList.add("show");
+    observatory.classList.add("wonder-arrival");
 
     observatory.scrollIntoView({
-      behavior:"smooth",
-      block:"start"
+      behavior: "smooth",
+      block: "start"
     });
 
-  },1000);
+    setTimeout(function(){
+      observatory.classList.remove("wonder-arrival");
+    }, 1800);
+
+  }, 1400);
 
 }
 
@@ -5558,20 +5858,35 @@ function discoverWonderStar(index){
   document.getElementById("wonderDiscoveryText").textContent =
     story.message;
 
+  const count = wonderStarsFound.length;
+
   document.getElementById("wonderProgressCount").textContent =
-    wonderStarsFound.length + " / 7 STARS AWAKENED";
+    count + " / 7 STARS AWAKENED";
 
   document.getElementById("wonderProgressFill").style.width =
-    (wonderStarsFound.length / 7 * 100) + "%";
+    (count / 7 * 100) + "%";
 
   document.getElementById("wonderProgressNote").textContent =
-    wonderStarsFound.length === 7
-      ? "The seven stars have found their place in the universe."
+    count === 7
+      ? "The seven stars have finally found one another."
       : "A new light has awakened. " +
-        (7 - wonderStarsFound.length) +
+        (7 - count) +
         " more discoveries remain.";
 
-  if(wonderStarsFound.length === 7){
+  /* Gradually draw the constellation */
+  const constellation = document.querySelector(
+    ".wonder-constellation-path"
+  );
+
+  constellation.style.opacity = "1";
+
+  constellation.style.strokeDashoffset =
+    900 - (count / 7 * 900);
+
+  if(count === 7){
+
+    document.getElementById("wonderStarMap")
+      .classList.add("constellation-awake");
 
     setTimeout(function(){
 
@@ -5580,11 +5895,11 @@ function discoverWonderStar(index){
       finale.classList.add("show");
 
       finale.scrollIntoView({
-        behavior:"smooth",
-        block:"center"
+        behavior: "smooth",
+        block: "center"
       });
 
-    },1800);
+    }, 2200);
 
   }
 
