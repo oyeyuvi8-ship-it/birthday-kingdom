@@ -3224,6 +3224,415 @@ button{font:inherit;cursor:pointer}
   }
     }
   
+/* =========================================
+   DESTINATION 5 — THE WONDER TOWER
+   THE OBSERVATORY OF HER UNIVERSE
+========================================= */
+
+#wonderTowerPage {
+  background: #090d24;
+  color: #fff4e5;
+  overflow: hidden;
+}
+
+.wonder-world {
+  position: relative;
+  min-height: 100vh;
+  padding: 35px 16px 65px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(83,70,135,.38), transparent 48%),
+    radial-gradient(ellipse at 15% 80%, rgba(139,78,120,.19), transparent 40%),
+    linear-gradient(180deg,#090d24 0%,#15142f 52%,#090d24 100%);
+}
+
+.wonder-world::before,
+.wonder-world::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.wonder-world::before {
+  opacity: .65;
+  background-image:
+    radial-gradient(2px 2px at 10% 15%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 80% 20%,#ffe4a8 99%,transparent),
+    radial-gradient(1px 1px at 35% 45%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 65% 65%,#fff 99%,transparent),
+    radial-gradient(1px 1px at 90% 80%,#ffe4a8 99%,transparent),
+    radial-gradient(2px 2px at 20% 75%,#fff 99%,transparent);
+  background-size: 230px 230px;
+  animation: wonderStarDrift 35s linear infinite;
+}
+
+.wonder-world::after {
+  background: radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.38) 100%);
+}
+
+@keyframes wonderStarDrift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-230px); }
+}
+
+/* Heading */
+
+.wonder-heading {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 30px;
+}
+
+.wonder-eyebrow {
+  color: #e7c58d;
+  letter-spacing: 5px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.wonder-title {
+  font-family: "Cormorant Garamond",serif;
+  font-size: clamp(40px,9vw,68px);
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin: 13px 0 8px;
+  color: #fff0d6;
+  text-shadow: 0 0 25px rgba(230,190,125,.3);
+}
+
+.wonder-subtitle {
+  color: #c7b8d8;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+/* Tower entrance */
+
+.wonder-entrance {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 30px 18px;
+  border: 1px solid rgba(224,193,145,.25);
+  border-radius: 180px 180px 18px 18px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 25%,rgba(132,108,177,.28),transparent 65%),
+    linear-gradient(180deg,rgba(32,34,69,.8),rgba(12,16,40,.96));
+  box-shadow:
+    0 0 55px rgba(118,93,178,.15),
+    inset 0 0 35px rgba(255,224,172,.05);
+}
+
+.wonder-tower-art {
+  width: min(250px,75vw);
+  height: 310px;
+  margin: 15px auto 24px;
+  position: relative;
+  border: 1px solid rgba(234,204,154,.45);
+  border-radius: 125px 125px 12px 12px;
+  background:
+    radial-gradient(ellipse at 50% 25%,rgba(239,201,138,.45),transparent 42%),
+    linear-gradient(180deg,#34345f,#171c3e 70%,#10142e);
+  box-shadow:
+    0 0 35px rgba(211,171,111,.18),
+    inset 0 0 35px rgba(231,196,143,.12);
+  overflow: hidden;
+}
+
+.wonder-tower-spire {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 48px solid transparent;
+  border-right: 48px solid transparent;
+  border-bottom: 95px solid #b58b65;
+  top: -55px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 12px rgba(255,211,140,.4));
+}
+
+.wonder-tower-window {
+  position: absolute;
+  width: 62px;
+  height: 115px;
+  left: 50%;
+  top: 75px;
+  transform: translateX(-50%);
+  border: 2px solid #e9c895;
+  border-radius: 40px 40px 5px 5px;
+  background: radial-gradient(ellipse,#fff2bd 0%,#d5a86e 28%,#514c7c 75%);
+  box-shadow: 0 0 35px rgba(255,222,154,.65);
+  animation: wonderWindowGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes wonderWindowGlow {
+  to { box-shadow: 0 0 55px rgba(255,222,154,.9); }
+}
+
+.wonder-tower-base {
+  position: absolute;
+  bottom: 0;
+  left: 8%;
+  width: 84%;
+  height: 100px;
+  border-top: 2px solid #d7b27e;
+  background: linear-gradient(90deg,#292748,#51405c,#292748);
+}
+
+.wonder-tower-door {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62px;
+  height: 85px;
+  border: 2px solid #d9b77e;
+  border-radius: 35px 35px 0 0;
+  background: linear-gradient(90deg,#151831,#615071,#151831);
+}
+
+.wonder-entrance-copy {
+  color: #e4d5e7;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 19px;
+  line-height: 1.7;
+  max-width: 430px;
+  margin: 0 auto 20px;
+}
+
+/* Buttons */
+
+.wonder-button {
+  display: inline-block;
+  border: 1px solid #e6c38c;
+  border-radius: 40px;
+  padding: 14px 27px;
+  color: #211a2b;
+  background: linear-gradient(110deg,#f2d8a7,#cda66e,#f7e4bd);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  box-shadow: 0 0 25px rgba(225,186,121,.22);
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.wonder-button:active {
+  transform: scale(.96);
+}
+
+/* Observatory */
+
+.wonder-observatory {
+  display: none;
+  max-width: 760px;
+  margin: 45px auto 0;
+  animation: wonderAppear 1.5s ease both;
+}
+
+.wonder-observatory.show {
+  display: block;
+}
+
+@keyframes wonderAppear {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wonder-dome {
+  position: relative;
+  min-height: 450px;
+  padding: 30px 14px;
+  border: 1px solid rgba(222,191,143,.35);
+  border-radius: 220px 220px 18px 18px;
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(106,92,155,.32),transparent 65%),
+    linear-gradient(180deg,#111630,#17152e);
+  box-shadow: 0 0 55px rgba(126,104,181,.18);
+  overflow: hidden;
+}
+
+.wonder-dome-heading {
+  text-align: center;
+  color: #e9c997;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin: 25px 0 10px;
+}
+
+.wonder-dome-description {
+  text-align: center;
+  color: #c9bdd9;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 19px;
+  line-height: 1.5;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Interactive stars */
+
+.wonder-star-map {
+  position: relative;
+  width: min(340px,90%);
+  height: 255px;
+  margin: 30px auto 15px;
+}
+
+.wonder-star {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(245,216,166,.45);
+  border-radius: 50%;
+  color: #fff0c8;
+  background: rgba(215,183,126,.12);
+  font-size: 22px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  text-shadow: 0 0 12px #ffe5a9;
+  box-shadow: 0 0 18px rgba(246,212,158,.15);
+  animation: wonderStarPulse 2.5s ease-in-out infinite alternate;
+  transition: .4s ease;
+}
+
+@keyframes wonderStarPulse {
+  to { box-shadow: 0 0 25px rgba(255,220,157,.55); }
+}
+
+.wonder-star.found {
+  color: #fff;
+  background: rgba(244,207,134,.48);
+  border-color: #ffe3aa;
+  box-shadow: 0 0 30px #f6d28c;
+  transform: scale(1.15);
+}
+
+.wonder-star:disabled {
+  cursor: default;
+}
+
+.wonder-star:nth-child(1) { left: 12%; top: 14%; }
+.wonder-star:nth-child(2) { left: 42%; top: 3%; }
+.wonder-star:nth-child(3) { right: 10%; top: 20%; }
+.wonder-star:nth-child(4) { left: 3%; top: 48%; }
+.wonder-star:nth-child(5) { right: 3%; top: 52%; }
+.wonder-star:nth-child(6) { left: 25%; bottom: 5%; }
+.wonder-star:nth-child(7) { right: 25%; bottom: 5%; }
+
+/* Discovery message */
+
+.wonder-discovery {
+  min-height: 125px;
+  max-width: 490px;
+  margin: 18px auto;
+  padding: 22px 20px;
+  border: 1px solid rgba(221,188,139,.3);
+  border-radius: 15px;
+  text-align: center;
+  background: rgba(255,255,255,.045);
+  box-shadow: inset 0 0 25px rgba(255,220,169,.035);
+}
+
+.wonder-discovery-title {
+  color: #e9c995;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.wonder-discovery-text {
+  color: #f8e9d9;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 21px;
+  line-height: 1.6;
+}
+
+/* Progress */
+
+.wonder-progress {
+  text-align: center;
+  margin: 22px auto;
+  color: #d7c4dc;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.wonder-progress-track {
+  max-width: 300px;
+  height: 4px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.13);
+  margin: 13px auto;
+  overflow: hidden;
+}
+
+.wonder-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#c59b70,#ffe5ad);
+  box-shadow: 0 0 12px #f5d59b;
+  transition: width 1s ease;
+}
+
+/* Final constellation */
+
+.wonder-finale {
+  display: none;
+  text-align: center;
+  margin: 35px auto 10px;
+  padding: 35px 18px;
+  border: 1px solid rgba(237,204,153,.4);
+  border-radius: 18px;
+  background: radial-gradient(ellipse at center,rgba(153,116,164,.24),transparent 75%);
+  animation: wonderAppear 2s ease both;
+}
+
+.wonder-finale.show {
+  display: block;
+}
+
+.wonder-final-crown {
+  font-size: 76px;
+  color: #f9dda6;
+  text-shadow: 0 0 20px #f6d28c,0 0 55px #cba0e5;
+  animation: wonderCrownGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes wonderCrownGlow {
+  to { transform: translateY(-9px) scale(1.08); text-shadow: 0 0 35px #ffe9b5,0 0 75px #cba0e5; }
+}
+
+.wonder-finale-title {
+  font-family: "Cormorant Garamond",serif;
+  font-size: clamp(29px,7vw,43px);
+  color: #f6dfb9;
+  margin: 18px 0;
+}
+
+.wonder-finale-message {
+  max-width: 460px;
+  margin: 0 auto 25px;
+  color: #e4d5e7;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 22px;
+  line-height: 1.7;
+}
+
+.wonder-return {
+  margin-top: 30px;
+  text-align: center;
+}
+  
 /* MOBILE */
 
 @media(max-width:520px){
@@ -4110,6 +4519,177 @@ button{font:inherit;cursor:pointer}
 
 </section>
 
+<!-- =====================================
+     DESTINATION 5 — THE WONDER TOWER
+===================================== -->
+
+<section class="page" id="wonderTowerPage">
+
+  <div class="wonder-world">
+
+    <!-- INTRODUCTION -->
+
+    <div class="wonder-heading">
+      <div class="wonder-eyebrow">
+        DESTINATION FIVE · THE CELESTIAL REALM
+      </div>
+
+      <h1 class="wonder-title">The Wonder Tower</h1>
+
+      <p class="wonder-subtitle">
+        An observatory built to celebrate a universe unlike any other.
+      </p>
+    </div>
+
+
+    <!-- TOWER ENTRANCE -->
+
+    <div class="wonder-entrance" id="wonderEntrance">
+
+      <div class="wonder-tower-art">
+        <div class="wonder-tower-spire"></div>
+        <div class="wonder-tower-window"></div>
+        <div class="wonder-tower-base"></div>
+        <div class="wonder-tower-door"></div>
+      </div>
+
+      <div class="wonder-entrance-copy">
+        Beyond these doors lies a sky filled with seven hidden stars.
+
+        Each one holds a little discovery waiting to be made.
+      </div>
+
+      <button class="wonder-button"
+        onclick="enterWonderTower()">
+        ENTER THE OBSERVATORY ✦
+      </button>
+
+    </div>
+
+
+    <!-- OBSERVATORY -->
+
+    <div class="wonder-observatory" id="wonderObservatory">
+
+      <div class="wonder-dome">
+
+        <div class="wonder-dome-heading">
+          THE CELESTIAL OBSERVATORY
+        </div>
+
+        <p class="wonder-dome-description">
+          Seven stars are waiting to be awakened.
+
+          Touch each one and discover what it holds.
+        </p>
+
+        <!-- SEVEN STARS -->
+
+        <div class="wonder-star-map">
+
+          <button class="wonder-star"
+            onclick="discoverWonderStar(0)">✦</button>
+
+          <button class="wonder-star"
+            onclick="discoverWonderStar(1)">✧</button>
+
+          <button class="wonder-star"
+            onclick="discoverWonderStar(2)">✦</button>
+
+          <button class="wonder-star"
+            onclick="discoverWonderStar(3)">✧</button>
+
+          <button class="wonder-star"
+            onclick="discoverWonderStar(4)">✦</button>
+
+          <button class="wonder-star"
+            onclick="discoverWonderStar(5)">✧</button>
+
+          <button class="wonder-star"
+            onclick="discoverWonderStar(6)">✦</button>
+
+        </div>
+
+
+        <!-- DISCOVERY MESSAGE -->
+
+        <div class="wonder-discovery">
+
+          <div class="wonder-discovery-title">
+            YOUR CELESTIAL DISCOVERY
+          </div>
+
+          <div class="wonder-discovery-text"
+            id="wonderDiscoveryText">
+            Choose a shining star above.
+            Your first discovery is waiting.
+          </div>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div class="wonder-progress">
+
+          <span id="wonderProgressCount">0 / 7 STARS AWAKENED</span>
+
+          <div class="wonder-progress-track">
+            <div class="wonder-progress-fill"
+              id="wonderProgressFill"></div>
+          </div>
+
+          <div id="wonderProgressNote">
+            The constellation is waiting for you.
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- FINAL CONSTELLATION -->
+
+      <div class="wonder-finale" id="wonderFinale">
+
+        <div class="wonder-final-crown">♛</div>
+
+        <div class="wonder-finale-title">
+          The Crown of Seven Stars
+        </div>
+
+        <p class="wonder-finale-message">
+          Some stars are found in the sky.
+          Some make the entire universe feel brighter.
+
+          Tonight, seven little lights have come together
+          to celebrate one extraordinary princess.
+        </p>
+
+        <div class="wonder-eyebrow">
+          HER UNIVERSE · HER CONSTELLATION · HER MOMENT
+        </div>
+
+      </div>
+
+
+      <!-- RETURN -->
+
+      <div class="wonder-return">
+
+        <button class="wonder-button"
+          onclick="goTo('mapPage')">
+          RETURN TO KINGDOM MAP
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+  
 
 <!-- TREASURE DISCOVERY WINDOW -->
 
@@ -4311,7 +4891,10 @@ function openDestination(index){
     goTo("treasureVaultPage");
     return;
   }
-
+if(index===4){
+  goTo("wonderTowerPage");
+  return;
+  }
   document.getElementById("popupTitle").textContent =
     destinations[index];
 
@@ -4897,6 +5480,115 @@ function playVaultButterflyAnimation(){
     unlockVaultHeart();
   }, 5100);
 }
+  
+/* =========================================
+   DESTINATION 5 — THE WONDER TOWER
+========================================= */
+
+let wonderStarsFound = [];
+
+const wonderStarStories = [
+  {
+    title: "A LIGHT OF KINDNESS",
+    message: "There is something beautiful about a person who can make others feel cared for, even through the smallest gestures."
+  },
+  {
+    title: "A LITTLE COURAGE",
+    message: "May you always remember that you are capable of more than you sometimes imagine. Your journey is yours to make."
+  },
+  {
+    title: "THE GIFT OF LAUGHTER",
+    message: "Some moments become unforgettable simply because of the happiness and laughter shared in them."
+  },
+  {
+    title: "A WORLD OF DREAMS",
+    message: "May the things your heart quietly dreams about find their way into your life, one beautiful chapter at a time."
+  },
+  {
+    title: "YOUR OWN KIND OF MAGIC",
+    message: "You don't need to be like anybody else. The little things that make you uniquely you are worth celebrating."
+  },
+  {
+    title: "A THOUSAND POSSIBILITIES",
+    message: "There are so many beautiful experiences still waiting for you. May curiosity always lead you towards new adventures."
+  },
+  {
+    title: "THE BRIGHTEST STAR",
+    message: "And after all these discoveries, remember this: you deserve to be celebrated, appreciated and genuinely happy."
+  }
+];
+
+
+function enterWonderTower(){
+
+  const entrance = document.getElementById("wonderEntrance");
+  const observatory = document.getElementById("wonderObservatory");
+
+  entrance.style.transition = "opacity 1s ease";
+  entrance.style.opacity = "0";
+
+  setTimeout(function(){
+
+    entrance.style.display = "none";
+    observatory.classList.add("show");
+
+    observatory.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
+  },1000);
+
+}
+
+
+function discoverWonderStar(index){
+
+  if(wonderStarsFound.includes(index)) return;
+
+  wonderStarsFound.push(index);
+
+  const stars = document.querySelectorAll(".wonder-star");
+
+  stars[index].classList.add("found");
+  stars[index].disabled = true;
+
+  const story = wonderStarStories[index];
+
+  document.getElementById("wonderDiscoveryText").textContent =
+    story.message;
+
+  document.getElementById("wonderProgressCount").textContent =
+    wonderStarsFound.length + " / 7 STARS AWAKENED";
+
+  document.getElementById("wonderProgressFill").style.width =
+    (wonderStarsFound.length / 7 * 100) + "%";
+
+  document.getElementById("wonderProgressNote").textContent =
+    wonderStarsFound.length === 7
+      ? "The seven stars have found their place in the universe."
+      : "A new light has awakened. " +
+        (7 - wonderStarsFound.length) +
+        " more discoveries remain.";
+
+  if(wonderStarsFound.length === 7){
+
+    setTimeout(function(){
+
+      const finale = document.getElementById("wonderFinale");
+
+      finale.classList.add("show");
+
+      finale.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+      });
+
+    },1800);
+
+  }
+
+  }
   
 </script>
 
