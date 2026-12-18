@@ -3136,7 +3136,62 @@ button{font:inherit;cursor:pointer}
     transition-duration:.01ms!important;
   }
   }
-                       
+
+/* =================================
+   IMPERIAL VAULT — MAGIC ANIMATIONS
+================================= */
+
+/* Floating musical notes */
+.vault-music-note {
+  position: absolute;
+  z-index: 10;
+  color: #c99a45;
+  font-size: 25px;
+  pointer-events: none;
+  animation: vaultNoteFloat 3s ease-out forwards;
+}
+
+@keyframes vaultNoteFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(.5) rotate(-15deg);
+  }
+  25% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translateY(-130px) scale(1.3) rotate(20deg);
+  }
+}
+
+/* Music box glow */
+.vault-music-playing {
+  animation: vaultMusicGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes vaultMusicGlow {
+  from { filter: drop-shadow(0 0 5px #e8c77b); }
+  to { filter: drop-shadow(0 0 28px #f4d58d); }
+}
+
+/* Butterfly flight */
+.vault-butterfly-flight {
+  position: fixed;
+  z-index: 9999;
+  left: 50%;
+  top: 55%;
+  font-size: 42px;
+  pointer-events: none;
+  animation: vaultButterflyFly 5s ease-in-out forwards;
+}
+
+@keyframes vaultButterflyFly {
+  0% { transform: translate(-50%,-50%) scale(.5) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  35% { transform: translate(80px,-120px) scale(1.2) rotate(20deg); }
+  65% { transform: translate(-100px,-220px) scale(1.1) rotate(-20deg); }
+  100% { transform: translate(180px,-350px) scale(.3) rotate(30deg); opacity: 0; }
+}
+  
 /* MOBILE */
 
 @media(max-width:520px){
@@ -4637,25 +4692,35 @@ function renderVaultRelic(){
 
 /* ADVANCE THE TREASURE EXPERIENCE */
 
-function advanceVaultRelic(){
 
+function advanceVaultRelic(){
   if(!activeVaultRelic) return;
 
   const relic = vaultDiscoveries[activeVaultRelic];
 
   if(activeVaultStep < relic.steps.length - 1){
-
     activeVaultStep++;
-
     renderVaultRelic();
+
+    // Royal Music Box animation
+    if(activeVaultRelic === "music" && activeVaultStep === 2){
+      playVaultMusicAnimation();
+    }
 
     return;
   }
 
   completeVaultRelic(activeVaultRelic);
 
+  // Butterfly flight before final crown reveal
+  if(activeVaultRelic === "butterfly"){
   closeVaultRelic();
-}
+  return;
+  }
+
+  closeVaultRelic();
+  }
+  
 
 
 /* COLLECT THE DISCOVERED TREASURE */
@@ -4718,7 +4783,7 @@ function updateVaultProgress(){
       .textContent =
       "All three royal wonders have awakened. The heart of the vault is opening.";
 
-    setTimeout(unlockVaultHeart,900);
+    playVaultButterflyAnimation();
   }
 }
 
@@ -4756,6 +4821,44 @@ function closeVaultRelicOutside(event){
   if(event.target.id === "vaultRelicModal"){
     closeVaultRelic();
   }
+}
+  
+function playVaultMusicAnimation(){
+  const modal = document.getElementById("vaultRelicModal");
+  const symbol = document.getElementById("vaultModalSymbol");
+
+  symbol.classList.add("vault-music-playing");
+
+  const notes = ["♪","♫","♬","♩","✧"];
+
+  for(let i = 0; i < 12; i++){
+    setTimeout(function(){
+      const note = document.createElement("span");
+      note.className = "vault-music-note";
+      note.textContent = notes[i % notes.length];
+
+      note.style.left = (15 + Math.random() * 70) + "%";
+      note.style.top = (35 + Math.random() * 35) + "%";
+
+      modal.querySelector(".vault-relic-window").appendChild(note);
+
+      setTimeout(() => note.remove(), 3000);
+    }, i * 250);
+  }
+  }
+  
+function playVaultButterflyAnimation(){
+  const butterfly = document.createElement("div");
+
+  butterfly.className = "vault-butterfly-flight";
+  butterfly.textContent = "🦋";
+
+  document.body.appendChild(butterfly);
+
+  setTimeout(function(){
+    butterfly.remove();
+    unlockVaultHeart();
+  }, 5100);
 }
   
 </script>
