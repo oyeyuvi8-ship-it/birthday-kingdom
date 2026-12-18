@@ -3031,6 +3031,80 @@ button{font:inherit;cursor:pointer}
   margin:25px auto 0;
 }
 
+/* IMPERIAL VAULT — HTML MATCHING CORRECTIONS */
+
+#treasureVaultPage .vault-palace{
+  padding:12px;
+}
+
+#treasureVaultPage .vault-door-stage{
+  min-height:390px;
+}
+
+#treasureVaultPage .vault-door-frame{
+  position:relative;
+}
+
+#treasureVaultPage .vault-door-caption{
+  pointer-events:none;
+}
+
+#treasureVaultPage .vault-relic{
+  cursor:pointer;
+  font-family:inherit;
+}
+
+#treasureVaultPage .vault-relic:focus-visible{
+  outline:3px solid #b28a5c;
+  outline-offset:4px;
+}
+
+#treasureVaultPage .vault-relic-status{
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+#treasureVaultPage .vault-progress-panel{
+  border-radius:12px;
+}
+
+#treasureVaultPage .vault-progress-track{
+  margin-top:12px;
+}
+
+#treasureVaultPage .vault-grand-reveal{
+  min-height:360px;
+}
+
+#treasureVaultPage .vault-return{
+  margin-top:24px;
+}
+
+#vaultRelicModal{
+  font-family:'Playfair Display',serif;
+}
+
+#vaultRelicModal .vault-modal-action{
+  cursor:pointer;
+}
+
+#vaultRelicModal .vault-modal-action:active{
+  transform:scale(.97);
+}
+
+#vaultRelicModal .vault-modal-symbol{
+  animation:vaultRelicPulse 2s ease-in-out infinite;
+}
+
+@keyframes vaultRelicPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.12)}
+}
+
+.vault-relic.collected{
+  pointer-events:none;
+  }
+  
 /* MOBILE */
 
 @media(max-width:520px){
@@ -3732,254 +3806,204 @@ button{font:inherit;cursor:pointer}
 
 </div>
   
-<!-- DESTINATION 4: THE ENCHANTED TREASURE VAULT -->
+
+<!-- DESTINATION 4 — THE IMPERIAL CRYSTAL VAULT -->
 
 <section class="page" id="treasureVaultPage">
 
-  <!-- LITTLE BIRTHDAY GARLAND -->
-  <div class="vault-bunting" aria-hidden="true">
-    <div class="vault-bunting-row">
-      <span>H</span><span>A</span><span>P</span>
-      <span>P</span><span>Y</span>
-    </div>
-    <div class="vault-bunting-row second">
-      <span>B</span><span>I</span><span>R</span>
-      <span>T</span><span>H</span><span>D</span>
-      <span>A</span><span>Y</span>
-    </div>
-  </div>
-
   <div class="vault-world">
 
-    <header class="vault-heading">
+    <div class="vault-heading">
+      <div class="vault-kicker">THE ROYAL TREASURE COLLECTION</div>
 
-      <div class="vault-eyebrow">
-        DESTINATION FOUR · THE ROYAL COLLECTION
-      </div>
+      <h1 class="vault-title">The Imperial Vault</h1>
 
-      <h1 class="vault-title">
-        The Treasure Vault
-      </h1>
+      <div class="vault-rule"></div>
 
-      <div class="vault-divider"></div>
-
-      <p class="vault-subtitle">
-        Beyond these doors lies a hidden world of
-        crystals, curiosities and beautiful discoveries.
+      <p class="vault-intro">
+        Beyond these doors lies a collection of wonders,
+        guarded by the kingdom for a very special arrival.
       </p>
+    </div>
 
-    </header>
+    <div class="vault-palace">
 
-    <div class="vault-frame">
+      <!-- GRAND ENTRANCE -->
 
-      <!-- FIRST: THE GRAND ENTRANCE -->
+      <div class="vault-door-stage" id="vaultDoorStage">
 
-      <div class="vault-entrance" id="vaultEntrance">
+        <div class="vault-door-glow"></div>
 
-        <div class="vault-emblem">♛</div>
+        <div class="vault-door-frame">
 
-        <div class="vault-eyebrow">
-          THE ENCHANTED ROYAL CHAMBER
-        </div>
-
-        <h2>A WORLD BEHIND THE GOLDEN DOORS</h2>
-
-        <p class="vault-entrance-copy">
-          A quiet little adventure awaits.
-          The vault has been sealed for a very special visitor.
-        </p>
-
-        <div class="vault-door-scene" id="vaultDoorScene">
-
-          <div class="vault-door-inner">
-
-            <div class="vault-door-glow"></div>
-
-            <div class="vault-door-wing left"></div>
-            <div class="vault-door-wing right"></div>
-
-            <div class="vault-door-center">✦</div>
-
+          <div class="vault-door-wing left">
+            <div class="vault-door-ornament">✧</div>
           </div>
 
+          <div class="vault-door-wing right">
+            <div class="vault-door-ornament">♛</div>
+          </div>
+
+          <div class="vault-door-center">✦</div>
+
         </div>
 
-        <button class="vault-open-button"
-                id="vaultOpenButton"
-                onclick="openTreasureVault()">
-          UNLOCK YOUR TREASURE VAULT ♛
-        </button>
-
-        <div class="vault-opening-note"
-             id="vaultOpeningNote">
-          ✧ Your royal key is waiting...
+        <div class="vault-door-caption">
+          THE GATES OF THE IMPERIAL TREASURY
         </div>
 
       </div>
 
-      <!-- SECOND: THE TREASURE ROOM -->
+      <button
+        class="vault-modal-action vault-enter"
+        id="vaultEnterButton"
+        onclick="openTreasureVault()">
+        UNLOCK THE IMPERIAL GATES ✧
+      </button>
 
-      <div class="vault-room" id="vaultRoom">
 
-        <div class="vault-room-header">
+      <!-- VAULT INTERIOR -->
 
-          <div class="vault-eyebrow">
-            THE INNER CHAMBER
-          </div>
+      <div class="vault-interior" id="vaultInterior">
 
-          <h2>Welcome to the Vault</h2>
+        <div class="vault-interior-heading">
+          <div class="vault-kicker">WELCOME TO THE INNER CHAMBER</div>
+
+          <h2>The Three Royal Wonders</h2>
 
           <p>
-            Three rare treasures are hidden here.
-            Discover each one to awaken the heart of the vault.
+            Three treasures await their awakening.
+            Each holds a different secret of this kingdom.
           </p>
-
-          <div class="vault-lights" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-
         </div>
 
-        <div class="vault-eyebrow"
-             style="text-align:center;letter-spacing:2px">
-          ✧ THREE ROYAL RELICS ✧
-        </div>
 
-        <!-- THE THREE INTERACTIVE RELICS -->
+        <!-- TREASURE ONE -->
 
         <div class="vault-relic-grid">
 
-          <button class="vault-relic"
-                  id="vaultRelicCompass"
-                  onclick="collectVaultRelic('compass',this)">
+          <button
+            class="vault-relic"
+            id="vaultRelicCompass"
+            onclick="openVaultRelic('compass')">
 
-            <span class="vault-relic-symbol">✥</span>
+            <div class="vault-relic-art">✥</div>
 
             <strong>THE CRYSTAL COMPASS</strong>
 
-            <small>Awaken the direction finder</small>
+            <small>
+              A wonder that knows its destination.
+            </small>
 
-            <span class="vault-relic-status"
-                  id="vaultStatusCompass">
-              NOT DISCOVERED
-            </span>
+            <div class="vault-relic-status"
+                 id="vaultStatusCompass">
+              AWAITS DISCOVERY
+            </div>
 
           </button>
 
-          <button class="vault-relic"
-                  id="vaultRelicMusic"
-                  onclick="collectVaultRelic('music',this)">
 
-            <span class="vault-relic-symbol">♫</span>
+          <!-- TREASURE TWO -->
+
+          <button
+            class="vault-relic"
+            id="vaultRelicMusic"
+            onclick="openVaultRelic('music')">
+
+            <div class="vault-relic-art">♫</div>
 
             <strong>THE ROYAL MUSIC BOX</strong>
 
-            <small>Bring its mechanism to life</small>
+            <small>
+              A melody sleeping inside crystal.
+            </small>
 
-            <span class="vault-relic-status"
-                  id="vaultStatusMusic">
-              NOT DISCOVERED
-            </span>
+            <div class="vault-relic-status"
+                 id="vaultStatusMusic">
+              AWAITS DISCOVERY
+            </div>
 
           </button>
 
-          <button class="vault-relic"
-                  id="vaultRelicButterfly"
-                  onclick="collectVaultRelic('butterfly',this)">
 
-            <span class="vault-relic-symbol">❀</span>
+          <!-- TREASURE THREE -->
+
+          <button
+            class="vault-relic"
+            id="vaultRelicButterfly"
+            onclick="openVaultRelic('butterfly')">
+
+            <div class="vault-relic-art">❀</div>
 
             <strong>THE CRYSTAL BUTTERFLY</strong>
 
-            <small>Release its hidden glow</small>
+            <small>
+              A little wonder waiting to unfold.
+            </small>
 
-            <span class="vault-relic-status"
-                  id="vaultStatusButterfly">
-              NOT DISCOVERED
-            </span>
+            <div class="vault-relic-status"
+                 id="vaultStatusButterfly">
+              AWAITS DISCOVERY
+            </div>
 
           </button>
 
         </div>
 
-        <!-- COLLECTION PROGRESS -->
+
+        <!-- DISCOVERY PROGRESS -->
 
         <div class="vault-progress-panel">
 
-          <strong id="vaultProgressTitle">
-            THE ROYAL COLLECTION · 0 / 3
-          </strong>
+          <div class="vault-progress-label">
+            THE ROYAL COLLECTION
+          </div>
+
+          <div class="vault-progress-count"
+               id="vaultProgressCount">
+            0 / 3
+          </div>
 
           <div class="vault-progress-track">
             <div class="vault-progress-fill"
-                 id="vaultProgressFill"></div>
+                 id="vaultProgressFill">
+            </div>
           </div>
-
-          <p class="vault-progress-note"
-             id="vaultProgressNote">
-            Explore the chamber and awaken its three treasures.
-          </p>
 
         </div>
 
-        <!-- CENTRAL CHEST -->
 
-        <div class="vault-heart-chamber"
-             id="vaultHeartChamber">
+        <!-- FINAL CROWN CHAMBER -->
 
-          <div class="vault-heart-label">
-            THE HEART OF THE VAULT
+        <div class="vault-grand-reveal"
+             id="vaultGrandReveal">
+
+          <div class="vault-grand-kicker">
+            THE FINAL TREASURE
           </div>
 
-          <div class="vault-chest-scene">
+          <h2 class="vault-grand-title">
+            The Crown of Wonders
+          </h2>
 
-            <div class="vault-chest-glow"></div>
+          <div class="vault-crown-stage">
 
-            <div class="vault-chest">
+            <div class="vault-crown-rays"></div>
 
-              <div class="vault-chest-base"></div>
-              <div class="vault-chest-lid"></div>
-              <div class="vault-chest-lock"></div>
-
+            <div class="vault-final-crown">
+              ♛
             </div>
 
           </div>
 
-          <div class="vault-eyebrow">
-            THE FINAL COMPARTMENT
-          </div>
-
-          <p class="vault-progress-note"
-             id="vaultChestNote">
-            The central treasure is still sleeping.
+          <p class="vault-grand-caption">
+            Three wonders awakened.
+            One extraordinary treasure revealed.
+            The Imperial Vault has finally found its rightful princess.
           </p>
 
-          <!-- FINAL VISUAL REVEAL -->
-
-          <div class="vault-final-reveal"
-               id="vaultFinalReveal">
-
-            <div class="vault-crystal-crown">♛</div>
-
-            <div class="vault-eyebrow">
-              THE RAREST TREASURE
-            </div>
-
-            <h2>The Vault's Secret</h2>
-
-            <div class="vault-divider"></div>
-
-            <p>
-              Not every treasure needs to be held.
-              Some are meant to be discovered,
-              admired and remembered.
-            </p>
-
-            <div class="vault-eyebrow"
-                 style="margin-top:17px;letter-spacing:2px">
-              THE ROYAL COLLECTION IS COMPLETE ✧
-            </div>
-
+          <div class="vault-grand-signature">
+            For Madamji
           </div>
 
         </div>
@@ -3988,14 +4012,61 @@ button{font:inherit;cursor:pointer}
 
     </div>
 
-    <button class="back-btn vault-return"
-            onclick="goTo('mapPage')">
-      ← RETURN TO KINGDOM MAP
+
+    <button
+      class="vault-modal-action vault-return"
+      onclick="goTo('mapPage')">
+      RETURN TO THE KINGDOM MAP
     </button>
 
   </div>
 
 </section>
+
+
+<!-- TREASURE DISCOVERY WINDOW -->
+
+<div
+  class="vault-relic-modal"
+  id="vaultRelicModal"
+  onclick="closeVaultRelicOutside(event)">
+
+  <div
+    class="vault-relic-window"
+    onclick="event.stopPropagation()">
+
+    <button
+      class="vault-modal-close"
+      onclick="closeVaultRelic()">
+      ×
+    </button>
+
+    <div class="vault-modal-symbol"
+         id="vaultModalSymbol">
+      ✧
+    </div>
+
+    <h3 id="vaultModalTitle">
+      A Royal Wonder
+    </h3>
+
+    <p class="vault-modal-copy"
+       id="vaultModalCopy">
+      A secret awaits discovery.
+    </p>
+
+    <button
+      class="vault-modal-action"
+      id="vaultModalAction"
+      onclick="advanceVaultRelic()">
+      BEGIN DISCOVERY
+    </button>
+
+  </div>
+
+</div>
+  
+            
   
 <!-- PHOTO VIEWER -->
 <div class="photo-lightbox" id="photoLightbox"
@@ -4162,7 +4233,6 @@ function openDestination(index){
 
   document.getElementById("overlay").classList.add("show");
 }
-  
     
 /* MEMORY GARDEN PHOTO COLLECTION */
 
@@ -4411,157 +4481,281 @@ function chooseLibraryWord(button, word) {
   }
   }
   
+
 /* ==========================================
-   DESTINATION 4 — TREASURE VAULT INTERACTIONS
+   DESTINATION 4 — IMPERIAL CRYSTAL VAULT
    ========================================== */
 
 let treasureVaultOpened = false;
+let activeVaultRelic = null;
+let activeVaultStep = 0;
 
-const vaultCollectedRelics = [];
-
-const vaultRelicDetails = {
+const vaultDiscoveries = {
   compass: {
-    statusId: "vaultStatusCompass",
-    message: "The crystal compass has awakened. ✧"
+    title: "The Crystal Compass",
+    symbol: "✥",
+    steps: [
+      {
+        symbol: "✥",
+        text: "An ancient crystal compass rests before you. Its needle is waiting to awaken.",
+        button: "AWAKEN THE COMPASS"
+      },
+      {
+        symbol: "✧",
+        text: "The crystal begins to glow. Its needle slowly turns, searching for something extraordinary.",
+        button: "FOLLOW THE LIGHT"
+      },
+      {
+        symbol: "♛",
+        text: "The compass has found its destination: a kingdom worthy of its most extraordinary princess.",
+        button: "CLAIM THIS DISCOVERY"
+      }
+    ]
   },
 
   music: {
-    statusId: "vaultStatusMusic",
-    message: "The royal music box is alive again. ♫"
+    title: "The Royal Music Box",
+    symbol: "♫",
+    steps: [
+      {
+        symbol: "♫",
+        text: "A delicate music box rests inside its crystal case. Its melody has been sleeping for years.",
+        button: "WAKE THE MUSIC BOX"
+      },
+      {
+        symbol: "♪",
+        text: "Its tiny mechanism begins to turn. A beautiful melody is ready to emerge.",
+        button: "LET THE MELODY PLAY"
+      },
+      {
+        symbol: "❀",
+        text: "The music box comes alive. Its final note releases a shower of shimmering golden light.",
+        button: "CLAIM THIS DISCOVERY"
+      }
+    ]
   },
 
   butterfly: {
-    statusId: "vaultStatusButterfly",
-    message: "The crystal butterfly has released its light. ❀"
+    title: "The Crystal Butterfly",
+    symbol: "❀",
+    steps: [
+      {
+        symbol: "❀",
+        text: "A crystal butterfly rests quietly inside a glass enclosure. Its wings are waiting.",
+        button: "AWAKEN THE BUTTERFLY"
+      },
+      {
+        symbol: "✧",
+        text: "Its delicate wings begin to unfold. Tiny reflections dance across the chamber.",
+        button: "RELEASE ITS LIGHT"
+      },
+      {
+        symbol: "🦋",
+        text: "The butterfly opens its wings completely. The entire chamber sparkles with its light.",
+        button: "CLAIM THIS DISCOVERY"
+      }
+    ]
   }
 };
 
 
-/* OPEN THE GRAND VAULT DOORS */
+/* OPEN THE IMPERIAL GATES */
 
-function openTreasureVault() {
+function openTreasureVault(){
 
-  if (treasureVaultOpened) return;
+  if(treasureVaultOpened) return;
 
   treasureVaultOpened = true;
 
-  const door = document.getElementById("vaultDoorScene");
-  const button = document.getElementById("vaultOpenButton");
-  const note = document.getElementById("vaultOpeningNote");
+  const door = document.getElementById("vaultDoorStage");
+  const button = document.getElementById("vaultEnterButton");
+  const interior = document.getElementById("vaultInterior");
 
+  door.classList.add("opened");
+
+  button.textContent = "THE VAULT IS OPEN ✧";
   button.disabled = true;
-  button.textContent = "THE VAULT IS OPENING...";
 
-  note.textContent =
-    "The royal doors are slowly awakening...";
+  setTimeout(function(){
 
-  door.classList.add("open");
+    interior.classList.add("show");
 
-  setTimeout(() => {
-
-    document.getElementById("vaultEntrance").style.display = "none";
-
-    document.getElementById("vaultRoom").classList.add("visible");
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
+    interior.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
     });
 
-  }, 1900);
-
+  },1400);
 }
 
 
-/* DISCOVER THE THREE ROYAL RELICS */
+/* OPEN A TREASURE DISCOVERY */
 
-function collectVaultRelic(name, button) {
+function openVaultRelic(name){
 
-  if (!treasureVaultOpened) return;
+  const relic = vaultDiscoveries[name];
 
-  if (vaultCollectedRelics.includes(name)) return;
+  if(!relic) return;
 
-  const detail = vaultRelicDetails[name];
+  if(vaultCollectedRelics.includes(name)) return;
 
-  if (!detail) return;
+  activeVaultRelic = name;
+  activeVaultStep = 0;
+
+  renderVaultRelic();
+
+  document.getElementById("vaultRelicModal")
+    .classList.add("show");
+
+  document.body.style.overflow = "hidden";
+}
+
+
+/* RENDER EACH DISCOVERY STEP */
+
+function renderVaultRelic(){
+
+  const relic = vaultDiscoveries[activeVaultRelic];
+
+  if(!relic) return;
+
+  const step = relic.steps[activeVaultStep];
+
+  document.getElementById("vaultModalTitle").textContent =
+    relic.title;
+
+  document.getElementById("vaultModalSymbol").textContent =
+    step.symbol;
+
+  document.getElementById("vaultModalCopy").textContent =
+    step.text;
+
+  document.getElementById("vaultModalAction").textContent =
+    step.button;
+}
+
+
+/* ADVANCE THE TREASURE EXPERIENCE */
+
+function advanceVaultRelic(){
+
+  if(!activeVaultRelic) return;
+
+  const relic = vaultDiscoveries[activeVaultRelic];
+
+  if(activeVaultStep < relic.steps.length - 1){
+
+    activeVaultStep++;
+
+    renderVaultRelic();
+
+    return;
+  }
+
+  completeVaultRelic(activeVaultRelic);
+
+  closeVaultRelic();
+}
+
+
+/* COLLECT THE DISCOVERED TREASURE */
+
+let vaultCollectedRelics = [];
+
+function completeVaultRelic(name){
+
+  if(vaultCollectedRelics.includes(name)) return;
 
   vaultCollectedRelics.push(name);
 
-  button.classList.add("found");
-  button.disabled = true;
+  const button = document.getElementById(
+    "vaultRelic" +
+    name.charAt(0).toUpperCase() +
+    name.slice(1)
+  );
 
-  document.getElementById(detail.statusId).textContent =
-    "✦ DISCOVERED";
+  const status = document.getElementById(
+    "vaultStatus" +
+    name.charAt(0).toUpperCase() +
+    name.slice(1)
+  );
 
-  document.getElementById("vaultProgressFill").style.width =
-    (vaultCollectedRelics.length / 3 * 100) + "%";
+  button.classList.add("collected");
 
-  document.getElementById("vaultProgressTitle").textContent =
-    "THE ROYAL COLLECTION · " +
-    vaultCollectedRelics.length + " / 3";
+  status.textContent = "✦ DISCOVERED";
 
-  document.getElementById("vaultProgressNote").textContent =
-    detail.message;
-
-  if (vaultCollectedRelics.length === 1) {
-
-    document.getElementById("vaultProgressNote").textContent =
-      "One relic awakened. Two more are waiting. ✧";
-
-  }
-
-  if (vaultCollectedRelics.length === 2) {
-
-    document.getElementById("vaultProgressNote").textContent =
-      "Two treasures discovered. The central chamber is stirring.";
-
-  }
-
-  if (vaultCollectedRelics.length === 3) {
-
-    document.getElementById("vaultProgressTitle").textContent =
-      "THE ROYAL COLLECTION · COMPLETE ♛";
-
-    document.getElementById("vaultProgressNote").textContent =
-      "Every relic has awakened. The heart of the vault is ready.";
-
-    setTimeout(unlockVaultHeart, 900);
-
-  }
-
+  updateVaultProgress();
 }
 
 
-/* OPEN THE CENTRAL TREASURE CHEST */
+/* UPDATE COLLECTION PROGRESS */
 
-function unlockVaultHeart() {
+function updateVaultProgress(){
 
-  const chamber =
-    document.getElementById("vaultHeartChamber");
+  const count = vaultCollectedRelics.length;
 
-  if (chamber.classList.contains("unlocked")) return;
+  document.getElementById("vaultProgressCount")
+    .textContent = count + " / 3";
 
-  chamber.classList.add("unlocked");
+  document.getElementById("vaultProgressFill")
+    .style.width = (count / 3 * 100) + "%";
 
-  document.getElementById("vaultChestNote").textContent =
-    "The final compartment is opening...";
+  if(count === 1){
 
-  setTimeout(() => {
+    document.getElementById("vaultProgressNote")
+      .textContent =
+      "The first wonder has awakened. Two more remain.";
 
-    document.getElementById("vaultFinalReveal")
-      .classList.add("show");
+  }else if(count === 2){
 
-    document.getElementById("vaultChestNote").textContent =
-      "The hidden treasure has been revealed. ✧";
+    document.getElementById("vaultProgressNote")
+      .textContent =
+      "Two wonders now shine. One final discovery remains.";
 
-    document.getElementById("vaultFinalReveal")
-      .scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-      });
+  }else if(count === 3){
 
-  }, 1250);
+    document.getElementById("vaultProgressNote")
+      .textContent =
+      "All three royal wonders have awakened. The heart of the vault is opening.";
 
+    setTimeout(unlockVaultHeart,900);
+  }
+}
+
+
+/* FINAL CROWN REVEAL */
+
+function unlockVaultHeart(){
+
+  const reveal = document.getElementById("vaultGrandReveal");
+
+  reveal.classList.add("show");
+
+  reveal.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+
+/* CLOSE DISCOVERY WINDOW */
+
+function closeVaultRelic(){
+
+  document.getElementById("vaultRelicModal")
+    .classList.remove("show");
+
+  document.body.style.overflow = "";
+
+  activeVaultRelic = null;
+}
+
+
+function closeVaultRelicOutside(event){
+
+  if(event.target.id === "vaultRelicModal"){
+    closeVaultRelic();
+  }
 }
   
 </script>
