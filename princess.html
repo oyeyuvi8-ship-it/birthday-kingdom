@@ -976,6 +976,623 @@ button{font:inherit;cursor:pointer}
   .bubble-stage { height: 350px; }
   }
   
+/* ==========================================
+   DESTINATION 3 — THE SECRET ROYAL LIBRARY
+   ========================================== */
+
+#secretLibraryPage {
+  justify-content: flex-start;
+  padding: 25px 13px 45px;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 8%, #fffdf5 0%, transparent 42%),
+    radial-gradient(ellipse at 0% 55%, #e8cbd5 0%, transparent 45%),
+    linear-gradient(145deg, #f6e9e3, #e8d2d9 55%, #f8eee4);
+}
+
+.library-world {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.library-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.library-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #a17a63;
+  text-transform: uppercase;
+}
+
+.library-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(52px, 11vw, 82px);
+  line-height: 1.1;
+  color: #754052;
+  margin: 12px 0 5px;
+  text-shadow: 0 3px 12px #a8798830;
+}
+
+.library-gold-rule {
+  width: 115px;
+  height: 2px;
+  margin: 15px auto;
+  background: linear-gradient(90deg, transparent, #bd9868, transparent);
+  position: relative;
+}
+
+.library-gold-rule::after {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #b78e5e;
+  background: #f4e4e2;
+  padding: 0 9px;
+}
+
+.library-tagline {
+  max-width: 480px;
+  margin: 12px auto;
+  color: #876477;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.library-palace {
+  position: relative;
+  padding: 17px;
+  border: 1px solid #c5a16f;
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, #fffaf1ed, #f0dce2ed);
+  box-shadow:
+    0 22px 55px #70445425,
+    inset 0 0 0 5px #fff8,
+    inset 0 0 0 7px #c6a36b55;
+}
+
+.library-palace::before {
+  content: "✧";
+  position: absolute;
+  top: 9px;
+  left: 15px;
+  color: #bd9868;
+  font-size: 21px;
+}
+
+.library-palace::after {
+  content: "✧";
+  position: absolute;
+  top: 9px;
+  right: 15px;
+  color: #bd9868;
+  font-size: 21px;
+}
+
+.library-entrance {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 15px 27px;
+  text-align: center;
+  border: 1px solid #c8a576;
+  border-radius: 190px 190px 13px 13px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #fffdf7 0%, #f8e9e2 65%, #ead1d9 100%);
+  box-shadow: inset 0 0 30px #fff;
+}
+
+.library-entrance::before,
+.library-entrance::after {
+  content: "❧";
+  position: absolute;
+  top: 50%;
+  color: #c2a077;
+  font-size: 29px;
+  opacity: .7;
+}
+
+.library-entrance::before {
+  left: 8px;
+  transform: rotate(-45deg);
+}
+
+.library-entrance::after {
+  right: 8px;
+  transform: scaleX(-1) rotate(-45deg);
+}
+
+.library-emblem {
+  width: 67px;
+  height: 67px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  border: 1px solid #c4a06e;
+  border-radius: 50%;
+  color: #9b6b58;
+  font-size: 32px;
+  background: linear-gradient(145deg, #fffdf5, #ead4d9);
+  box-shadow: 0 5px 18px #76506420;
+}
+
+.library-entrance h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18px, 4vw, 24px);
+  letter-spacing: 2px;
+  color: #805064;
+  margin: 8px 0;
+}
+
+.library-entrance p {
+  max-width: 440px;
+  margin: 12px auto 0;
+  color: #8b6877;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.library-section-label {
+  margin: 28px 0 13px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a17a63;
+}
+
+.library-shelf {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 19px 13px 25px;
+  border: 1px solid #b68b67;
+  border-radius: 12px;
+  background:
+    linear-gradient(145deg, #70464a, #51313b 70%, #38252e);
+  box-shadow:
+    inset 0 0 25px #24131b99,
+    0 8px 15px #51313b30;
+}
+
+.library-shelf::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(#d4b17b, #79533e);
+  box-shadow: 0 4px 7px #24131b80;
+}
+
+.library-volume {
+  position: relative;
+  min-height: 174px;
+  padding: 15px 8px;
+  border: 1px solid #d8bd8a;
+  border-radius: 5px 13px 13px 5px;
+  overflow: hidden;
+  color: #fff5e6;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background:
+    linear-gradient(90deg, #3e2630 0%, transparent 9%),
+    linear-gradient(145deg, #b17b83, #815061 65%, #5f3948);
+  box-shadow:
+    5px 7px 10px #1f101a70,
+    inset 4px 0 6px #fff2,
+    inset 0 0 0 4px #fff1;
+  transition: transform .35s, filter .35s, box-shadow .35s;
+}
+
+.library-volume:nth-child(2) {
+  background:
+    linear-gradient(90deg, #3e3023 0%, transparent 9%),
+    linear-gradient(145deg, #c4a16c, #927044 65%, #674a34);
+}
+
+.library-volume:nth-child(3) {
+  background:
+    linear-gradient(90deg, #302638 0%, transparent 9%),
+    linear-gradient(145deg, #97829b, #6e5879 65%, #49394f);
+}
+
+.library-volume:nth-child(4) {
+  background:
+    linear-gradient(90deg, #3e2630 0%, transparent 9%),
+    linear-gradient(145deg, #c18a91, #92586c 65%, #60394d);
+}
+
+.library-volume:active {
+  transform: scale(.97);
+}
+
+.library-volume:hover {
+  transform: translateY(-5px);
+  filter: brightness(1.12);
+  box-shadow: 5px 12px 18px #1f101a80;
+}
+
+.library-volume-frame {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #f6e3bf88;
+  border-radius: 3px 9px 9px 3px;
+  pointer-events: none;
+}
+
+.library-volume-symbol {
+  font-size: 31px;
+  line-height: 1;
+  color: #fff0c9;
+  text-shadow: 0 2px 8px #321c2b80;
+}
+
+.library-volume strong {
+  max-width: 145px;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: .7px;
+}
+
+.library-volume small {
+  font-size: 11px;
+  color: #fff0dc;
+  line-height: 1.4;
+}
+
+.library-volume-number {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #f8dfb9;
+}
+
+.library-shelf-caption {
+  text-align: center;
+  margin: 17px 0 5px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 30px;
+  color: #936578;
+}
+
+.library-whisper {
+  margin: 23px auto 7px;
+  padding: 18px 12px;
+  text-align: center;
+  border-top: 1px solid #c9a878;
+  border-bottom: 1px solid #c9a878;
+  color: #876477;
+}
+
+.library-whisper .ornament {
+  color: #b48b60;
+  font-size: 20px;
+}
+
+.library-whisper p {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 9px auto 0;
+}
+
+/* OPEN BOOK EXPERIENCE */
+
+.library-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  padding: 18px;
+  align-items: center;
+  justify-content: center;
+  background: #24151edb;
+  backdrop-filter: blur(8px);
+}
+
+.library-modal.show {
+  display: flex;
+  animation: libraryFade .35s ease both;
+}
+
+@keyframes libraryFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.library-open-book {
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+  padding: 27px 22px 23px;
+  border: 2px solid #c6a16c;
+  border-radius: 7px 18px 18px 7px;
+  color: #765466;
+  background:
+    linear-gradient(90deg, #e4d0b9 0, #fffaf0 5%, #fffaf0 50%, #f7eedf 100%);
+  box-shadow: 0 25px 75px #10090d90, inset 0 0 25px #d7b98c40;
+  animation: libraryBookOpen .55s ease both;
+}
+
+@keyframes libraryBookOpen {
+  from { transform: perspective(900px) rotateY(-12deg) scale(.88); }
+  to { transform: perspective(900px) rotateY(0) scale(1); }
+}
+
+.library-open-book::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: #cdb58e80;
+}
+
+.library-modal-top {
+  text-align: center;
+  color: #b18b60;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.library-modal-title {
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 43px;
+  color: #854c63;
+  margin: 13px 0 5px;
+}
+
+.library-modal-rule {
+  width: 75px;
+  height: 1px;
+  margin: 13px auto 19px;
+  background: #c6a16c;
+}
+
+.library-modal-text {
+  min-height: 165px;
+  white-space: pre-line;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  line-height: 1.85;
+  color: #765466;
+  padding: 5px 3px;
+}
+
+.library-page-number {
+  text-align: center;
+  margin: 12px 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #a58a69;
+}
+
+.library-modal-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.library-modal-actions button {
+  border: 1px solid #b58c61;
+  border-radius: 25px;
+  padding: 11px 20px;
+  background: linear-gradient(145deg, #805064, #633c50);
+  color: #fff8ed;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* HIDDEN WORD DISCOVERY */
+
+.library-secret {
+  margin: 30px 0 0;
+  padding: 24px 13px;
+  text-align: center;
+  border: 1px solid #c5a16f;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fffaf1, #f1dce3);
+  box-shadow: inset 0 0 20px #fff;
+}
+
+.library-secret-kicker {
+  color: #a17a63;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.library-secret h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #805064;
+  margin: 12px 0;
+}
+
+.library-secret-intro {
+  max-width: 440px;
+  margin: 0 auto;
+  color: #896b7a;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.library-word-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 20px auto 13px;
+}
+
+.library-word {
+  min-height: 46px;
+  padding: 9px 4px;
+  border: 1px solid #c6a16c;
+  border-radius: 8px;
+  color: #805064;
+  background: #fffdf7;
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.library-word:active {
+  transform: scale(.95);
+}
+
+.library-word.found {
+  color: #fff9ed;
+  background: linear-gradient(145deg, #805064, #634052);
+  border-color: #805064;
+  box-shadow: 0 4px 10px #80506435;
+}
+
+.library-word:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.library-feedback {
+  min-height: 27px;
+  margin: 12px 0 0;
+  color: #986b7e;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+}
+
+.library-progress {
+  height: 5px;
+  max-width: 300px;
+  margin: 16px auto 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e7d5d7;
+}
+
+.library-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b58b60, #805064);
+  transition: width .5s ease;
+}
+
+/* FINAL LETTER */
+
+.library-reveal {
+  display: none;
+  position: relative;
+  margin: 25px 0 5px;
+  padding: 27px 18px;
+  border: 1px solid #c6a16c;
+  border-radius: 15px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #fffdf7, transparent 80%),
+    linear-gradient(145deg, #f9e9e6, #fff9ef);
+  box-shadow: 0 12px 35px #80506420, inset 0 0 0 5px #fff8;
+  animation: libraryReveal .9s ease both;
+}
+
+.library-reveal.show {
+  display: block;
+}
+
+@keyframes libraryReveal {
+  from { opacity: 0; transform: translateY(25px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.library-reveal-crown {
+  font-size: 38px;
+  color: #b28a5c;
+}
+
+.library-reveal h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  color: #854c63;
+  margin: 9px 0;
+}
+
+.library-reveal .library-letter {
+  max-width: 520px;
+  margin: 17px auto;
+  text-align: left;
+  color: #765466;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.library-letter-sign {
+  margin-top: 18px;
+  color: #a27b61;
+  font-family: 'Great Vibes', cursive;
+  font-size: 29px;
+}
+
+.library-return {
+  margin: 27px auto 0;
+}
+
+@media(max-width:390px) {
+  .library-palace {
+    padding: 12px;
+  }
+
+  .library-shelf {
+    gap: 10px;
+    padding: 14px 9px 23px;
+  }
+
+  .library-volume {
+    min-height: 158px;
+  }
+
+  .library-volume strong {
+    font-size: 11px;
+  }
+
+  .library-word-grid {
+    gap: 6px;
+  }
+
+  .library-word {
+    font-size: 10px;
+  }
+
+  .library-open-book {
+    padding: 23px 16px 19px;
+  }
+
+  .library-modal-text {
+    font-size: 16px;
+  }
+  }
+  
 /* MOBILE */
 
 @media(max-width:520px){
@@ -1364,6 +1981,280 @@ button{font:inherit;cursor:pointer}
   </div>
 </section>
 
+<!-- DESTINATION 3: THE SECRET ROYAL LIBRARY -->
+
+<section class="page" id="secretLibraryPage">
+
+  <div class="library-world">
+
+    <header class="library-heading">
+      <div class="library-eyebrow">
+        A hidden chapter of your kingdom
+      </div>
+
+      <h1 class="library-title">The Secret Library</h1>
+
+      <div class="library-gold-rule"></div>
+
+      <p class="library-tagline">
+        Not every treasure is made of gold.
+        Some are made of little things worth remembering.
+      </p>
+    </header>
+
+    <div class="library-palace">
+
+      <div class="library-entrance">
+
+        <div class="library-emblem">♛</div>
+
+        <div class="library-eyebrow">THE ROYAL ARCHIVE</div>
+
+        <h2>THE LIBRARY OF A THOUSAND LITTLE REASONS</h2>
+
+        <p>
+          Welcome, Madamji🎀.
+          <br>
+          Four books have been kept here for you.
+          Each one holds a different little discovery.
+        </p>
+
+      </div>
+
+      <div class="library-section-label">
+        ✦ THE FOUR ROYAL VOLUMES ✦
+      </div>
+
+      <div class="library-shelf">
+
+        <button class="library-volume"
+                onclick="openLibraryBook(0)">
+          <span class="library-volume-frame"></span>
+          <span class="library-volume-number">VOLUME I</span>
+          <span class="library-volume-symbol">♡</span>
+          <strong>THE LITTLE THINGS</strong>
+          <small>What makes you wonderfully you</small>
+        </button>
+
+        <button class="library-volume"
+                onclick="openLibraryBook(1)">
+          <span class="library-volume-frame"></span>
+          <span class="library-volume-number">VOLUME II</span>
+          <span class="library-volume-symbol">✧</span>
+          <strong>THE HAPPY PAGES</strong>
+          <small>A collection of little joys</small>
+        </button>
+
+        <button class="library-volume"
+                onclick="openLibraryBook(2)">
+          <span class="library-volume-frame"></span>
+          <span class="library-volume-number">VOLUME III</span>
+          <span class="library-volume-symbol">♛</span>
+          <strong>THE PRINCESS RULEBOOK</strong>
+          <small>Official royal instructions</small>
+        </button>
+
+        <button class="library-volume"
+                onclick="openLibraryBook(3)">
+          <span class="library-volume-frame"></span>
+          <span class="library-volume-number">VOLUME IV</span>
+          <span class="library-volume-symbol">❀</span>
+          <strong>THE WISH BOOK</strong>
+          <small>Little wishes for your future</small>
+        </button>
+
+      </div>
+
+      <div class="library-shelf-caption">
+        Every book has a little something for you...
+      </div>
+
+      <div class="library-whisper">
+        <div class="ornament">✧ ❀ ✧</div>
+        <p>
+          Take your time. Open every book.
+          Some words are meant to be read slowly.
+        </p>
+      </div>
+
+      <!-- SECRET WORD CHALLENGE -->
+
+      <div class="library-secret">
+
+        <div class="library-secret-kicker">
+          THE HIDDEN ROYAL INSCRIPTION
+        </div>
+
+        <h2>THREE WORDS. ONE LITTLE SECRET.</h2>
+
+        <p class="library-secret-intro">
+          Hidden among these books are three words
+          that belong in this kingdom.
+          Find the right three and a sealed letter
+          will reveal itself.
+        </p>
+
+        <div class="library-word-grid">
+
+          <button class="library-word"
+                  onclick="chooseLibraryWord(this,'kindness')">
+            KINDNESS
+          </button>
+
+          <button class="library-word"
+                  onclick="chooseLibraryWord(this,'sparkle')">
+            SPARKLE
+          </button>
+
+          <button class="library-word"
+                  onclick="chooseLibraryWord(this,'courage')">
+            COURAGE
+          </button>
+
+          <button class="library-word"
+                  onclick="chooseLibraryWord(this,'thunder')">
+            THUNDER
+          </button>
+
+          <button class="library-word"
+                  onclick="chooseLibraryWord(this,'laughter')">
+            LAUGHTER
+          </button>
+
+          <button class="library-word"
+                  onclick="chooseLibraryWord(this,'fortune')">
+            FORTUNE
+          </button>
+
+        </div>
+
+        <div class="library-feedback" id="libraryFeedback">
+          Found: 0 of 3 words
+        </div>
+
+        <div class="library-progress">
+          <div class="library-progress-fill"
+               id="libraryProgressFill"></div>
+        </div>
+
+      </div>
+
+      <!-- THE SEALED LETTER -->
+
+      <div class="library-reveal" id="libraryReveal">
+
+        <div class="library-reveal-crown">♛</div>
+
+        <div class="library-eyebrow">
+          THE LAST PAGE OF THE ROYAL ARCHIVE
+        </div>
+
+        <h2>A Letter for Madamji</h2>
+
+        <div class="library-gold-rule"></div>
+
+        <div class="library-letter">
+          Dear Madamji🎀,
+
+          <br><br>
+
+          If I could preserve a few things in this
+          library forever, I would keep your little
+          expressions, your laughter, your way of
+          making ordinary moments feel different,
+          and all those tiny things that make you
+          unmistakably you.
+
+          <br><br>
+
+          I hope you always find reasons to smile.
+          I hope your dreams keep getting bigger,
+          your efforts bring beautiful results,
+          and life surprises you with kindness
+          when you least expect it.
+
+          <br><br>
+
+          And one very important royal instruction:
+          never let the world make you forget
+          how much you deserve to be celebrated.
+
+          <br><br>
+
+          Keep your sparkle. Keep your laughter.
+          Keep being wonderfully yourself.
+
+          <br><br>
+
+          This library has many stories,
+          but the most special one is still
+          the story of you.
+
+        </div>
+
+        <div class="library-letter-sign">
+          A thousand birthday wishes ♡
+        </div>
+
+        <div class="ornament">✧ ❀ ♡ ❀ ✧</div>
+
+      </div>
+
+    </div>
+
+    <button class="back-btn library-return"
+            onclick="goTo('mapPage')">
+      ← RETURN TO KINGDOM MAP
+    </button>
+
+  </div>
+
+</section>
+
+<!-- LIBRARY BOOK READING WINDOW -->
+
+<div class="library-modal" id="libraryModal"
+     onclick="closeLibraryOutside(event)">
+
+  <div class="library-open-book"
+       onclick="event.stopPropagation()">
+
+    <div class="library-modal-top">
+      THE ROYAL ARCHIVE
+    </div>
+
+    <h2 class="library-modal-title"
+        id="libraryModalTitle">
+      A Little Discovery
+    </h2>
+
+    <div class="library-modal-rule"></div>
+
+    <div class="library-modal-text"
+         id="libraryModalText"></div>
+
+    <div class="library-page-number"
+         id="libraryPageNumber">
+      PAGE 01
+    </div>
+
+    <div class="library-modal-actions">
+
+      <button id="libraryTurnButton"
+              onclick="turnLibraryPage()">
+        TURN THE PAGE ✧
+      </button>
+
+      <button onclick="closeLibraryBook()">
+        CLOSE BOOK
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+  
 <!-- PHOTO VIEWER -->
 <div class="photo-lightbox" id="photoLightbox"
      onclick="closePhoto(event)">
@@ -1498,26 +2389,32 @@ const destinations=[
   "Crystal Ballroom"
 ];
 
+
 function openDestination(index){
-
   if(index===0){
-  goTo("palacePage");
-  return;
-}
+    goTo("palacePage");
+    return;
+  }
 
-if(index===1){
-  goTo("memoryGardenPage");
-  return;
-}
+  if(index===1){
+    goTo("memoryGardenPage");
+    return;
+  }
 
-  document.getElementById("popupTitle").textContent=
+  if(index===2){
+    goTo("secretLibraryPage");
+    return;
+  }
+
+  document.getElementById("popupTitle").textContent =
     destinations[index];
 
-  document.getElementById("popupText").textContent=
-    "A special experience is being prepared for this destination. Its own decorations, animations and interactive surprise will be designed as part of the next stage of the kingdom.";
+  document.getElementById("popupText").textContent =
+    "A special experience is being prepared for this destination.";
 
   document.getElementById("overlay").classList.add("show");
-}
+  }
+  
 
 /* MEMORY GARDEN PHOTO COLLECTION */
 
@@ -1619,6 +2516,152 @@ function closePhoto(event) {
     document.getElementById("lightboxImage").src = "";
   }
 }
+  
+/* ==========================================
+   SECRET LIBRARY — BOOK READING EXPERIENCE
+   ========================================== */
+
+const libraryBooks = [
+  {
+    title: "The Little Things",
+    pages: [
+      "Some people are remembered for grand gestures. Others are remembered for a hundred tiny things. A familiar expression, a particular way of speaking, a little habit, or simply the way they make an ordinary moment feel special.",
+      "And that is what makes you special, Madamji. Your individuality, your kindness, and the little details that make you unmistakably YOU. Never think those little things go unnoticed. ♡"
+    ]
+  },
+  {
+    title: "The Happy Pages",
+    pages: [
+      "This book is a collection of wishes: laughter that arrives unexpectedly, chocolate on the right kind of day, conversations that go on longer than planned, and moments that become favourite memories.",
+      "May your days be filled with laughter, lovely surprises, genuine smiles, and people who appreciate your happy little ways. May you always have something beautiful to look forward to. ✧"
+    ]
+  },
+  {
+    title: "The Princess Rulebook",
+    pages: [
+      "ROYAL LAW No. 01: The princess is allowed to laugh as loudly as she likes.\n\nROYAL LAW No. 02: Chocolate privileges shall never be questioned.\n\nROYAL LAW No. 03: A little drama may be permitted on special occasions.",
+      "ROYAL LAW No. 04: Courage is not about never feeling nervous; it is about continuing to believe in yourself.\n\nROYAL LAW No. 05: The princess must never forget her worth.\n\nROYAL LAW No. 06: Her kingdom must always have room for kindness and laughter. ♛"
+    ]
+  },
+  {
+    title: "The Wish Book",
+    pages: [
+      "Here are a few wishes for all the chapters still waiting for you: courage when a new beginning feels difficult, kindness when the world feels hurried, and the confidence to follow the dreams that matter to you.",
+      "May you discover new places, learn wonderful things, achieve what you work for, and collect memories that make you smile years later. And may life always leave a little room for magic. ♡"
+    ]
+  }
+];
+
+let currentLibraryBook = 0;
+let currentLibraryPage = 0;
+
+function openLibraryBook(index) {
+  if (!libraryBooks[index]) return;
+
+  currentLibraryBook = index;
+  currentLibraryPage = 0;
+
+  renderLibraryBook();
+
+  document.getElementById("libraryModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function renderLibraryBook() {
+  const book = libraryBooks[currentLibraryBook];
+
+  document.getElementById("libraryModalTitle").textContent =
+    book.title;
+
+  document.getElementById("libraryModalText").textContent =
+    book.pages[currentLibraryPage];
+
+  document.getElementById("libraryPageNumber").textContent =
+    "PAGE 0" + (currentLibraryPage + 1);
+
+  document.getElementById("libraryTurnButton").textContent =
+    currentLibraryPage === 0
+      ? "TURN THE PAGE ✧"
+      : "FINISH READING ♡";
+}
+
+function turnLibraryPage() {
+  if (currentLibraryPage === 0) {
+    currentLibraryPage = 1;
+    renderLibraryBook();
+  } else {
+    closeLibraryBook();
+  }
+}
+
+function closeLibraryBook() {
+  document.getElementById("libraryModal").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function closeLibraryOutside(event) {
+  if (event.target.id === "libraryModal") {
+    closeLibraryBook();
+  }
+}
+
+/* ==========================================
+   THE THREE HIDDEN WORDS
+   ========================================== */
+
+const librarySecretWords = [
+  "kindness",
+  "courage",
+  "laughter"
+];
+
+let libraryFoundWords = [];
+
+function chooseLibraryWord(button, word) {
+  if (libraryFoundWords.includes(word)) return;
+
+  if (!librarySecretWords.includes(word)) {
+    document.getElementById("libraryFeedback").textContent =
+      "Not quite. Look for the words that belong to her story. ♡";
+    return;
+  }
+
+  libraryFoundWords.push(word);
+  button.classList.add("found");
+  button.disabled = true;
+
+  const count = libraryFoundWords.length;
+
+  document.getElementById("libraryFeedback").textContent =
+    "Found: " + count + " of 3 words";
+
+  document.getElementById("libraryProgressFill").style.width =
+    (count / 3 * 100) + "%";
+
+  if (count === 1) {
+    document.getElementById("libraryFeedback").textContent =
+      "One beautiful word found. Two more to go. ✧";
+  }
+
+  if (count === 2) {
+    document.getElementById("libraryFeedback").textContent =
+      "Two found! The last little secret is waiting. ♡";
+  }
+
+  if (count === 3) {
+    document.getElementById("libraryFeedback").textContent =
+      "All three discovered. The sealed letter is yours. ♛";
+
+    document.getElementById("libraryReveal").classList.add("show");
+
+    setTimeout(() => {
+      document.getElementById("libraryReveal").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }, 500);
+  }
+  }
   
 </script>
 
