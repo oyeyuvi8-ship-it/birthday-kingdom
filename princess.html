@@ -3938,6 +3938,640 @@ button{font:inherit;cursor:pointer}
     box-shadow: 0 0 55px rgba(255, 220, 170, .38);
   }
 }
+  
+/* ==========================================
+   DESTINATION SIX — THE WISHING GARDEN
+   PART 1 · ENCHANTED WORLD & ENTRANCE
+   ========================================== */
+
+#wishingGardenPage {
+  background:
+    radial-gradient(ellipse at 50% 5%,
+      rgba(255,255,255,.95),
+      transparent 35%),
+    linear-gradient(
+      180deg,
+      #f8edf7 0%,
+      #eee2f4 38%,
+      #f9eaf0 72%,
+      #fff5ed 100%
+    );
+  color: #674b68;
+  overflow: hidden;
+  position: relative;
+}
+
+.wishing-world {
+  width: 100%;
+  min-height: 100vh;
+  padding: 55px 20px 75px;
+  position: relative;
+  isolation: isolate;
+}
+
+.wishing-world::before,
+.wishing-world::after {
+  content: "✧";
+  position: absolute;
+  color: rgba(174,137,184,.35);
+  font-size: 90px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.wishing-world::before {
+  top: 150px;
+  left: 5%;
+}
+
+.wishing-world::after {
+  right: 5%;
+  top: 420px;
+  font-size: 65px;
+}
+
+.wishing-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 48px;
+}
+
+.wishing-eyebrow,
+.wishing-entrance-kicker {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a47caa;
+  line-height: 1.8;
+}
+
+.wishing-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 8vw, 82px);
+  font-weight: 400;
+  color: #916b9c;
+  margin: 12px 0;
+  text-shadow: 0 5px 20px rgba(168,128,177,.18);
+}
+
+.wishing-subtitle {
+  max-width: 530px;
+  margin: 0 auto;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.65;
+  color: #816b83;
+}
+
+
+/* ENTRANCE CHAMBER */
+
+.wishing-entrance {
+  max-width: 680px;
+  min-height: 550px;
+  margin: 0 auto;
+  padding: 45px 25px 55px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 260px 260px 35px 35px;
+  background:
+    radial-gradient(ellipse at 50% 25%,
+      rgba(255,255,255,.98),
+      rgba(255,245,252,.75) 42%,
+      transparent 75%),
+    linear-gradient(150deg,
+      #f8eaf7,
+      #e9d9ef 50%,
+      #f9e6ed);
+  box-shadow:
+    0 25px 65px rgba(130,91,139,.15),
+    inset 0 0 35px rgba(255,255,255,.8);
+}
+
+.wishing-entrance::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(178,144,185,.35);
+  border-radius: 250px 250px 27px 27px;
+  pointer-events: none;
+}
+
+.wishing-garden-emblem {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 32px;
+  background: linear-gradient(145deg,#c8a5d1,#a982b4);
+  box-shadow: 0 0 35px rgba(178,137,190,.45);
+  animation: wishingEmblemGlow 3s ease-in-out infinite;
+}
+
+.wishing-arch {
+  width: 210px;
+  height: 190px;
+  margin: 0 auto 28px;
+  border: 8px solid #d9bfdc;
+  border-bottom: 0;
+  border-radius: 110px 110px 0 0;
+  position: relative;
+  box-shadow:
+    0 0 0 5px rgba(255,255,255,.65),
+    0 0 30px rgba(178,137,190,.3);
+  background:
+    linear-gradient(180deg,
+      rgba(255,255,255,.5),
+      rgba(225,202,231,.25));
+}
+
+.wishing-arch-inner {
+  position: absolute;
+  inset: 12px 12px 0;
+  border: 1px solid rgba(177,137,188,.5);
+  border-bottom: 0;
+  border-radius: 95px 95px 0 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding-top: 18px;
+  color: #a47aaa;
+  font-size: 22px;
+}
+
+.wishing-entrance h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px,5vw,43px);
+  font-weight: 600;
+  color: #795b80;
+  margin: 12px 0;
+}
+
+.wishing-entrance p {
+  max-width: 480px;
+  margin: 0 auto 28px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  line-height: 1.7;
+  color: #806e82;
+}
+
+
+/* ROYAL GARDEN BUTTON */
+
+.wishing-button {
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 50px;
+  padding: 15px 27px;
+  background: linear-gradient(
+    135deg,
+    #a981b3,
+    #c59ac7,
+    #9e7baa
+  );
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  letter-spacing: 1.7px;
+  box-shadow:
+    0 10px 25px rgba(135,94,145,.25),
+    inset 0 1px 1px rgba(255,255,255,.6);
+  cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.wishing-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 32px rgba(135,94,145,.35);
+}
+
+.wishing-button:active {
+  transform: scale(.97);
+}
+
+
+/* EMBLEM ANIMATION */
+
+@keyframes wishingEmblemGlow {
+  0%,100% {
+    box-shadow: 0 0 20px rgba(178,137,190,.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 42px rgba(178,137,190,.65);
+    transform: scale(1.06);
+  }
+}
+  
+/* ==========================================
+   WISHING GARDEN
+   PART 2 · THE SEVEN ENCHANTED BLOOMS
+   ========================================== */
+
+.wishing-sanctuary {
+  display: none;
+  max-width: 1000px;
+  margin: 55px auto 0;
+  animation: wishingSanctuaryReveal 1.2s ease both;
+}
+
+.wishing-sanctuary.show {
+  display: block;
+}
+
+@keyframes wishingSanctuaryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wishing-sanctuary-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.wishing-sanctuary-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px,6vw,48px);
+  color: #805e88;
+  margin: 10px 0;
+}
+
+.wishing-sanctuary-heading p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: #806e82;
+  line-height: 1.6;
+}
+
+.wishing-blooms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.wish-bloom {
+  min-height: 190px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 22px;
+  padding: 20px 12px;
+  background:
+    radial-gradient(circle at 50% 35%,
+      rgba(255,255,255,.95),
+      rgba(255,242,252,.8) 55%,
+      rgba(231,215,239,.85));
+  box-shadow:
+    0 12px 30px rgba(131,96,140,.12),
+    inset 0 0 20px rgba(255,255,255,.8);
+  color: #80648a;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    background .35s ease;
+}
+
+.wish-bloom::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(179,146,190,.28);
+  border-radius: 17px;
+  pointer-events: none;
+}
+
+.wish-bloom:hover {
+  transform: translateY(-7px);
+  box-shadow:
+    0 18px 38px rgba(131,96,140,.2),
+    0 0 25px rgba(210,174,218,.3);
+}
+
+.wish-bloom-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b18bb9;
+}
+
+.wish-bloom-symbol {
+  font-size: 43px;
+  color: #b78ac0;
+  text-shadow: 0 0 17px rgba(185,135,197,.35);
+  transition: transform .5s ease, color .5s ease;
+}
+
+.wish-bloom-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #795e82;
+}
+
+.wish-bloom-hint {
+  font-family: 'Playfair Display', serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #ad8bb3;
+}
+
+.wish-bloom.awakened {
+  background:
+    radial-gradient(circle at 50% 40%,
+      #fff 0%,
+      #fff0fa 45%,
+      #ead8f2 100%);
+  box-shadow:
+    0 0 30px rgba(199,151,210,.4),
+    0 12px 30px rgba(131,96,140,.17);
+  border-color: #fff;
+}
+
+.wish-bloom.awakened .wish-bloom-symbol {
+  color: #d19acb;
+  transform: scale(1.25) rotate(12deg);
+  text-shadow: 0 0 25px rgba(218,155,215,.8);
+}
+
+.wish-bloom.awakened .wish-bloom-hint {
+  color: #9873a3;
+}
+
+.wish-bloom:disabled {
+  cursor: default;
+}
+
+
+/* WISH REVELATION CHAMBER */
+
+.wishing-revelation {
+  max-width: 690px;
+  min-height: 190px;
+  margin: 45px auto 30px;
+  padding: 30px 25px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 25px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.9),
+    rgba(247,230,248,.85)
+  );
+  box-shadow:
+    0 15px 40px rgba(131,96,140,.12),
+    inset 0 0 25px rgba(255,255,255,.7);
+}
+
+.wishing-revelation-kicker {
+  font-family: 'Playfair Display', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b18bb9;
+}
+
+.wishing-revelation h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  color: #896792;
+  margin: 13px 0;
+}
+
+.wishing-revelation p {
+  max-width: 550px;
+  margin: 0 auto;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.7;
+  color: #78657d;
+}
+
+
+/* WISH PROGRESS */
+
+.wishing-progress {
+  max-width: 510px;
+  margin: 35px auto 50px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #9878a0;
+}
+
+.wishing-progress-track {
+  width: 100%;
+  height: 8px;
+  margin: 14px 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(183,151,191,.2);
+}
+
+.wishing-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #cba6d2,
+    #e4bad8,
+    #aa83b8
+  );
+  box-shadow: 0 0 15px rgba(194,143,204,.5);
+  transition: width .7s ease;
+}
+
+#wishingProgressNote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  letter-spacing: 0;
+  color: #9a829d;
+}
+  
+/* ==========================================
+   WISHING GARDEN
+   PART 3 · GRAND FINALE & CELEBRATION
+   ========================================== */
+
+.wishing-finale {
+  display: none;
+  max-width: 760px;
+  margin: 50px auto 35px;
+  padding: 55px 30px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 32px;
+  background:
+    radial-gradient(ellipse at 50% 0%,
+      rgba(255,255,255,.95),
+      transparent 65%),
+    linear-gradient(
+      145deg,
+      #f9eafa,
+      #eee0f4,
+      #fff0f2
+    );
+  box-shadow:
+    0 20px 55px rgba(133,94,145,.17),
+    inset 0 0 35px rgba(255,255,255,.75);
+}
+
+.wishing-finale.show {
+  display: block;
+  animation: wishingFinaleArrival 1.5s ease both;
+}
+
+.wishing-finale::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(178,140,188,.35);
+  border-radius: 23px;
+  pointer-events: none;
+}
+
+@keyframes wishingFinaleArrival {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.wishing-finale-symbol {
+  font-size: 58px;
+  color: #bd8ec7;
+  margin-bottom: 15px;
+  animation: wishingFinaleGlow 3s ease-in-out infinite;
+}
+
+@keyframes wishingFinaleGlow {
+  0%,100% {
+    transform: scale(1);
+    text-shadow: 0 0 15px rgba(189,142,199,.3);
+  }
+  50% {
+    transform: scale(1.12);
+    text-shadow: 0 0 35px rgba(189,142,199,.8);
+  }
+}
+
+.wishing-finale h2 {
+  max-width: 600px;
+  margin: 17px auto 25px;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(38px,7vw,62px);
+  font-weight: 400;
+  color: #916c9d;
+  line-height: 1.3;
+}
+
+.wishing-finale p {
+  max-width: 580px;
+  margin: 0 auto;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1.85;
+  color: #78647e;
+}
+
+.wishing-finale-signature {
+  max-width: 480px;
+  margin: 30px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(177,139,187,.35);
+  font-family: 'Great Vibes', cursive;
+  font-size: 29px;
+  line-height: 1.5;
+  color: #a17aaa;
+}
+
+.wishing-return {
+  text-align: center;
+  margin: 45px auto 0;
+}
+
+
+/* ENTRANCE TRANSITION */
+
+.wishing-entrance.leaving {
+  animation: wishingGateLeave 1s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes wishingGateLeave {
+  to {
+    opacity: 0;
+    transform: scale(.94) translateY(-20px);
+    filter: blur(5px);
+  }
+}
+
+
+/* RESPONSIVE BLOOM GRID */
+
+@media (max-width: 700px) {
+  .wishing-blooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .wish-bloom {
+    min-height: 170px;
+    padding: 17px 8px;
+  }
+
+  .wish-bloom-symbol {
+    font-size: 37px;
+  }
+
+  .wish-bloom-name {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .wishing-blooms {
+    gap: 9px;
+  }
+
+  .wish-bloom {
+    min-height: 155px;
+  }
+
+  .wish-bloom-name {
+    font-size: 16px;
+  }
+}
+  
 /* MOBILE */
 
 @media(max-width:520px){
@@ -4929,48 +5563,47 @@ button{font:inherit;cursor:pointer}
 
 
         <!-- CROWN CONSTELLATION -->
+<div class="wonder-star-map" id="wonderStarMap">
 
-        <div class="wonder-star-map" id="wonderStarMap">
+  <svg class="wonder-constellation-lines"
+    viewBox="0 0 360 280"
+    preserveAspectRatio="none"
+    aria-hidden="true">
 
-          <svg class="wonder-constellation-lines"
-            viewBox="0 0 360 280"
-            preserveAspectRatio="none"
-            aria-hidden="true">
+    <path class="wonder-constellation-path"
+      d="M62 50 L180 12 L298 50 L255 145 L220 235 L140 235 L105 145 Z"/>
+  </svg>
 
-            <path class="wonder-constellation-path"
-              d="M62 50 L180 12 L298 50 L255 145 L220 235 L140 235 L105 145 Z"/>
-          </svg>
+  <button class="wonder-star"
+    aria-label="Discover star one"
+    onclick="discoverWonderStar(0)">✦</button>
 
-          <button class="wonder-star"
-            aria-label="Discover star one"
-            onclick="discoverWonderStar(0)">✦</button>
+  <button class="wonder-star"
+    aria-label="Discover star two"
+    onclick="discoverWonderStar(1)">✧</button>
 
-          <button class="wonder-star"
-            aria-label="Discover star two"
-            onclick="discoverWonderStar(1)">✧</button>
+  <button class="wonder-star"
+    aria-label="Discover star three"
+    onclick="discoverWonderStar(2)">✦</button>
 
-          <button class="wonder-star"
-            aria-label="Discover star three"
-            onclick="discoverWonderStar(2)">✦</button>
+  <button class="wonder-star"
+    aria-label="Discover star four"
+    onclick="discoverWonderStar(3)">✧</button>
 
-          <button class="wonder-star"
-            aria-label="Discover star four"
-            onclick="discoverWonderStar(3)">✧</button>
+  <button class="wonder-star"
+    aria-label="Discover star five"
+    onclick="discoverWonderStar(4)">✦</button>
 
-          <button class="wonder-star"
-            aria-label="Discover star five"
-            onclick="discoverWonderStar(4)">✦</button>
+  <button class="wonder-star"
+    aria-label="Discover star six"
+    onclick="discoverWonderStar(5)">✧</button>
 
-          <button class="wonder-star"
-            aria-label="Discover star six"
-            onclick="discoverWonderStar(5)">✧</button>
+  <button class="wonder-star"
+    aria-label="Discover star seven"
+    onclick="discoverWonderStar(6)">✦</button>
 
-          <button class="wonder-star"
-            aria-label="Discover star seven"
-            onclick="discoverWonderStar(6)">✦</button>
-
-        </div>
-
+</div>
+      
 
         <!-- DISCOVERY CHAMBER -->
 
@@ -5059,6 +5692,237 @@ button{font:inherit;cursor:pointer}
 </section>
   
 
+<section class="page" id="wishingGardenPage">
+
+  <div class="wishing-world">
+
+    <!-- ENCHANTED GARDEN INTRODUCTION -->
+
+    <div class="wishing-heading">
+      <div class="wishing-eyebrow">
+        DESTINATION SIX · THE ENCHANTED WISHING REALM
+      </div>
+
+      <h1 class="wishing-title">The Wishing Garden</h1>
+
+      <p class="wishing-subtitle">
+        Somewhere between moonlight and magic,
+        a little garden was created for someone extraordinary.
+      </p>
+    </div>
+
+
+    <!-- THE GARDEN ENTRANCE -->
+
+    <div class="wishing-entrance" id="wishingEntrance">
+
+      <div class="wishing-garden-emblem">✧</div>
+
+      <div class="wishing-arch">
+        <div class="wishing-arch-inner">
+          <span>♛</span>
+          <span>✿</span>
+          <span>♛</span>
+        </div>
+      </div>
+
+      <div class="wishing-entrance-kicker">
+        A SECRET PLACE OF BEAUTIFUL WISHES
+      </div>
+
+      <h2>A Garden Just For Her</h2>
+
+      <p>
+        Seven enchanted blooms are waiting here.
+        Each carries a wish that deserves to find its way
+        into the life of a very special princess.
+      </p>
+
+      <button class="wishing-button"
+        onclick="enterWishingGarden()">
+        ENTER THE WISHING GARDEN ✧
+      </button>
+
+    </div>
+
+
+    <!-- INNER WISHING GARDEN -->
+
+    <div class="wishing-sanctuary" id="wishingSanctuary">
+
+      <div class="wishing-sanctuary-heading">
+
+        <div class="wishing-eyebrow">
+          THE SEVEN ENCHANTED BLOOMS
+        </div>
+
+        <h2>Seven Wishes, Just For You</h2>
+
+        <p>
+          Awaken each little bloom and discover
+          the wish it has been keeping safe.
+        </p>
+
+      </div>
+
+
+      <!-- SEVEN WISH BLOOMS -->
+
+      <div class="wishing-blooms">
+
+        <button class="wish-bloom"
+          onclick="awakenGardenWish(0)">
+          <span class="wish-bloom-number">01</span>
+          <span class="wish-bloom-symbol">✿</span>
+          <span class="wish-bloom-name">A Life Full of Joy</span>
+          <span class="wish-bloom-hint">Awaken this wish ✧</span>
+        </button>
+
+        <button class="wish-bloom"
+          onclick="awakenGardenWish(1)">
+          <span class="wish-bloom-number">02</span>
+          <span class="wish-bloom-symbol">❀</span>
+          <span class="wish-bloom-name">Beautiful Dreams</span>
+          <span class="wish-bloom-hint">Awaken this wish ✧</span>
+        </button>
+
+        <button class="wish-bloom"
+          onclick="awakenGardenWish(2)">
+          <span class="wish-bloom-number">03</span>
+          <span class="wish-bloom-symbol">✾</span>
+          <span class="wish-bloom-name">Endless Strength</span>
+          <span class="wish-bloom-hint">Awaken this wish ✧</span>
+        </button>
+
+        <button class="wish-bloom"
+          onclick="awakenGardenWish(3)">
+          <span class="wish-bloom-number">04</span>
+          <span class="wish-bloom-symbol">❁</span>
+          <span class="wish-bloom-name">A Peaceful Heart</span>
+          <span class="wish-bloom-hint">Awaken this wish ✧</span>
+        </button>
+
+        <button class="wish-bloom"
+          onclick="awakenGardenWish(4)">
+          <span class="wish-bloom-number">05</span>
+          <span class="wish-bloom-symbol">✿</span>
+          <span class="wish-bloom-name">Wonderful Adventures</span>
+          <span class="wish-bloom-hint">Awaken this wish ✧</span>
+        </button>
+
+        <button class="wish-bloom"
+          onclick="awakenGardenWish(5)">
+          <span class="wish-bloom-number">06</span>
+          <span class="wish-bloom-symbol">❀</span>
+          <span class="wish-bloom-name">People Who Cherish You</span>
+          <span class="wish-bloom-hint">Awaken this wish ✧</span>
+        </button>
+
+        <button class="wish-bloom"
+          onclick="awakenGardenWish(6)">
+          <span class="wish-bloom-number">07</span>
+          <span class="wish-bloom-symbol">✾</span>
+          <span class="wish-bloom-name">A Little Extra Magic</span>
+          <span class="wish-bloom-hint">Awaken this wish ✧</span>
+        </button>
+
+      </div>
+
+
+      <!-- WISH REVELATION -->
+
+      <div class="wishing-revelation">
+
+        <div class="wishing-revelation-kicker">
+          ✧ A WISH FROM THE GARDEN ✧
+        </div>
+
+        <h3 id="wishingRevealTitle">
+          The flowers are waiting...
+        </h3>
+
+        <p id="wishingRevealText">
+          Choose a blooming wish above.
+          Every flower has something beautiful to tell you.
+        </p>
+
+      </div>
+
+
+      <!-- GARDEN PROGRESS -->
+
+      <div class="wishing-progress">
+
+        <span id="wishingProgressCount">
+          0 / 7 WISHES AWAKENED
+        </span>
+
+        <div class="wishing-progress-track">
+          <div class="wishing-progress-fill"
+            id="wishingProgressFill"></div>
+        </div>
+
+        <p id="wishingProgressNote">
+          Seven wishes are waiting to bloom.
+        </p>
+
+      </div>
+
+
+      <!-- GRAND WISHING REVELATION -->
+
+      <div class="wishing-finale" id="wishingFinale">
+
+        <div class="wishing-finale-symbol">✧</div>
+
+        <div class="wishing-eyebrow">
+          THE GARDEN'S MOST PRECIOUS WISH
+        </div>
+
+        <h2>For The Princess Who Deserves It All</h2>
+
+        <p>
+          May your days hold more happiness than you imagined,
+          may your dreams find their way into reality,
+          and may life keep surprising you
+          with reasons to smile.
+
+          <br><br>
+
+          May you never forget how precious,
+          wonderful and irreplaceable you are.
+
+          <br><br>
+
+          And wherever life takes you,
+          may a little magic always find you.
+        </p>
+
+        <div class="wishing-finale-signature">
+          With seven wishes and endless good thoughts,
+          for Madamji🎀
+        </div>
+
+      </div>
+
+
+      <!-- RETURN TO KINGDOM -->
+
+      <div class="wishing-return">
+
+        <button class="wishing-button"
+          onclick="goTo('mapPage')">
+          RETURN TO KINGDOM MAP
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+  
 <!-- TREASURE DISCOVERY WINDOW -->
 
 <div
@@ -5984,6 +6848,188 @@ function discoverWonderStar(index){
     }, 2200);
 
   }
+
+  }
+  
+/* ==========================================
+   DESTINATION SIX — THE WISHING GARDEN
+   THE SEVEN ROYAL WISHES
+   ========================================== */
+
+const gardenWishes = [
+
+  {
+    title: "A Life Full of Joy",
+    message:
+      "May your life be filled with the kind of happiness that arrives unexpectedly, stays a little longer, and makes even ordinary days feel beautiful. May you always have countless reasons to smile."
+  },
+
+  {
+    title: "Beautiful Dreams",
+    message:
+      "May every dream your heart quietly holds find its way towards reality. May new doors open for you, wonderful opportunities find you, and may you always have the courage to dream bigger."
+  },
+
+  {
+    title: "Endless Strength",
+    message:
+      "May you always discover strength within yourself, even on the days when things feel difficult. May you keep believing in your abilities and never underestimate how far you can go."
+  },
+
+  {
+    title: "A Peaceful Heart",
+    message:
+      "May your heart always find peace. May the worries become lighter, the beautiful moments become more frequent, and may you never feel that you have to carry everything alone."
+  },
+
+  {
+    title: "Wonderful Adventures",
+    message:
+      "May life take you to beautiful places, introduce you to unforgettable experiences, and give you stories that you will remember with the biggest smile. There is still so much magic waiting ahead."
+  },
+
+  {
+    title: "People Who Cherish You",
+    message:
+      "May you always be surrounded by people who respect you, appreciate your presence, celebrate your happiness, and remind you through their actions how valuable you truly are."
+  },
+
+  {
+    title: "A Little Extra Magic",
+    message:
+      "And finally, may life give you a little extra magic: unexpected blessings, beautiful surprises, genuine laughter, and countless moments that make you think, 'Life is really beautiful.'"
+  }
+
+];
+
+
+let gardenWishesFound = [];
+
+
+/* ENTER THE GARDEN */
+
+function enterWishingGarden() {
+
+  const entrance =
+    document.getElementById("wishingEntrance");
+
+  const sanctuary =
+    document.getElementById("wishingSanctuary");
+
+  const button =
+    entrance.querySelector(".wishing-button");
+
+  if (button.disabled) return;
+
+  button.disabled = true;
+  button.textContent = "THE GARDEN IS OPENING... ✧";
+
+  entrance.classList.add("leaving");
+
+  setTimeout(function() {
+
+    entrance.style.display = "none";
+
+    sanctuary.classList.add("show");
+
+    sanctuary.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }, 1000);
+
+}
+
+
+/* AWAKEN AN ENCHANTED WISH */
+
+function awakenGardenWish(index) {
+
+  if (
+    index < 0 ||
+    index >= gardenWishes.length ||
+    gardenWishesFound.includes(index)
+  ) {
+    return;
+  }
+
+  gardenWishesFound.push(index);
+
+  const wish = gardenWishes[index];
+
+  const blooms =
+    document.querySelectorAll(".wish-bloom");
+
+  const selectedBloom = blooms[index];
+
+  selectedBloom.classList.add("awakened");
+  selectedBloom.disabled = true;
+
+  selectedBloom.querySelector(".wish-bloom-hint")
+    .textContent = "WISH AWAKENED ✧";
+
+
+  /* REVEAL THE WISH */
+
+  document.getElementById("wishingRevealTitle")
+    .textContent = wish.title;
+
+  document.getElementById("wishingRevealText")
+    .textContent = wish.message;
+
+
+  /* UPDATE PROGRESS */
+
+  const total = gardenWishesFound.length;
+
+  document.getElementById("wishingProgressCount")
+    .textContent = total + " / 7 WISHES AWAKENED";
+
+  document.getElementById("wishingProgressFill")
+    .style.width = (total / 7 * 100) + "%";
+
+
+  const progressNote =
+    document.getElementById("wishingProgressNote");
+
+  if (total < 7) {
+
+    progressNote.textContent =
+      (7 - total) +
+      " more beautiful " +
+      ((7 - total) === 1 ? "wish" : "wishes") +
+      " waiting to bloom.";
+
+  } else {
+
+    progressNote.textContent =
+      "All seven wishes have found their way to the princess. ✧";
+
+    unlockWishingFinale();
+
+  }
+
+}
+
+
+/* THE FINAL GARDEN BLESSING */
+
+function unlockWishingFinale() {
+
+  const finale =
+    document.getElementById("wishingFinale");
+
+  finale.classList.add("show");
+
+  setTimeout(function() {
+
+    finale.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  }, 900);
 
   }
   
