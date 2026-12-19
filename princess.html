@@ -4059,9 +4059,11 @@ button{font:inherit;cursor:pointer}
 
 .wish-primary-button {
   position: relative;
-  z-index: 2;
-  display: inline-block;
-  margin: 24px auto;
+  z-index: 5;
+  display: block;
+  width: fit-content;
+  max-width: 90%;
+  margin: 20px auto 30px;
   padding: 15px 27px;
   border: 1px solid rgba(255,229,190,.8);
   border-radius: 3px;
@@ -4074,7 +4076,6 @@ button{font:inherit;cursor:pointer}
   cursor: pointer;
   transition: transform .3s, box-shadow .3s;
 }
-
 .wish-primary-button:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 35px rgba(0,0,0,.3);
@@ -4250,13 +4251,13 @@ button{font:inherit;cursor:pointer}
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: -35px;
+  top: 0;
+  bottom: 0;
   width: 58%;
-  height: 112%;
+  height: 100%;
   transform: translateX(-50%);
   overflow: visible;
 }
-
 .garden-path-stone {
   display: none;
 }
