@@ -6298,6 +6298,25 @@ button{font:inherit;cursor:pointer}
 
 </div>
         
+      <div class="garden-path-message">
+        FOLLOW THE GOLDEN LIGHT ✧
+      </div>
+
+      <div class="garden-fireflies">
+        <span>✧</span><span>·</span>
+        <span>✦</span><span>·</span>
+        <span>✧</span><span>✦</span>
+      </div>
+
+    </div>
+
+    <button class="wish-primary-button"
+      onclick="followSecretPath()">
+      FOLLOW THE SECRET PATH →
+    </button>
+
+    </div>
+    
 
     <!-- JOURNEY TO THE WELL -->
 
@@ -7548,10 +7567,13 @@ function beginWishJourney() {
   showWishScene("flowerGardenScene");
 }
 
-
 let gardenTraceStep = 0;
 let gardenTraceReady = false;
 let gardenTraceDrawing = false;
+let gardenTraceLength = 0;
+let gardenTraceCurrent = 0;
+let gardenTraceDots = [];
+let gardenTraceFinishTimer = null;
 
 function followSecretPath() {
   const area = document.getElementById("gardenTraceArea");
@@ -7562,14 +7584,17 @@ function followSecretPath() {
 
   if (!area || !svg || !path || !dots.length) return;
 
+  gardenTraceLength = path.getTotalLength();
+  gardenTraceCurrent = 0;
   gardenTraceStep = 0;
   gardenTraceReady = true;
   gardenTraceDrawing = false;
+  gardenTraceDots = dots;
 
-  const length = path.getTotalLength();
+  clearTimeout(gardenTraceFinishTimer);
 
-  path.style.strokeDasharray = length;
-  path.style.strokeDashoffset = length;
+  path.style.strokeDasharray = gardenTraceLength;
+  path.style.strokeDashoffset = gardenTraceLength;
 
   dots.forEach(dot => {
     dot.classList.remove("active", "completed");
@@ -7581,94 +7606,135 @@ function followSecretPath() {
     message.textContent = "TOUCH THE FIRST GOLDEN DOT ✧";
   }
 
-  if (area.dataset.traceReady === "yes") return;
-  area.dataset.traceReady = "yes";
+  function pointerPosition(event) {
+    const point = svg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
 
-  function isNearDot(event, dot) {
-    const rect = dot.getBoundingClientRect();
-
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-
-    return Math.hypot(event.clientX - x, event.clientY - y) < 35;
+    return point.matrixTransform(
+      svg.getScreenCTM().inverse()
+    );
   }
 
-  function updateGoldenLine(dotIndex) {
-    const circle = dots[dotIndex];
-    const cx = Number(circle.getAttribute("cx"));
-    const cy = Number(circle.getAttribute("cy"));
+  function dotPosition(dot) {
+    return {
+      x: Number(dot.getAttribute("cx")),
+      y: Number(dot.getAttribute("cy"))
+    };
+  }
 
-    let closestLength = 0;
-    let closestDistance = Infinity;
+  function distance(a, b) {
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  }
 
-    for (let i = 0; i <= 1000; i++) {
-      const currentLength = length * i / 1000;
-      const point = path.getPointAtLength(currentLength);
+  function pathPointAt(length) {
+    return path.getPointAtLength(length);
+  }
 
-      const distance = Math.hypot(
-        point.x - cx,
-        point.y - cy
-      );
+  function updateTrace(position) {
+    let bestLength = gardenTraceCurrent;
+    let bestDistance = Infinity;
 
-      if (distance < closestDistance) {
-        closestDistance = distance;
-        closestLength = currentLength;
+    const searchEnd = Math.min(
+      gardenTraceLength,
+      gardenTraceCurrent + 85
+    );
+
+    for (
+      let sample = gardenTraceCurrent;
+      sample <= searchEnd;
+      sample += 2
+    ) {
+      const point = pathPointAt(sample);
+      const gap = distance(position, point);
+
+      if (gap < bestDistance) {
+        bestDistance = gap;
+        bestLength = sample;
       }
     }
 
-    path.style.strokeDashoffset = length - closestLength;
+    if (bestDistance > 38) return;
+
+    gardenTraceCurrent = Math.max(
+      gardenTraceCurrent,
+      bestLength
+    );
+
+    path.style.strokeDashoffset =
+      gardenTraceLength - gardenTraceCurrent;
+
+    gardenTraceDots.forEach((dot, index) => {
+      const target = dotPosition(dot);
+      let dotLength = 0;
+      let closest = Infinity;
+
+      for (let sample = 0; sample <= gardenTraceLength; sample += 2) {
+        const point = pathPointAt(sample);
+        const gap = distance(target, point);
+
+        if (gap < closest) {
+          closest = gap;
+          dotLength = sample;
+        }
+      }
+
+      if (gardenTraceCurrent >= dotLength - 8) {
+        dot.classList.remove("active");
+        dot.classList.add("completed");
+
+        if (index + 1 < gardenTraceDots.length) {
+          gardenTraceDots[index + 1].classList.add("active");
+        }
+
+        gardenTraceStep = Math.max(gardenTraceStep, index);
+      }
+    });
+
+    if (message) {
+      message.textContent = "FOLLOW THE GOLDEN LIGHT ✧";
+    }
+
+    if (gardenTraceCurrent >= gardenTraceLength - 12) {
+      gardenTraceReady = false;
+      gardenTraceDrawing = false;
+
+      gardenTraceDots.forEach(dot => {
+        dot.classList.remove("active");
+        dot.classList.add("completed");
+      });
+
+      if (message) {
+        message.textContent = "YOU FOUND THE SECRET PATH ✧";
+      }
+
+      gardenTraceFinishTimer = setTimeout(() => {
+        showWishScene("wellJourneyScene");
+      }, 1000);
+    }
   }
+
+  if (svg.dataset.traceBound === "yes") return;
+  svg.dataset.traceBound = "yes";
 
   svg.addEventListener("pointerdown", event => {
     if (!gardenTraceReady) return;
-    if (!isNearDot(event, dots[gardenTraceStep])) return;
+
+    const position = pointerPosition(event);
+    const currentPoint = pathPointAt(gardenTraceCurrent);
+
+    if (distance(position, currentPoint) > 42) return;
 
     gardenTraceDrawing = true;
     svg.setPointerCapture(event.pointerId);
-
     event.preventDefault();
   });
 
   svg.addEventListener("pointermove", event => {
     if (!gardenTraceReady || !gardenTraceDrawing) return;
 
-    const nextStep = gardenTraceStep + 1;
-
-    if (nextStep >= dots.length) return;
-
-    if (isNearDot(event, dots[nextStep])) {
-      dots[gardenTraceStep].classList.remove("active");
-      dots[gardenTraceStep].classList.add("completed");
-
-      gardenTraceStep = nextStep;
-
-      dots[gardenTraceStep].classList.add("active");
-
-      updateGoldenLine(gardenTraceStep);
-
-      if (message) {
-        message.textContent =
-          gardenTraceStep === dots.length - 1
-            ? "THE WELL IS JUST AHEAD ✧"
-            : "FOLLOW THE GOLDEN LIGHT ✧";
-      }
-
-      if (gardenTraceStep === dots.length - 1) {
-        gardenTraceReady = false;
-        gardenTraceDrawing = false;
-
-        dots[gardenTraceStep].classList.add("completed");
-        dots[gardenTraceStep].classList.remove("active");
-
-        if (message) {
-          message.textContent = "YOU FOUND THE SECRET PATH ✧";
-        }
-
-        setTimeout(() => {
-          showWishScene("wellJourneyScene");
-        }, 1100);
-      }
-    }
+    event.preventDefault();
+    updateTrace(pointerPosition(event));
   });
 
   svg.addEventListener("pointerup", () => {
@@ -7679,6 +7745,7 @@ function followSecretPath() {
     gardenTraceDrawing = false;
   });
 }
+  
   
 
 function approachWishingWell() {
