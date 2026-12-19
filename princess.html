@@ -5130,7 +5130,262 @@ button{font:inherit;cursor:pointer}
   .final-wish-scene .final-wish-title {
     font-size: 36px;
   }
-                                       }
+ /* =====================================
+   REALISTIC WISHING WELL
+   STONE + WOOD + WATER
+   ===================================== */
+
+.realistic-well-scene {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  height: 410px;
+  margin: 30px auto 15px;
+  overflow: hidden;
+  border-radius: 180px 180px 15px 15px;
+  background:
+    radial-gradient(ellipse at 50% 65%, rgba(255,220,155,.15), transparent 55%),
+    linear-gradient(180deg, #31553c, #193b2b);
+  box-shadow: inset 0 0 55px rgba(0,0,0,.35);
+}
+
+/* Moon */
+
+.realistic-well-scene .well-moon {
+  position: absolute;
+  top: 25px;
+  right: 55px;
+  color: #ffe9b4;
+  font-size: 35px;
+  text-shadow: 0 0 20px #ffe6a5;
+}
+
+/* Wooden frame */
+
+.real-well-frame {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  width: 245px;
+  height: 210px;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+.real-well-post {
+  position: absolute;
+  top: 65px;
+  width: 17px;
+  height: 175px;
+  background: linear-gradient(90deg,#57351f,#a87845,#57351f);
+  border: 1px solid #c0915c;
+  border-radius: 4px;
+  box-shadow: 3px 5px 10px rgba(0,0,0,.4);
+}
+
+.real-well-post.left { left: 22px; }
+.real-well-post.right { right: 22px; }
+
+.real-well-beam {
+  position: absolute;
+  top: 64px;
+  left: 10px;
+  width: 225px;
+  height: 15px;
+  border-radius: 5px;
+  background: linear-gradient(#c18b54,#684326);
+}
+
+.real-well-roof {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 205px;
+  height: 75px;
+  transform: translateX(-50%);
+  background: linear-gradient(145deg,#9b7045,#51331f);
+  clip-path: polygon(50% 0,100% 65%,92% 75%,50% 18%,8% 75%,0 65%);
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,.45));
+}
+
+.real-well-roof-edge {
+  position: absolute;
+  bottom: 12px;
+  left: 5%;
+  width: 90%;
+  height: 7px;
+  background: #d0a16a;
+  border-radius: 10px;
+}
+
+.real-well-roller {
+  position: absolute;
+  top: 75px;
+  left: 50%;
+  width: 100px;
+  height: 13px;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: #bd8b54;
+  box-shadow: 0 3px 5px #1b2118;
+}
+
+.real-well-rope {
+  position: absolute;
+  top: 84px;
+  left: 50%;
+  width: 3px;
+  height: 105px;
+  background: #e2c18a;
+  transform: translateX(-50%);
+}
+
+.real-well-bucket {
+  position: absolute;
+  top: 174px;
+  left: 50%;
+  font-size: 25px;
+  transform: translateX(-50%);
+}
+
+/* Stone circular opening */
+
+.real-well-mouth {
+  position: absolute;
+  z-index: 5;
+  top: 205px;
+  left: 50%;
+  width: 225px;
+  height: 75px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(180deg,#b7a18a,#685c4e 55%,#342e29);
+  border: 8px solid #b9a58e;
+  box-shadow:
+    inset 0 0 15px #171b18,
+    0 7px 15px rgba(0,0,0,.45);
+}
+
+.well-inner-shadow {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: #101d1b;
+}
+
+.well-water-surface {
+  position: absolute;
+  inset: 15px 24px 13px;
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 30%,#527e76,#173c38 65%,#0b201e);
+  box-shadow: inset 0 0 12px #071613;
+}
+
+.well-water-shine {
+  position: absolute;
+  top: 30%;
+  left: 25%;
+  width: 48px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(215,239,215,.65);
+  animation: wellWaterShimmer 2.5s infinite alternate;
+}
+
+.well-water-shine.second {
+  top: 65%;
+  left: 55%;
+  width: 30px;
+  animation-delay: 1s;
+}
+
+/* Stone masonry */
+
+.real-well-stone-body {
+  position: absolute;
+  z-index: 3;
+  top: 245px;
+  left: 50%;
+  width: 210px;
+  height: 105px;
+  transform: translateX(-50%);
+  padding: 8px;
+  border-radius: 12px 12px 65px 65px;
+  background: linear-gradient(90deg,#66594d,#c0ad96 30%,#8c7965 70%,#55493f);
+  box-shadow:
+    inset 0 0 15px rgba(255,255,255,.15),
+    0 12px 18px rgba(0,0,0,.4);
+}
+
+.real-well-stone-row {
+  display: flex;
+  height: 29px;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+
+.real-well-stone-row span {
+  flex: 1;
+  border: 1px solid rgba(65,53,43,.35);
+  border-radius: 5px;
+  background: linear-gradient(145deg,#d0bda5,#8d7b68);
+  box-shadow: inset 0 2px 4px rgba(255,255,255,.2);
+}
+
+.real-well-stone-row.offset {
+  padding-left: 13px;
+  padding-right: 13px;
+}
+
+/* Flowers */
+
+.realistic-well-scene .well-flower-decoration {
+  position: absolute;
+  z-index: 6;
+  bottom: 15px;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 25px;
+  letter-spacing: 5px;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.4));
+}
+
+@keyframes wellWaterShimmer {
+  from { opacity: .35; transform: scaleX(.7); }
+  to { opacity: 1; transform: scaleX(1.2); }
+}
+
+/* Mobile */
+
+@media(max-width:520px) {
+  .realistic-well-scene {
+    height: 370px;
+  }
+
+  .real-well-frame {
+    transform: translateX(-50%) scale(.85);
+    transform-origin: top center;
+  }
+
+  .real-well-mouth {
+    top: 190px;
+    transform: translateX(-50%) scale(.88);
+  }
+
+  .real-well-stone-body {
+    top: 225px;
+    transform: translateX(-50%) scale(.9);
+  }
+
+  .realistic-well-scene .well-flower-decoration {
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+  }                                      }
   
 </style>
 </head>
@@ -6381,21 +6636,53 @@ button{font:inherit;cursor:pointer}
           <div class="well-water"></div>
         </div>
 
-        <div class="well-flower-decoration">
-          🌹 🌸 🌷 🌼 🌸 🌹
-        </div>
-      </div>
+        <div class="well-reveal-art realistic-well-scene">
 
-      <p class="well-inscription">
-        "Some wishes are too precious to be spoken aloud."
-      </p>
+  <div class="well-moon">☾</div>
 
-      <button class="wish-primary-button"
-        onclick="approachWishingWell()">
-        APPROACH THE WISHING WELL ✧
-      </button>
-
+  <!-- Wooden well frame -->
+  <div class="real-well-frame">
+    <div class="real-well-beam"></div>
+    <div class="real-well-roof">
+      <div class="real-well-roof-edge"></div>
     </div>
+
+    <div class="real-well-post left"></div>
+    <div class="real-well-post right"></div>
+
+    <!-- Rope and bucket -->
+    <div class="real-well-roller"></div>
+    <div class="real-well-rope"></div>
+    <div class="real-well-bucket">🪣</div>
+  </div>
+
+  <!-- Circular stone well -->
+  <div class="real-well-mouth">
+    <div class="well-inner-shadow"></div>
+    <div class="well-water-surface">
+      <span class="well-water-shine"></span>
+      <span class="well-water-shine second"></span>
+    </div>
+  </div>
+
+  <div class="real-well-stone-body">
+    <div class="real-well-stone-row">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="real-well-stone-row offset">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="real-well-stone-row">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Flowers around the well -->
+  <div class="well-flower-decoration">
+    🌹 🌸 🌷 🌼 🌸 🌹
+  </div>
+
+        </div>
 
 
     <!-- FIND THE GOLDEN COIN -->
