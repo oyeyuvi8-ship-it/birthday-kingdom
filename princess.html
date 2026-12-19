@@ -3938,640 +3938,7 @@ button{font:inherit;cursor:pointer}
     box-shadow: 0 0 55px rgba(255, 220, 170, .38);
   }
 }
-  
-/* ==========================================
-   DESTINATION SIX — THE WISHING GARDEN
-   PART 1 · ENCHANTED WORLD & ENTRANCE
-   ========================================== */
-
-#wishingGardenPage {
-  background:
-    radial-gradient(ellipse at 50% 5%,
-      rgba(255,255,255,.95),
-      transparent 35%),
-    linear-gradient(
-      180deg,
-      #f8edf7 0%,
-      #eee2f4 38%,
-      #f9eaf0 72%,
-      #fff5ed 100%
-    );
-  color: #674b68;
-  overflow: hidden;
-  position: relative;
-}
-
-.wishing-world {
-  width: 100%;
-  min-height: 100vh;
-  padding: 55px 20px 75px;
-  position: relative;
-  isolation: isolate;
-}
-
-.wishing-world::before,
-.wishing-world::after {
-  content: "✧";
-  position: absolute;
-  color: rgba(174,137,184,.35);
-  font-size: 90px;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.wishing-world::before {
-  top: 150px;
-  left: 5%;
-}
-
-.wishing-world::after {
-  right: 5%;
-  top: 420px;
-  font-size: 65px;
-}
-
-.wishing-heading {
-  text-align: center;
-  max-width: 750px;
-  margin: 0 auto 48px;
-}
-
-.wishing-eyebrow,
-.wishing-entrance-kicker {
-  font-family: 'Playfair Display', serif;
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #a47caa;
-  line-height: 1.8;
-}
-
-.wishing-title {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(48px, 8vw, 82px);
-  font-weight: 400;
-  color: #916b9c;
-  margin: 12px 0;
-  text-shadow: 0 5px 20px rgba(168,128,177,.18);
-}
-
-.wishing-subtitle {
-  max-width: 530px;
-  margin: 0 auto;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 21px;
-  line-height: 1.65;
-  color: #816b83;
-}
-
-
-/* ENTRANCE CHAMBER */
-
-.wishing-entrance {
-  max-width: 680px;
-  min-height: 550px;
-  margin: 0 auto;
-  padding: 45px 25px 55px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.9);
-  border-radius: 260px 260px 35px 35px;
-  background:
-    radial-gradient(ellipse at 50% 25%,
-      rgba(255,255,255,.98),
-      rgba(255,245,252,.75) 42%,
-      transparent 75%),
-    linear-gradient(150deg,
-      #f8eaf7,
-      #e9d9ef 50%,
-      #f9e6ed);
-  box-shadow:
-    0 25px 65px rgba(130,91,139,.15),
-    inset 0 0 35px rgba(255,255,255,.8);
-}
-
-.wishing-entrance::before {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(178,144,185,.35);
-  border-radius: 250px 250px 27px 27px;
-  pointer-events: none;
-}
-
-.wishing-garden-emblem {
-  width: 65px;
-  height: 65px;
-  margin: 0 auto 18px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: #fff;
-  font-size: 32px;
-  background: linear-gradient(145deg,#c8a5d1,#a982b4);
-  box-shadow: 0 0 35px rgba(178,137,190,.45);
-  animation: wishingEmblemGlow 3s ease-in-out infinite;
-}
-
-.wishing-arch {
-  width: 210px;
-  height: 190px;
-  margin: 0 auto 28px;
-  border: 8px solid #d9bfdc;
-  border-bottom: 0;
-  border-radius: 110px 110px 0 0;
-  position: relative;
-  box-shadow:
-    0 0 0 5px rgba(255,255,255,.65),
-    0 0 30px rgba(178,137,190,.3);
-  background:
-    linear-gradient(180deg,
-      rgba(255,255,255,.5),
-      rgba(225,202,231,.25));
-}
-
-.wishing-arch-inner {
-  position: absolute;
-  inset: 12px 12px 0;
-  border: 1px solid rgba(177,137,188,.5);
-  border-bottom: 0;
-  border-radius: 95px 95px 0 0;
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-start;
-  padding-top: 18px;
-  color: #a47aaa;
-  font-size: 22px;
-}
-
-.wishing-entrance h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(32px,5vw,43px);
-  font-weight: 600;
-  color: #795b80;
-  margin: 12px 0;
-}
-
-.wishing-entrance p {
-  max-width: 480px;
-  margin: 0 auto 28px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  line-height: 1.7;
-  color: #806e82;
-}
-
-
-/* ROYAL GARDEN BUTTON */
-
-.wishing-button {
-  border: 1px solid rgba(255,255,255,.9);
-  border-radius: 50px;
-  padding: 15px 27px;
-  background: linear-gradient(
-    135deg,
-    #a981b3,
-    #c59ac7,
-    #9e7baa
-  );
-  color: white;
-  font-family: 'Playfair Display', serif;
-  font-size: 11px;
-  letter-spacing: 1.7px;
-  box-shadow:
-    0 10px 25px rgba(135,94,145,.25),
-    inset 0 1px 1px rgba(255,255,255,.6);
-  cursor: pointer;
-  transition: transform .3s ease, box-shadow .3s ease;
-}
-
-.wishing-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 32px rgba(135,94,145,.35);
-}
-
-.wishing-button:active {
-  transform: scale(.97);
-}
-
-
-/* EMBLEM ANIMATION */
-
-@keyframes wishingEmblemGlow {
-  0%,100% {
-    box-shadow: 0 0 20px rgba(178,137,190,.3);
-    transform: scale(1);
-  }
-  50% {
-    box-shadow: 0 0 42px rgba(178,137,190,.65);
-    transform: scale(1.06);
-  }
-}
-  
-/* ==========================================
-   WISHING GARDEN
-   PART 2 · THE SEVEN ENCHANTED BLOOMS
-   ========================================== */
-
-.wishing-sanctuary {
-  display: none;
-  max-width: 1000px;
-  margin: 55px auto 0;
-  animation: wishingSanctuaryReveal 1.2s ease both;
-}
-
-.wishing-sanctuary.show {
-  display: block;
-}
-
-@keyframes wishingSanctuaryReveal {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.wishing-sanctuary-heading {
-  text-align: center;
-  margin-bottom: 35px;
-}
-
-.wishing-sanctuary-heading h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(34px,6vw,48px);
-  color: #805e88;
-  margin: 10px 0;
-}
-
-.wishing-sanctuary-heading p {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  color: #806e82;
-  line-height: 1.6;
-}
-
-.wishing-blooms {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 850px;
-  margin: 0 auto;
-}
-
-.wish-bloom {
-  min-height: 190px;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.95);
-  border-radius: 22px;
-  padding: 20px 12px;
-  background:
-    radial-gradient(circle at 50% 35%,
-      rgba(255,255,255,.95),
-      rgba(255,242,252,.8) 55%,
-      rgba(231,215,239,.85));
-  box-shadow:
-    0 12px 30px rgba(131,96,140,.12),
-    inset 0 0 20px rgba(255,255,255,.8);
-  color: #80648a;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 9px;
-  transition:
-    transform .35s ease,
-    box-shadow .35s ease,
-    background .35s ease;
-}
-
-.wish-bloom::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(179,146,190,.28);
-  border-radius: 17px;
-  pointer-events: none;
-}
-
-.wish-bloom:hover {
-  transform: translateY(-7px);
-  box-shadow:
-    0 18px 38px rgba(131,96,140,.2),
-    0 0 25px rgba(210,174,218,.3);
-}
-
-.wish-bloom-number {
-  font-family: 'Playfair Display', serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #b18bb9;
-}
-
-.wish-bloom-symbol {
-  font-size: 43px;
-  color: #b78ac0;
-  text-shadow: 0 0 17px rgba(185,135,197,.35);
-  transition: transform .5s ease, color .5s ease;
-}
-
-.wish-bloom-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  font-weight: 600;
-  color: #795e82;
-}
-
-.wish-bloom-hint {
-  font-family: 'Playfair Display', serif;
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: #ad8bb3;
-}
-
-.wish-bloom.awakened {
-  background:
-    radial-gradient(circle at 50% 40%,
-      #fff 0%,
-      #fff0fa 45%,
-      #ead8f2 100%);
-  box-shadow:
-    0 0 30px rgba(199,151,210,.4),
-    0 12px 30px rgba(131,96,140,.17);
-  border-color: #fff;
-}
-
-.wish-bloom.awakened .wish-bloom-symbol {
-  color: #d19acb;
-  transform: scale(1.25) rotate(12deg);
-  text-shadow: 0 0 25px rgba(218,155,215,.8);
-}
-
-.wish-bloom.awakened .wish-bloom-hint {
-  color: #9873a3;
-}
-
-.wish-bloom:disabled {
-  cursor: default;
-}
-
-
-/* WISH REVELATION CHAMBER */
-
-.wishing-revelation {
-  max-width: 690px;
-  min-height: 190px;
-  margin: 45px auto 30px;
-  padding: 30px 25px;
-  text-align: center;
-  border: 1px solid rgba(255,255,255,.95);
-  border-radius: 25px;
-  background: linear-gradient(
-    145deg,
-    rgba(255,255,255,.9),
-    rgba(247,230,248,.85)
-  );
-  box-shadow:
-    0 15px 40px rgba(131,96,140,.12),
-    inset 0 0 25px rgba(255,255,255,.7);
-}
-
-.wishing-revelation-kicker {
-  font-family: 'Playfair Display', serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #b18bb9;
-}
-
-.wishing-revelation h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
-  color: #896792;
-  margin: 13px 0;
-}
-
-.wishing-revelation p {
-  max-width: 550px;
-  margin: 0 auto;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 21px;
-  line-height: 1.7;
-  color: #78657d;
-}
-
-
-/* WISH PROGRESS */
-
-.wishing-progress {
-  max-width: 510px;
-  margin: 35px auto 50px;
-  text-align: center;
-  font-family: 'Playfair Display', serif;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  color: #9878a0;
-}
-
-.wishing-progress-track {
-  width: 100%;
-  height: 8px;
-  margin: 14px 0;
-  overflow: hidden;
-  border-radius: 20px;
-  background: rgba(183,151,191,.2);
-}
-
-.wishing-progress-fill {
-  width: 0%;
-  height: 100%;
-  border-radius: 20px;
-  background: linear-gradient(
-    90deg,
-    #cba6d2,
-    #e4bad8,
-    #aa83b8
-  );
-  box-shadow: 0 0 15px rgba(194,143,204,.5);
-  transition: width .7s ease;
-}
-
-#wishingProgressNote {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 17px;
-  letter-spacing: 0;
-  color: #9a829d;
-}
-  
-/* ==========================================
-   WISHING GARDEN
-   PART 3 · GRAND FINALE & CELEBRATION
-   ========================================== */
-
-.wishing-finale {
-  display: none;
-  max-width: 760px;
-  margin: 50px auto 35px;
-  padding: 55px 30px;
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  border: 1px solid rgba(255,255,255,.95);
-  border-radius: 32px;
-  background:
-    radial-gradient(ellipse at 50% 0%,
-      rgba(255,255,255,.95),
-      transparent 65%),
-    linear-gradient(
-      145deg,
-      #f9eafa,
-      #eee0f4,
-      #fff0f2
-    );
-  box-shadow:
-    0 20px 55px rgba(133,94,145,.17),
-    inset 0 0 35px rgba(255,255,255,.75);
-}
-
-.wishing-finale.show {
-  display: block;
-  animation: wishingFinaleArrival 1.5s ease both;
-}
-
-.wishing-finale::before {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(178,140,188,.35);
-  border-radius: 23px;
-  pointer-events: none;
-}
-
-@keyframes wishingFinaleArrival {
-  0% {
-    opacity: 0;
-    transform: translateY(35px) scale(.96);
-  }
-  70% {
-    opacity: 1;
-    transform: translateY(-5px) scale(1.01);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.wishing-finale-symbol {
-  font-size: 58px;
-  color: #bd8ec7;
-  margin-bottom: 15px;
-  animation: wishingFinaleGlow 3s ease-in-out infinite;
-}
-
-@keyframes wishingFinaleGlow {
-  0%,100% {
-    transform: scale(1);
-    text-shadow: 0 0 15px rgba(189,142,199,.3);
-  }
-  50% {
-    transform: scale(1.12);
-    text-shadow: 0 0 35px rgba(189,142,199,.8);
-  }
-}
-
-.wishing-finale h2 {
-  max-width: 600px;
-  margin: 17px auto 25px;
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(38px,7vw,62px);
-  font-weight: 400;
-  color: #916c9d;
-  line-height: 1.3;
-}
-
-.wishing-finale p {
-  max-width: 580px;
-  margin: 0 auto;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
-  line-height: 1.85;
-  color: #78647e;
-}
-
-.wishing-finale-signature {
-  max-width: 480px;
-  margin: 30px auto 0;
-  padding-top: 22px;
-  border-top: 1px solid rgba(177,139,187,.35);
-  font-family: 'Great Vibes', cursive;
-  font-size: 29px;
-  line-height: 1.5;
-  color: #a17aaa;
-}
-
-.wishing-return {
-  text-align: center;
-  margin: 45px auto 0;
-}
-
-
-/* ENTRANCE TRANSITION */
-
-.wishing-entrance.leaving {
-  animation: wishingGateLeave 1s ease forwards;
-  pointer-events: none;
-}
-
-@keyframes wishingGateLeave {
-  to {
-    opacity: 0;
-    transform: scale(.94) translateY(-20px);
-    filter: blur(5px);
-  }
-}
-
-
-/* RESPONSIVE BLOOM GRID */
-
-@media (max-width: 700px) {
-  .wishing-blooms {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-  }
-
-  .wish-bloom {
-    min-height: 170px;
-    padding: 17px 8px;
-  }
-
-  .wish-bloom-symbol {
-    font-size: 37px;
-  }
-
-  .wish-bloom-name {
-    font-size: 18px;
-  }
-}
-
-@media (max-width: 380px) {
-  .wishing-blooms {
-    gap: 9px;
-  }
-
-  .wish-bloom {
-    min-height: 155px;
-  }
-
-  .wish-bloom-name {
-    font-size: 16px;
-  }
-}
-  
+ 
 /* MOBILE */
 
 @media(max-width:520px){
@@ -4627,6 +3994,1092 @@ button{font:inherit;cursor:pointer}
   .identity h2{font-size:42px}
   .palace-card strong{font-size:10px}
 }
+  
+/* ==========================================
+   DESTINATION SIX — THE SACRED WISHING GARDEN
+   PART 1: ENCHANTED GARDEN WORLD
+   ========================================== */
+
+.royal-wish-world {
+  --wish-rose: #b85e78;
+  --wish-gold: #d6ad70;
+  --wish-cream: #fff5e9;
+  --wish-green: #355d48;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 18px 65px;
+  overflow: hidden;
+  color: #fff8ed;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(255,220,194,.25), transparent 38%),
+    linear-gradient(180deg, #253e36 0%, #365b48 48%, #203c31 100%);
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.wish-intro {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 85px 20px 100px;
+}
+
+.wish-intro-ornament {
+  color: #f2d4a0;
+  font-size: 36px;
+  letter-spacing: 12px;
+  margin-bottom: 25px;
+  text-shadow: 0 0 22px rgba(255,220,160,.6);
+}
+
+.wish-kicker {
+  color: #f0d3a3;
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  line-height: 1.8;
+}
+
+.wish-intro h1 {
+  margin: 18px 0;
+  color: #fff0df;
+  font-size: clamp(42px, 8vw, 76px);
+  font-weight: 500;
+  line-height: 1.08;
+  text-shadow: 0 5px 30px rgba(0,0,0,.25);
+}
+
+.wish-intro p {
+  max-width: 510px;
+  margin: 20px auto 32px;
+  color: #f1dfd0;
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.wish-primary-button {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin: 24px auto;
+  padding: 15px 27px;
+  border: 1px solid rgba(255,229,190,.8);
+  border-radius: 3px;
+  color: #553d35;
+  background: linear-gradient(135deg, #fff0d7, #d9b77f);
+  box-shadow: 0 8px 28px rgba(0,0,0,.2);
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.wish-primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0,0,0,.3);
+}
+
+.wish-primary-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* SCENE FOUNDATION */
+
+.wish-scene {
+  display: none;
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 35px 12px;
+  animation: wishSceneAppear 1s ease both;
+}
+
+@keyframes wishSceneAppear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wish-scene h2 {
+  color: #fff0df;
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.wish-scene p {
+  color: #f0dfd1;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+/* THE FLOWER GARDEN */
+
+.garden-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 190px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.garden-sky span {
+  position: absolute;
+  color: #f8e6b8;
+  font-size: 22px;
+  animation: gardenTwinkle 3s ease-in-out infinite alternate;
+}
+
+.garden-sky span:nth-child(1) { left: 12%; top: 35px; }
+.garden-sky span:nth-child(2) { left: 78%; top: 65px; animation-delay: .8s; }
+.garden-sky span:nth-child(3) { left: 43%; top: 20px; animation-delay: 1.3s; }
+.garden-sky span:nth-child(4) { left: 90%; top: 130px; animation-delay: .5s; }
+.garden-sky span:nth-child(5) { left: 25%; top: 115px; animation-delay: 1.7s; }
+
+@keyframes gardenTwinkle {
+  from { opacity: .25; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.25); }
+}
+
+.garden-title {
+  position: relative;
+  z-index: 1;
+  margin: 12px auto 30px;
+}
+
+.garden-title h2 {
+  margin: 10px 0;
+}
+
+.garden-title p {
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+/* FLOWER-FILLED LANDSCAPE */
+
+.flower-garden-landscape {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  height: 490px;
+  margin: 25px auto 15px;
+  overflow: hidden;
+  border: 1px solid rgba(238,211,166,.35);
+  border-radius: 180px 180px 12px 12px;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255,221,184,.2), transparent 48%),
+    linear-gradient(180deg, #557c5c 0%, #345d43 50%, #1d3b2d 100%);
+  box-shadow:
+    inset 0 0 80px rgba(10,30,20,.4),
+    0 20px 55px rgba(0,0,0,.28);
+}
+
+.flower-garden-landscape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(16,35,24,.3), transparent 60%),
+    linear-gradient(90deg, rgba(16,39,27,.35), transparent 30%, transparent 70%, rgba(16,39,27,.35));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.flower-arch {
+  position: absolute;
+  top: -45px;
+  width: 44%;
+  height: 300px;
+  border: 12px solid rgba(206,173,123,.42);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+  opacity: .65;
+}
+
+.arch-left { left: -17%; transform: rotate(-10deg); }
+.arch-right { right: -17%; transform: rotate(10deg); }
+
+/* DENSE FLOWER BORDERS */
+
+.garden-flower-wall {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: 27%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: space-around;
+  justify-items: center;
+  padding: 12px 2px;
+  background:
+    linear-gradient(90deg, rgba(22,49,31,.8), rgba(47,91,52,.25)),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.025) 0 20px, transparent 20px 40px);
+}
+
+.flower-wall-left { left: 0; }
+.flower-wall-right {
+  right: 0;
+  background:
+    linear-gradient(270deg, rgba(22,49,31,.8), rgba(47,91,52,.25)),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.025) 0 20px, transparent 20px 40px);
+}
+
+.garden-flower-wall span {
+  display: block;
+  font-size: clamp(23px, 5vw, 39px);
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,.3));
+  animation: flowerSway 4s ease-in-out infinite alternate;
+}
+
+.garden-flower-wall span:nth-child(3n) { animation-delay: .8s; }
+.garden-flower-wall span:nth-child(3n + 1) { animation-delay: 1.5s; }
+
+@keyframes flowerSway {
+  from { transform: rotate(-7deg) translateY(2px); }
+  to { transform: rotate(7deg) translateY(-5px); }
+}
+
+/* WINDING STONE PATH */
+
+.secret-garden-path {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -35px;
+  width: 42%;
+  height: 112%;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(90deg,
+      rgba(122,91,75,.1),
+      rgba(205,177,145,.8) 18%,
+      rgba(229,207,176,.95) 50%,
+      rgba(205,177,145,.8) 82%,
+      rgba(122,91,75,.1));
+  clip-path: polygon(43% 0, 57% 0, 82% 30%, 62% 55%, 90% 100%, 10% 100%, 38% 55%, 18% 30%);
+  opacity: .9;
+  filter: drop-shadow(0 0 15px rgba(255,224,179,.25));
+}
+
+.garden-path-stone {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  width: 13%;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f2dfc4, #b99d7c);
+  box-shadow: inset 0 2px 3px rgba(255,255,255,.6), 0 3px 8px rgba(0,0,0,.2);
+  transform: translateX(-50%);
+}
+
+.garden-path-stone:nth-child(1) { top: 9%; left: 50%; }
+.garden-path-stone:nth-child(2) { top: 23%; left: 43%; }
+.garden-path-stone:nth-child(3) { top: 37%; left: 57%; }
+.garden-path-stone:nth-child(4) { top: 51%; left: 46%; }
+.garden-path-stone:nth-child(5) { top: 65%; left: 57%; }
+.garden-path-stone:nth-child(6) { top: 79%; left: 43%; }
+.garden-path-stone:nth-child(7) { top: 92%; left: 52%; }
+
+.garden-path-message {
+  position: absolute;
+  z-index: 4;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff1d6;
+  font-family: 'Playfair Display', serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px #1b3325;
+}
+
+/* FIREFLIES */
+
+.garden-fireflies {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.garden-fireflies span {
+  position: absolute;
+  color: #ffe7a5;
+  font-size: 20px;
+  text-shadow: 0 0 15px #ffe8a8;
+  animation: fireflyFloat 4s ease-in-out infinite alternate;
+}
+
+.garden-fireflies span:nth-child(1) { left: 35%; top: 24%; }
+.garden-fireflies span:nth-child(2) { left: 64%; top: 38%; animation-delay: 1s; }
+.garden-fireflies span:nth-child(3) { left: 32%; top: 65%; animation-delay: 1.5s; }
+.garden-fireflies span:nth-child(4) { left: 70%; top: 72%; animation-delay: .5s; }
+.garden-fireflies span:nth-child(5) { left: 55%; top: 18%; animation-delay: 2s; }
+.garden-fireflies span:nth-child(6) { left: 44%; top: 82%; animation-delay: 1.2s; }
+
+@keyframes fireflyFloat {
+  from { opacity: .25; transform: translate(0, 5px); }
+  to { opacity: 1; transform: translate(8px, -12px); }
+}
+
+/* WELL JOURNEY ART */
+
+.journey-title,
+.coin-scene-title,
+.coin-drop-title {
+  margin-top: 18px;
+}
+
+.journey-copy,
+.coin-scene-copy,
+.coin-drop-copy {
+  max-width: 590px;
+  margin: 12px auto 25px;
+}
+
+.journey-lights {
+  color: #ffe5ac;
+  font-size: 24px;
+  letter-spacing: 25px;
+  text-shadow: 0 0 20px #ffe5ac;
+  animation: gardenTwinkle 2s infinite alternate;
+}
+
+.well-reveal-art {
+  position: relative;
+  width: min(100%, 420px);
+  height: 390px;
+  margin: 35px auto 20px;
+  border-radius: 190px 190px 12px 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 72%, rgba(255,210,157,.2), transparent 48%),
+    linear-gradient(180deg, #496c58, #1d3b2d);
+  box-shadow: inset 0 0 50px rgba(0,0,0,.3), 0 15px 40px rgba(0,0,0,.25);
+}
+
+.well-moon {
+  position: absolute;
+  top: 30px;
+  right: 55px;
+  color: #f8e4b8;
+  font-size: 55px;
+  text-shadow: 0 0 25px rgba(255,230,180,.6);
+}
+
+.well-roof {
+  position: absolute;
+  z-index: 3;
+  top: 82px;
+  left: 50%;
+  width: 220px;
+  height: 105px;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #b58b62, #f1d4a5 50%, #9b704d);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 8px 8px rgba(0,0,0,.3));
+}
+
+.well-roof-top {
+  position: absolute;
+  z-index: 4;
+  top: 74px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: #f5dfb7;
+  box-shadow: 0 0 15px #f5dfb7;
+}
+
+.well-post {
+  position: absolute;
+  z-index: 2;
+  top: 170px;
+  width: 15px;
+  height: 135px;
+  background: linear-gradient(90deg, #76543d, #d4ad7e, #76543d);
+}
+
+.well-post.left { left: calc(50% - 105px); }
+.well-post.right { right: calc(50% - 105px); }
+
+.well-rope {
+  position: absolute;
+  z-index: 4;
+  top: 180px;
+  left: 50%;
+  width: 4px;
+  height: 90px;
+  transform: translateX(-50%);
+  background: #d9bd8c;
+  box-shadow: 0 0 5px rgba(255,230,180,.4);
+}
+
+.wishing-well {
+  position: absolute;
+  z-index: 3;
+  bottom: 37px;
+  left: 50%;
+  width: 235px;
+  height: 135px;
+  transform: translateX(-50%);
+  overflow: hidden;
+  border: 9px solid #b99772;
+  border-radius: 12px 12px 50% 50%;
+  background:
+    repeating-linear-gradient(0deg, #9d795d 0 15px, #c4a17b 15px 21px);
+  box-shadow: inset 0 0 22px rgba(0,0,0,.5), 0 8px 15px rgba(0,0,0,.35);
+}
+
+.well-stone-pattern {
+  position: absolute;
+  inset: 10px 0 auto;
+  display: flex;
+  justify-content: space-around;
+  color: #f2d5a5;
+  font-size: 16px;
+}
+
+.well-water {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 43%;
+  background: radial-gradient(ellipse at 50% 0%, #a8d5c8, #477f78 65%, #234e4c);
+  border-top: 3px solid rgba(222,245,223,.55);
+  animation: wellWaterShimmer 3s ease-in-out infinite alternate;
+}
+
+@keyframes wellWaterShimmer {
+  from { filter: brightness(.85); }
+  to { filter: brightness(1.2); }
+}
+
+.well-flower-decoration {
+  position: absolute;
+  z-index: 5;
+  bottom: 8px;
+  width: 100%;
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+.well-inscription {
+  max-width: 550px;
+  margin: 25px auto;
+  color: #f6dfb6 !important;
+  font-size: 21px !important;
+  font-style: italic;
+  letter-spacing: .5px;
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 600px) {
+  .royal-wish-world {
+    padding: 25px 12px 45px;
+  }
+
+  .wish-intro {
+    padding: 65px 8px 75px;
+  }
+
+  .flower-garden-landscape {
+    height: 410px;
+    border-radius: 130px 130px 10px 10px;
+  }
+
+  .garden-flower-wall {
+    width: 29%;
+  }
+
+  .secret-garden-path {
+    width: 43%;
+  }
+
+  .well-reveal-art {
+    height: 350px;
+  }
+
+  .well-roof {
+    width: 190px;
+  }
+
+  .wishing-well {
+    width: 205px;
+  }
+
+  .well-flower-decoration {
+    font-size: 17px;
+  }
+                   }
+    
+/* ==========================================
+   DESTINATION SIX — PART 2
+   THE GOLDEN COIN & WISH CEREMONY
+   ========================================== */
+
+/* COIN SEARCH */
+
+.coin-search-garden {
+  position: relative;
+  width: min(100%, 520px);
+  min-height: 270px;
+  margin: 30px auto;
+  padding: 35px 15px;
+  border: 1px solid rgba(238,211,166,.35);
+  border-radius: 150px 150px 15px 15px;
+  background:
+    radial-gradient(ellipse at center, rgba(245,217,159,.16), transparent 65%),
+    linear-gradient(160deg, #527657, #254632);
+  box-shadow: inset 0 0 45px rgba(0,0,0,.2),
+              0 15px 35px rgba(0,0,0,.2);
+}
+
+.coin-flower-decoration {
+  margin: 10px auto 30px;
+  font-size: clamp(22px, 5vw, 34px);
+  letter-spacing: 4px;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.25));
+}
+
+.coin-hidden-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.coin-flower {
+  font-size: 38px;
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,.3));
+}
+
+.hidden-wishing-coin {
+  width: 57px;
+  height: 57px;
+  border: 4px solid #f8d78b;
+  border-radius: 50%;
+  color: #80551f;
+  background: radial-gradient(circle at 35% 30%, #fff2ae, #dca43d 65%, #95621e);
+  box-shadow: 0 0 18px rgba(255,210,104,.7),
+              inset 0 0 0 3px rgba(255,245,195,.6);
+  font-size: 28px;
+  cursor: pointer;
+  animation: hiddenCoinGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes hiddenCoinGlow {
+  from { opacity: .55; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+.hidden-wishing-coin.collected {
+  animation: coinCollected .7s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes coinCollected {
+  to {
+    opacity: 0;
+    transform: translateY(-65px) rotate(180deg) scale(.2);
+  }
+}
+
+.coin-hint {
+  margin: 25px auto 0;
+  color: #f4dfb9;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.coin-collected-message {
+  display: none;
+  margin: 22px auto;
+  color: #ffe5a6;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  animation: wishSceneAppear .8s ease both;
+}
+
+/* COIN DROP WELL */
+
+.coin-drop-well {
+  position: relative;
+  width: 270px;
+  height: 300px;
+  margin: 45px auto 25px;
+}
+
+.coin-drop-roof {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  width: 245px;
+  height: 100px;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #a47b52, #f1d4a5 50%, #9b704d);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 8px 8px rgba(0,0,0,.3));
+}
+
+.coin-drop-body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 220px;
+  height: 200px;
+  transform: translateX(-50%);
+  overflow: hidden;
+  border: 10px solid #bd9970;
+  border-radius: 12px 12px 45% 45%;
+  background: repeating-linear-gradient(
+    0deg, #927054 0 18px, #c3a17a 18px 25px
+  );
+  box-shadow: inset 0 0 25px rgba(0,0,0,.4),
+              0 10px 25px rgba(0,0,0,.3);
+}
+
+.coin-drop-water {
+  position: absolute;
+  inset: 35% 0 0;
+  overflow: hidden;
+  border-top: 4px solid rgba(223,248,229,.65);
+  background: radial-gradient(ellipse at 50% 0%, #b1e3d5, #4e9388 65%, #275a55);
+  transition: filter .4s;
+}
+
+.water-ripple {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(235,255,244,.85);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateX(-50%);
+}
+
+.coin-drop-water.splashed .water-ripple {
+  animation: coinSplashRipple 1.5s ease-out forwards;
+}
+
+.coin-drop-water.splashed .water-ripple:nth-child(2) {
+  animation-delay: .25s;
+}
+
+@keyframes coinSplashRipple {
+  0% {
+    width: 10px;
+    height: 10px;
+    opacity: .9;
+  }
+  100% {
+    width: 170px;
+    height: 55px;
+    opacity: 0;
+  }
+}
+
+.coin-drop-rope {
+  position: absolute;
+  z-index: 4;
+  top: 83px;
+  left: 50%;
+  width: 4px;
+  height: 60px;
+  transform: translateX(-50%);
+  background: #e2c28e;
+  box-shadow: 0 0 8px rgba(255,228,177,.4);
+}
+
+.coin-drop-status {
+  min-height: 30px;
+  margin: 15px auto;
+  color: #f4dfb9;
+  font-size: 17px;
+  font-style: italic;
+}
+
+/* CLOSE YOUR EYES */
+
+.wish-eye-symbol {
+  margin: 30px auto 18px;
+  color: #ffe3ad;
+  font-size: 65px;
+  text-shadow: 0 0 25px rgba(255,222,165,.7);
+  animation: gardenTwinkle 2s infinite alternate;
+}
+
+.close-eyes-title {
+  margin: 15px 0;
+}
+
+.close-eyes-copy {
+  max-width: 520px;
+  margin: 20px auto 30px;
+  white-space: pre-line;
+}
+
+.wish-countdown {
+  display: none;
+  width: 120px;
+  height: 120px;
+  margin: 35px auto;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #f0d5a1;
+  border-radius: 50%;
+  color: #fff0d2;
+  background: radial-gradient(circle, rgba(255,231,187,.2), rgba(255,231,187,.03));
+  box-shadow: 0 0 35px rgba(255,219,157,.3),
+              inset 0 0 25px rgba(255,219,157,.12);
+  font-family: 'Playfair Display', serif;
+  font-size: 65px;
+}
+
+.wish-countdown.countdown-active {
+  display: flex;
+  animation: countdownPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes countdownPulse {
+  from { transform: scale(.9); box-shadow: 0 0 15px rgba(255,219,157,.2); }
+  to { transform: scale(1.08); box-shadow: 0 0 45px rgba(255,219,157,.6); }
+}
+
+/* FINAL BLESSING */
+
+#finalWishScene {
+  position: relative;
+  padding-top: 65px;
+  padding-bottom: 80px;
+}
+
+.final-wish-crown {
+  margin: 15px auto 25px;
+  color: #f2d39b;
+  font-size: 55px;
+  text-shadow: 0 0 25px rgba(255,220,155,.6);
+  animation: gardenTwinkle 3s infinite alternate;
+}
+
+.final-wish-title {
+  max-width: 700px;
+  margin: 15px auto 30px !important;
+  font-size: clamp(35px, 7vw, 58px) !important;
+}
+
+.final-wish-message {
+  max-width: 620px;
+  margin: 30px auto;
+  padding: 32px 25px;
+  border: 1px solid rgba(238,211,166,.45);
+  border-radius: 4px;
+  color: #fff0df;
+  background: linear-gradient(145deg, rgba(255,244,222,.12), rgba(255,244,222,.035));
+  box-shadow: 0 15px 45px rgba(0,0,0,.15);
+  font-size: 20px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.final-wish-rose {
+  margin: 30px auto 15px;
+  font-size: 55px;
+  opacity: 0;
+  transform: scale(.2);
+  filter: drop-shadow(0 0 15px rgba(255,173,174,.6));
+}
+
+.final-wish-rose.rose-bloom {
+  animation: roseBloom 1.8s cubic-bezier(.2,.8,.3,1.3) forwards;
+}
+
+@keyframes roseBloom {
+  0% { opacity: 0; transform: scale(.2) rotate(-30deg); }
+  70% { opacity: 1; transform: scale(1.25) rotate(8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.final-wish-signature {
+  margin: 20px auto 25px;
+  color: #f2d4a0;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+/* FLOATING PETALS */
+
+.final-wish-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.final-wish-petals span {
+  position: absolute;
+  top: -40px;
+  font-size: 25px;
+  opacity: .7;
+  animation: wishPetalFall 9s linear infinite;
+}
+
+.final-wish-petals span:nth-child(1) { left: 8%; animation-delay: 0s; }
+.final-wish-petals span:nth-child(2) { left: 25%; animation-delay: 2s; }
+.final-wish-petals span:nth-child(3) { left: 48%; animation-delay: 4s; }
+.final-wish-petals span:nth-child(4) { left: 67%; animation-delay: 1s; }
+.final-wish-petals span:nth-child(5) { left: 83%; animation-delay: 3s; }
+.final-wish-petals span:nth-child(6) { left: 93%; animation-delay: 5s; }
+
+@keyframes wishPetalFall {
+  0% { transform: translateY(-30px) rotate(0); opacity: 0; }
+  15% { opacity: .8; }
+  100% { transform: translateY(850px) rotate(300deg); opacity: 0; }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .coin-search-garden {
+    min-height: 245px;
+  }
+
+  .coin-drop-well {
+    transform: scale(.9);
+    margin-top: 25px;
+    margin-bottom: 15px;
+  }
+
+  .final-wish-message {
+    padding: 25px 18px;
+    font-size: 18px;
+    line-height: 1.85;
+  }
+
+  .wish-countdown {
+    width: 105px;
+    height: 105px;
+    font-size: 55px;
+  }
+  }
+  
+/* ==========================================
+   DESTINATION SIX — FINAL BLESSING
+   THE BLOOMING ROSE REVEAL
+   ========================================== */
+
+.final-wish-scene {
+  position: relative;
+  overflow: hidden;
+  padding: 55px 22px 45px;
+  border: 1px solid rgba(239,211,157,.35);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(220,190,119,.19), transparent 42%),
+    radial-gradient(ellipse at 50% 100%, rgba(83,130,83,.28), transparent 55%),
+    linear-gradient(155deg,#102d24,#1d4935 55%,#10291f);
+  box-shadow: 0 20px 55px rgba(0,0,0,.28),
+              inset 0 0 55px rgba(235,207,151,.07);
+  text-align: center;
+}
+
+.final-wish-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #f7dda2;
+}
+
+.final-wish-atmosphere span {
+  position: absolute;
+  font-size: 20px;
+  opacity: .65;
+  animation: wishStarFloat 4s ease-in-out infinite alternate;
+}
+
+.final-wish-atmosphere span:nth-child(1) {top: 9%;left: 12%}
+.final-wish-atmosphere span:nth-child(2) {top: 22%;right: 13%}
+.final-wish-atmosphere span:nth-child(3) {top: 48%;left: 6%}
+.final-wish-atmosphere span:nth-child(4) {top: 62%;right: 8%}
+.final-wish-atmosphere span:nth-child(5) {bottom: 18%;left: 17%}
+.final-wish-atmosphere span:nth-child(6) {bottom: 25%;right: 18%}
+
+@keyframes wishStarFloat {
+  from {transform: translateY(0) scale(.8);opacity:.35}
+  to {transform: translateY(-12px) scale(1.2);opacity:.9}
+}
+
+.final-wish-scene .final-wish-petals {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 25px;
+  font-size: 25px;
+  filter: drop-shadow(0 3px 8px rgba(255,220,160,.25));
+}
+
+.final-wish-scene .final-wish-crown {
+  color: #f4d99d;
+  font-size: 42px;
+  text-shadow: 0 0 22px rgba(255,218,143,.45);
+  margin-bottom: 15px;
+}
+
+.final-wish-scene .wish-kicker {
+  color: #e6c991;
+  font-size: 10px;
+  letter-spacing: 3px;
+  line-height: 1.8;
+  margin-bottom: 13px;
+}
+
+.final-wish-scene .final-wish-title {
+  color: #fff0d2;
+  font-family: "Cormorant Garamond",serif;
+  font-size: clamp(34px,7vw,49px);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 auto 13px;
+}
+
+.final-wish-divider {
+  color: #e9c98d;
+  letter-spacing: 7px;
+  margin: 15px 0 24px;
+}
+
+.final-wish-divider span {
+  font-size: 18px;
+}
+
+.final-wish-message {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto;
+  color: #f1e9d9;
+  font-family: "Cormorant Garamond",serif;
+  font-size: clamp(17px,4vw,21px);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.wish-address {
+  color: #f5d69a;
+  font-family: "Great Vibes",cursive;
+  font-size: 34px;
+  margin-bottom: 18px;
+}
+
+.wish-last-line {
+  color: #f5d69a;
+  font-style: italic;
+  margin-top: 17px;
+}
+
+.final-wish-rose-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 35px auto 25px;
+  animation: roseArrival 1.8s ease both;
+}
+
+.final-wish-rose-glow {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  top: -17px;
+  border-radius: 50%;
+  background: rgba(255,202,142,.16);
+  filter: blur(22px);
+  animation: roseGlow 3s ease-in-out infinite alternate;
+}
+
+.final-wish-rose {
+  position: relative;
+  font-size: 72px;
+  line-height: 1.2;
+  filter: drop-shadow(0 0 15px rgba(255,173,156,.45));
+  transform-origin: bottom center;
+  animation: roseBloom 2s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.final-wish-rose-name {
+  position: relative;
+  margin-top: 8px;
+  color: #f5d69a;
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-shadow: 0 0 15px rgba(255,218,143,.4);
+}
+
+.final-wish-signature {
+  color: #e8d4ad;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 22px auto 28px;
+}
+
+.final-wish-signature span {
+  display: block;
+  color: #f5d69a;
+  font-style: italic;
+}
+
+@keyframes roseBloom {
+  from {transform: scale(.15) rotate(-25deg);opacity:0}
+  to {transform: scale(1) rotate(0);opacity:1}
+}
+
+@keyframes roseGlow {
+  from {transform:scale(.8);opacity:.45}
+  to {transform:scale(1.2);opacity:1}
+}
+
+@keyframes roseArrival {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:520px) {
+  .final-wish-scene {
+    padding: 42px 16px 35px;
+    border-radius: 19px;
+  }
+
+  .final-wish-message {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .final-wish-rose {
+    font-size: 65px;
+  }
+
+  .final-wish-scene .final-wish-title {
+    font-size: 36px;
+  }
+                                       }
+  
 </style>
 </head>
 
@@ -5694,236 +6147,395 @@ button{font:inherit;cursor:pointer}
 
 <section class="page" id="wishingGardenPage">
 
-  <div class="wishing-world">
+  <div class="royal-wish-world">
 
-    <!-- ENCHANTED GARDEN INTRODUCTION -->
+    <!-- FLOWER GARDEN INTRODUCTION -->
 
-    <div class="wishing-heading">
-      <div class="wishing-eyebrow">
-        DESTINATION SIX · THE ENCHANTED WISHING REALM
+    <div class="wish-intro" id="wishIntro">
+
+      <div class="wish-intro-ornament">✧ ❀ ✧</div>
+
+      <div class="wish-kicker">
+        DESTINATION SIX · THE SECRET GARDEN
       </div>
 
-      <h1 class="wishing-title">The Wishing Garden</h1>
-
-      <p class="wishing-subtitle">
-        Somewhere between moonlight and magic,
-        a little garden was created for someone extraordinary.
-      </p>
-    </div>
-
-
-    <!-- THE GARDEN ENTRANCE -->
-
-    <div class="wishing-entrance" id="wishingEntrance">
-
-      <div class="wishing-garden-emblem">✧</div>
-
-      <div class="wishing-arch">
-        <div class="wishing-arch-inner">
-          <span>♛</span>
-          <span>✿</span>
-          <span>♛</span>
-        </div>
-      </div>
-
-      <div class="wishing-entrance-kicker">
-        A SECRET PLACE OF BEAUTIFUL WISHES
-      </div>
-
-      <h2>A Garden Just For Her</h2>
+      <h1>The Sacred Wishing Garden</h1>
 
       <p>
-        Seven enchanted blooms are waiting here.
-        Each carries a wish that deserves to find its way
-        into the life of a very special princess.
+        Beyond the kingdom's most beautiful flowers,
+        a little secret has been waiting to be discovered.
       </p>
 
-      <button class="wishing-button"
-        onclick="enterWishingGarden()">
-        ENTER THE WISHING GARDEN ✧
+      <button class="wish-primary-button"
+        onclick="beginWishJourney()">
+        DISCOVER THE SECRET GARDEN ✧
       </button>
 
     </div>
 
 
-    <!-- INNER WISHING GARDEN -->
+    <!-- THE FLOWER GARDEN -->
 
-    <div class="wishing-sanctuary" id="wishingSanctuary">
+    <div class="wish-scene" id="flowerGardenScene">
 
-      <div class="wishing-sanctuary-heading">
+      <div class="garden-sky">
+        <span>✦</span>
+        <span>✧</span>
+        <span>⋆</span>
+        <span>✦</span>
+        <span>✧</span>
+      </div>
 
-        <div class="wishing-eyebrow">
-          THE SEVEN ENCHANTED BLOOMS
-        </div>
-
-        <h2>Seven Wishes, Just For You</h2>
-
+      <div class="garden-title">
+        <div class="wish-kicker">A LITTLE PARADISE</div>
+        <h2>Where Every Flower Holds Magic</h2>
         <p>
-          Awaken each little bloom and discover
-          the wish it has been keeping safe.
+          Take a little walk, princess.
+          The garden has something waiting for you.
         </p>
-
       </div>
 
+      <!-- DENSE FLOWER GARDEN -->
 
-      <!-- SEVEN WISH BLOOMS -->
+      <div class="flower-garden-landscape">
 
-      <div class="wishing-blooms">
+        <div class="flower-arch arch-left"></div>
+        <div class="flower-arch arch-right"></div>
 
-        <button class="wish-bloom"
-          onclick="awakenGardenWish(0)">
-          <span class="wish-bloom-number">01</span>
-          <span class="wish-bloom-symbol">✿</span>
-          <span class="wish-bloom-name">A Life Full of Joy</span>
-          <span class="wish-bloom-hint">Awaken this wish ✧</span>
-        </button>
-
-        <button class="wish-bloom"
-          onclick="awakenGardenWish(1)">
-          <span class="wish-bloom-number">02</span>
-          <span class="wish-bloom-symbol">❀</span>
-          <span class="wish-bloom-name">Beautiful Dreams</span>
-          <span class="wish-bloom-hint">Awaken this wish ✧</span>
-        </button>
-
-        <button class="wish-bloom"
-          onclick="awakenGardenWish(2)">
-          <span class="wish-bloom-number">03</span>
-          <span class="wish-bloom-symbol">✾</span>
-          <span class="wish-bloom-name">Endless Strength</span>
-          <span class="wish-bloom-hint">Awaken this wish ✧</span>
-        </button>
-
-        <button class="wish-bloom"
-          onclick="awakenGardenWish(3)">
-          <span class="wish-bloom-number">04</span>
-          <span class="wish-bloom-symbol">❁</span>
-          <span class="wish-bloom-name">A Peaceful Heart</span>
-          <span class="wish-bloom-hint">Awaken this wish ✧</span>
-        </button>
-
-        <button class="wish-bloom"
-          onclick="awakenGardenWish(4)">
-          <span class="wish-bloom-number">05</span>
-          <span class="wish-bloom-symbol">✿</span>
-          <span class="wish-bloom-name">Wonderful Adventures</span>
-          <span class="wish-bloom-hint">Awaken this wish ✧</span>
-        </button>
-
-        <button class="wish-bloom"
-          onclick="awakenGardenWish(5)">
-          <span class="wish-bloom-number">06</span>
-          <span class="wish-bloom-symbol">❀</span>
-          <span class="wish-bloom-name">People Who Cherish You</span>
-          <span class="wish-bloom-hint">Awaken this wish ✧</span>
-        </button>
-
-        <button class="wish-bloom"
-          onclick="awakenGardenWish(6)">
-          <span class="wish-bloom-number">07</span>
-          <span class="wish-bloom-symbol">✾</span>
-          <span class="wish-bloom-name">A Little Extra Magic</span>
-          <span class="wish-bloom-hint">Awaken this wish ✧</span>
-        </button>
-
-      </div>
-
-
-      <!-- WISH REVELATION -->
-
-      <div class="wishing-revelation">
-
-        <div class="wishing-revelation-kicker">
-          ✧ A WISH FROM THE GARDEN ✧
+        <div class="garden-flower-wall flower-wall-left">
+          <span>🌹</span><span>🌸</span><span>🌺</span>
+          <span>🌷</span><span>💮</span><span>🌼</span>
+          <span>🌹</span><span>🌸</span><span>🌺</span>
+          <span>🌷</span><span>💮</span><span>🌼</span>
+          <span>🌹</span><span>🌸</span><span>🌺</span>
+          <span>🌷</span><span>💮</span><span>🌼</span>
         </div>
 
-        <h3 id="wishingRevealTitle">
-          The flowers are waiting...
-        </h3>
-
-        <p id="wishingRevealText">
-          Choose a blooming wish above.
-          Every flower has something beautiful to tell you.
-        </p>
-
-      </div>
-
-
-      <!-- GARDEN PROGRESS -->
-
-      <div class="wishing-progress">
-
-        <span id="wishingProgressCount">
-          0 / 7 WISHES AWAKENED
-        </span>
-
-        <div class="wishing-progress-track">
-          <div class="wishing-progress-fill"
-            id="wishingProgressFill"></div>
+        <div class="garden-flower-wall flower-wall-right">
+          <span>🌸</span><span>🌹</span><span>🌷</span>
+          <span>🌼</span><span>🌺</span><span>💮</span>
+          <span>🌸</span><span>🌹</span><span>🌷</span>
+          <span>🌼</span><span>🌺</span><span>💮</span>
+          <span>🌸</span><span>🌹</span><span>🌷</span>
+          <span>🌼</span><span>🌺</span><span>💮</span>
         </div>
 
-        <p id="wishingProgressNote">
-          Seven wishes are waiting to bloom.
-        </p>
+        <!-- WINDING PATH -->
 
-      </div>
-
-
-      <!-- GRAND WISHING REVELATION -->
-
-      <div class="wishing-finale" id="wishingFinale">
-
-        <div class="wishing-finale-symbol">✧</div>
-
-        <div class="wishing-eyebrow">
-          THE GARDEN'S MOST PRECIOUS WISH
+        <div class="secret-garden-path">
+          <div class="garden-path-stone"></div>
+          <div class="garden-path-stone"></div>
+          <div class="garden-path-stone"></div>
+          <div class="garden-path-stone"></div>
+          <div class="garden-path-stone"></div>
+          <div class="garden-path-stone"></div>
+          <div class="garden-path-stone"></div>
         </div>
 
-        <h2>For The Princess Who Deserves It All</h2>
+        <div class="garden-path-message">
+          FOLLOW THE FLOWERS ✧
+        </div>
 
-        <p>
-          May your days hold more happiness than you imagined,
-          may your dreams find their way into reality,
-          and may life keep surprising you
-          with reasons to smile.
-
-          <br><br>
-
-          May you never forget how precious,
-          wonderful and irreplaceable you are.
-
-          <br><br>
-
-          And wherever life takes you,
-          may a little magic always find you.
-        </p>
-
-        <div class="wishing-finale-signature">
-          With seven wishes and endless good thoughts,
-          for Madamji🎀
+        <div class="garden-fireflies">
+          <span>✧</span><span>·</span>
+          <span>✦</span><span>·</span>
+          <span>✧</span><span>✦</span>
         </div>
 
       </div>
 
+      <button class="wish-primary-button"
+        onclick="followSecretPath()">
+        FOLLOW THE SECRET PATH →
+      </button>
 
-      <!-- RETURN TO KINGDOM -->
+    </div>
 
-      <div class="wishing-return">
 
-        <button class="wishing-button"
-          onclick="goTo('mapPage')">
-          RETURN TO KINGDOM MAP
-        </button>
+    <!-- JOURNEY TO THE WELL -->
 
+    <div class="wish-scene" id="wellJourneyScene">
+
+      <div class="wish-kicker">
+        DEEPER INTO THE GARDEN
+      </div>
+
+      <h2 class="journey-title">
+        Something Is Waiting Ahead...
+      </h2>
+
+      <p class="journey-copy">
+        The flowers grow quieter.
+        A gentle sound of water comes from somewhere ahead.
+        Follow the little lights.
+      </p>
+
+      <div class="journey-lights">
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+      </div>
+
+      <div class="well-reveal-art">
+        <div class="well-moon">☾</div>
+
+        <div class="well-roof"></div>
+        <div class="well-roof-top"></div>
+
+        <div class="well-post left"></div>
+        <div class="well-post right"></div>
+
+        <div class="well-rope"></div>
+
+        <div class="wishing-well">
+          <div class="well-stone-pattern">
+            <span>✧</span>
+            <span>❀</span>
+            <span>✧</span>
+          </div>
+          <div class="well-water"></div>
+        </div>
+
+        <div class="well-flower-decoration">
+          🌹 🌸 🌷 🌼 🌸 🌹
+        </div>
+      </div>
+
+      <p class="well-inscription">
+        "Some wishes are too precious to be spoken aloud."
+      </p>
+
+      <button class="wish-primary-button"
+        onclick="approachWishingWell()">
+        APPROACH THE WISHING WELL ✧
+      </button>
+
+    </div>
+
+
+    <!-- FIND THE GOLDEN COIN -->
+
+    <div class="wish-scene" id="coinDiscoveryScene">
+
+      <div class="wish-kicker">
+        THE WELL OF A THOUSAND WISHES
+      </div>
+
+      <h2 class="coin-scene-title">
+        A Little Something Is Missing...
+      </h2>
+
+      <p class="coin-scene-copy">
+        Look carefully around the well.
+        A golden coin is hidden among the flowers.
+        Find it to make your wish.
+      </p>
+
+      <div class="coin-search-garden">
+
+        <div class="coin-flower-decoration">
+          🌹 🌸 🌼 🌷 🌺 🌸 🌹
+        </div>
+
+        <div class="coin-hidden-area">
+
+          <span class="coin-flower">🌸</span>
+
+          <button class="hidden-wishing-coin"
+            id="hiddenWishingCoin"
+            onclick="collectWishingCoin()"
+            aria-label="Find and collect the golden wishing coin">
+            ◉
+          </button>
+
+          <span class="coin-flower">🌹</span>
+
+        </div>
+
+        <div class="coin-hint" id="coinHint">
+          Something golden is hiding nearby...
+        </div>
+
+      </div>
+
+      <div class="coin-collected-message"
+        id="coinCollectedMessage">
+        ✨ THE GOLDEN WISHING COIN IS YOURS ✨
+      </div>
+
+      <button class="wish-primary-button"
+        id="coinContinueButton"
+        onclick="prepareCoinDrop()"
+        disabled>
+        MAKE YOUR WISH →
+      </button>
+
+    </div>
+
+
+    <!-- THE COIN CEREMONY -->
+
+    <div class="wish-scene" id="coinDropScene">
+
+      <div class="wish-kicker">
+        THE MOMENT OF MAGIC
+      </div>
+
+      <h2 class="coin-drop-title">
+        Make a Wish, Princess
+      </h2>
+
+      <p class="coin-drop-copy">
+        Your golden coin is ready.
+        Drop it into the wishing well
+        and let the magic begin.
+      </p>
+
+      <div class="coin-drop-well">
+
+        <div class="coin-drop-roof"></div>
+
+        <div class="coin-drop-body">
+
+          <div class="coin-drop-water"
+            id="coinDropWater">
+
+            <div class="water-ripple"></div>
+            <div class="water-ripple"></div>
+
+          </div>
+
+        </div>
+
+        <div class="coin-drop-rope"></div>
+
+      </div>
+
+      <button class="wish-primary-button"
+        id="dropCoinButton"
+        onclick="dropGoldenCoin()">
+        DROP YOUR GOLDEN COIN ✨
+      </button>
+
+      <div class="coin-drop-status"
+        id="coinDropStatus">
+        The well is listening...
       </div>
 
     </div>
 
+
+    <!-- CLOSE YOUR EYES -->
+
+    <div class="wish-scene" id="closeEyesScene">
+
+      <div class="wish-eye-symbol">✧</div>
+
+      <div class="wish-kicker">
+        A SECRET BETWEEN YOU AND THE UNIVERSE
+      </div>
+
+      <h2 class="close-eyes-title">
+        Close Your Eyes, Princess
+      </h2>
+
+      <p class="close-eyes-copy">
+        Think of one wish that your heart truly wants.
+
+        Don't tell anyone.
+        Just hold it quietly in your heart.
+      </p>
+
+      <button class="wish-primary-button"
+        id="eyesClosedButton"
+        onclick="startWishCountdown()">
+        MY EYES ARE CLOSED ✧
+      </button>
+
+      <div class="wish-countdown" id="wishCountdown">
+        <span id="wishCountdownNumber">3</span>
+      </div>
+
+    </div>
+
+
+    <!-- THE FINAL BLESSING -->
+
+    
+<!-- THE FINAL BLESSING -->
+
+<div class="wish-scene final-wish-scene" id="finalWishScene">
+
+  <div class="final-wish-atmosphere">
+    <span>✦</span><span>✧</span><span>✦</span>
+    <span>✧</span><span>✦</span><span>✧</span>
   </div>
 
-</section>
-  
-<!-- TREASURE DISCOVERY WINDOW -->
+  <div class="final-wish-petals">
+    <span>🌸</span>
+    <span>🌷</span>
+    <span>🌼</span>
+    <span>🌺</span>
+    <span>🌸</span>
+    <span>🌷</span>
+  </div>
+
+  <div class="final-wish-crown">♛</div>
+
+  <div class="wish-kicker">
+    A LITTLE MIRACLE HAS BEGUN
+  </div>
+
+  <h2 class="final-wish-title">
+    A Wish For You
+  </h2>
+
+  <div class="final-wish-divider">
+    <span>✧</span> ❧ <span>✧</span>
+  </div>
+
+  <div class="final-wish-message">
+
+    <div class="wish-address">To Madamji🎀</div>
+
+    The coin has disappeared into the water,
+    but the wish you made belongs to the stars now.
+
+    May life surprise you with beautiful moments.
+    May your dreams find open doors,
+    and may happiness find you even
+    on the most ordinary days.
+
+    May you never forget how much goodness
+    you bring into the world simply by being you.
+
+    And whenever life feels uncertain,
+    may a little light find its way to you.
+
+    <div class="wish-last-line">
+      May the universe be gentle with your wishes.
+    </div>
+
+  </div>
+
+  <div class="final-wish-rose-wrap">
+    <div class="final-wish-rose-glow"></div>
+    <div class="final-wish-rose">🌹</div>
+    <div class="final-wish-rose-name">MADAMJI🎀</div>
+  </div>
+
+  <div class="final-wish-signature">
+    A thousand flowers. A thousand blessings.
+    <span>For one very special princess.</span>
+  </div>
+
+  <button class="wish-primary-button"
+    onclick="goTo('mapPage')">
+    RETURN TO YOUR KINGDOM ♛
+  </button>
+
+</div>
+    
 
 <div
   class="vault-relic-modal"
@@ -6853,185 +7465,327 @@ function discoverWonderStar(index){
   
 /* ==========================================
    DESTINATION SIX — THE WISHING GARDEN
-   THE SEVEN ROYAL WISHES
+   PART 1: SCENE NAVIGATION & JOURNEY
    ========================================== */
 
-const gardenWishes = [
+function showWishScene(sceneId) {
+  const scenes = [
+    "flowerGardenScene",
+    "wellJourneyScene",
+    "coinDiscoveryScene",
+    "coinDropScene",
+    "closeEyesScene",
+    "finalWishScene"
+  ];
 
-  {
-    title: "A Life Full of Joy",
-    message:
-      "May your life be filled with the kind of happiness that arrives unexpectedly, stays a little longer, and makes even ordinary days feel beautiful. May you always have countless reasons to smile."
-  },
+  scenes.forEach(id => {
+    const scene = document.getElementById(id);
+    if (scene) scene.style.display = "none";
+  });
 
-  {
-    title: "Beautiful Dreams",
-    message:
-      "May every dream your heart quietly holds find its way towards reality. May new doors open for you, wonderful opportunities find you, and may you always have the courage to dream bigger."
-  },
+  const intro = document.getElementById("wishIntro");
+  if (intro) intro.style.display = "none";
 
-  {
-    title: "Endless Strength",
-    message:
-      "May you always discover strength within yourself, even on the days when things feel difficult. May you keep believing in your abilities and never underestimate how far you can go."
-  },
+  const target = document.getElementById(sceneId);
 
-  {
-    title: "A Peaceful Heart",
-    message:
-      "May your heart always find peace. May the worries become lighter, the beautiful moments become more frequent, and may you never feel that you have to carry everything alone."
-  },
-
-  {
-    title: "Wonderful Adventures",
-    message:
-      "May life take you to beautiful places, introduce you to unforgettable experiences, and give you stories that you will remember with the biggest smile. There is still so much magic waiting ahead."
-  },
-
-  {
-    title: "People Who Cherish You",
-    message:
-      "May you always be surrounded by people who respect you, appreciate your presence, celebrate your happiness, and remind you through their actions how valuable you truly are."
-  },
-
-  {
-    title: "A Little Extra Magic",
-    message:
-      "And finally, may life give you a little extra magic: unexpected blessings, beautiful surprises, genuine laughter, and countless moments that make you think, 'Life is really beautiful.'"
-  }
-
-];
-
-
-let gardenWishesFound = [];
-
-
-/* ENTER THE GARDEN */
-
-function enterWishingGarden() {
-
-  const entrance =
-    document.getElementById("wishingEntrance");
-
-  const sanctuary =
-    document.getElementById("wishingSanctuary");
-
-  const button =
-    entrance.querySelector(".wishing-button");
-
-  if (button.disabled) return;
-
-  button.disabled = true;
-  button.textContent = "THE GARDEN IS OPENING... ✧";
-
-  entrance.classList.add("leaving");
-
-  setTimeout(function() {
-
-    entrance.style.display = "none";
-
-    sanctuary.classList.add("show");
-
-    sanctuary.scrollIntoView({
+  if (target) {
+    target.style.display = "block";
+    target.scrollIntoView({
       behavior: "smooth",
       block: "start"
     });
+  }
+}
+
+function beginWishJourney() {
+  showWishScene("flowerGardenScene");
+}
+
+function followSecretPath() {
+  showWishScene("wellJourneyScene");
+}
+
+function approachWishingWell() {
+  showWishScene("coinDiscoveryScene");
+
+  const hint = document.getElementById("coinHint");
+
+  if (hint) {
+    hint.textContent =
+      "Look between the flowers... something golden is waiting.";
+  }
+}
+
+/* ==========================================
+   FIND & COLLECT THE GOLDEN COIN
+   ========================================== */
+
+let wishingCoinCollected = false;
+
+function collectWishingCoin() {
+  if (wishingCoinCollected) return;
+
+  wishingCoinCollected = true;
+
+  const coin = document.getElementById("hiddenWishingCoin");
+  const message = document.getElementById("coinCollectedMessage");
+  const button = document.getElementById("coinContinueButton");
+  const hint = document.getElementById("coinHint");
+
+  if (coin) coin.classList.add("collected");
+
+  if (hint) {
+    hint.textContent = "You found the little golden treasure!";
+  }
+
+  if (message) {
+    message.style.display = "block";
+  }
+
+  if (button) {
+    button.disabled = false;
+  }
+}
+
+function prepareCoinDrop() {
+  if (!wishingCoinCollected) return;
+
+  showWishScene("coinDropScene");
+}
+
+/* ==========================================
+   COIN DROP — SOUND & WATER SPLASH
+   ========================================== */
+
+let wishAudioContext = null;
+
+function playWishCoinSound() {
+  try {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return;
+
+    if (!wishAudioContext) {
+      wishAudioContext = new AudioContextClass();
+    }
+
+    if (wishAudioContext.state === "suspended") {
+      wishAudioContext.resume().catch(() => {});
+    }
+
+    const ctx = wishAudioContext;
+    const now = ctx.currentTime;
+
+    // Soft metallic coin chime
+    const coinOscillator = ctx.createOscillator();
+    const coinGain = ctx.createGain();
+
+    coinOscillator.type = "sine";
+    coinOscillator.frequency.setValueAtTime(1250, now);
+    coinOscillator.frequency.exponentialRampToValueAtTime(
+      620, now + .35
+    );
+
+    coinGain.gain.setValueAtTime(.0001, now);
+    coinGain.gain.exponentialRampToValueAtTime(.18, now + .015);
+    coinGain.gain.exponentialRampToValueAtTime(
+      .0001, now + .5
+    );
+
+    coinOscillator.connect(coinGain);
+    coinGain.connect(ctx.destination);
+
+    coinOscillator.start(now);
+    coinOscillator.stop(now + .52);
+
+    // Gentle water splash
+    const bufferSize = Math.floor(ctx.sampleRate * .32);
+    const buffer = ctx.createBuffer(
+      1, bufferSize, ctx.sampleRate
+    );
+
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) *
+        Math.pow(1 - i / bufferSize, 2);
+    }
+
+    const noise = ctx.createBufferSource();
+    const noiseGain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+
+    noise.buffer = buffer;
+    filter.type = "lowpass";
+    filter.frequency.value = 1500;
+
+    noiseGain.gain.setValueAtTime(.0001, now + .22);
+    noiseGain.gain.exponentialRampToValueAtTime(
+      .12, now + .28
+    );
+    noiseGain.gain.exponentialRampToValueAtTime(
+      .0001, now + .58
+    );
+
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(ctx.destination);
+
+    noise.start(now + .22);
+    noise.stop(now + .6);
+
+  } catch (error) {
+    console.log("Wish sound unavailable:", error);
+  }
+}
+
+let wishingCoinDropped = false;
+
+function dropGoldenCoin() {
+  if (wishingCoinDropped) return;
+
+  wishingCoinDropped = true;
+
+  const button = document.getElementById("dropCoinButton");
+  const status = document.getElementById("coinDropStatus");
+  const water = document.getElementById("coinDropWater");
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "YOUR WISH IS ON ITS WAY ✨";
+  }
+
+  if (status) {
+    status.textContent = "A little golden light is falling...";
+  }
+
+  const coin = document.createElement("div");
+
+  coin.textContent = "◉";
+
+  Object.assign(coin.style, {
+    position: "fixed",
+    zIndex: "99999",
+    left: "50%",
+    top: `${window.innerHeight * 0.25}px`,
+    width: "30px",
+    height: "30px",
+    marginLeft: "-15px",
+    borderRadius: "50%",
+    border: "3px solid #f8d78b",
+    background: "radial-gradient(circle at 35% 30%, #fff2ae, #dca43d 65%, #95621e)",
+    color: "#80551f",
+    display: "grid",
+    placeItems: "center",
+    fontSize: "19px",
+    boxShadow: "0 0 20px rgba(255,220,130,.9)",
+    pointerEvents: "none"
+  });
+
+  document.body.appendChild(coin);
+
+  const well = document.querySelector(".coin-drop-body");
+  const rect = well
+    ? well.getBoundingClientRect()
+    : null;
+
+  const destinationY = rect
+    ? rect.top + rect.height * .55
+    : window.innerHeight * .65;
+
+  const animation = coin.animate([
+    {
+      transform: "translateY(0) rotate(0deg) scale(1)",
+      opacity: 1
+    },
+    {
+      transform: `translateY(${destinationY - window.innerHeight * .25}px) rotate(540deg) scale(.7)`,
+      opacity: 1,
+      offset: .8
+    },
+    {
+      transform: `translateY(${destinationY - window.innerHeight * .25 + 20}px) rotate(720deg) scale(.1)`,
+      opacity: 0
+    }
+  ], {
+    duration: 1500,
+    easing: "cubic-bezier(.35,.05,.65,1)",
+    fill: "forwards"
+  });
+
+  animation.onfinish = () => {
+    coin.remove();
+
+    playWishCoinSound();
+
+    if (water) {
+      water.classList.add("splashed");
+    }
+
+    if (status) {
+      status.textContent =
+        "The golden coin has reached the water. Your wish is safe here. ✨";
+    }
+
+    setTimeout(() => {
+      showWishScene("closeEyesScene");
+    }, 2300);
+  };
+}
+
+/* ==========================================
+   THE THREE-SECOND WISH COUNTDOWN
+   ========================================== */
+
+let wishCountdownStarted = false;
+
+function startWishCountdown() {
+  if (wishCountdownStarted) return;
+
+  wishCountdownStarted = true;
+
+  const button = document.getElementById("eyesClosedButton");
+  const countdown = document.getElementById("wishCountdown");
+  const number = document.getElementById("wishCountdownNumber");
+
+  if (button) button.style.display = "none";
+
+  if (countdown) {
+    countdown.classList.add("countdown-active");
+  }
+
+  let count = 3;
+
+  if (number) number.textContent = count;
+
+  const timer = setInterval(() => {
+    count--;
+
+    if (count > 0) {
+      if (number) number.textContent = count;
+      return;
+    }
+
+    clearInterval(timer);
+
+    if (countdown) {
+      countdown.classList.remove("countdown-active");
+      countdown.style.display = "none";
+    }
+
+    showWishScene("finalWishScene");
+
+    const rose = document.querySelector(".final-wish-rose");
+
+if (rose) {
+  setTimeout(() => {
+    rose.style.animation = "roseBloom 2s cubic-bezier(.2,.8,.2,1) both";
+  }, 900);
+}
 
   }, 1000);
-
-}
-
-
-/* AWAKEN AN ENCHANTED WISH */
-
-function awakenGardenWish(index) {
-
-  if (
-    index < 0 ||
-    index >= gardenWishes.length ||
-    gardenWishesFound.includes(index)
-  ) {
-    return;
-  }
-
-  gardenWishesFound.push(index);
-
-  const wish = gardenWishes[index];
-
-  const blooms =
-    document.querySelectorAll(".wish-bloom");
-
-  const selectedBloom = blooms[index];
-
-  selectedBloom.classList.add("awakened");
-  selectedBloom.disabled = true;
-
-  selectedBloom.querySelector(".wish-bloom-hint")
-    .textContent = "WISH AWAKENED ✧";
-
-
-  /* REVEAL THE WISH */
-
-  document.getElementById("wishingRevealTitle")
-    .textContent = wish.title;
-
-  document.getElementById("wishingRevealText")
-    .textContent = wish.message;
-
-
-  /* UPDATE PROGRESS */
-
-  const total = gardenWishesFound.length;
-
-  document.getElementById("wishingProgressCount")
-    .textContent = total + " / 7 WISHES AWAKENED";
-
-  document.getElementById("wishingProgressFill")
-    .style.width = (total / 7 * 100) + "%";
-
-
-  const progressNote =
-    document.getElementById("wishingProgressNote");
-
-  if (total < 7) {
-
-    progressNote.textContent =
-      (7 - total) +
-      " more beautiful " +
-      ((7 - total) === 1 ? "wish" : "wishes") +
-      " waiting to bloom.";
-
-  } else {
-
-    progressNote.textContent =
-      "All seven wishes have found their way to the princess. ✧";
-
-    unlockWishingFinale();
-
-  }
-
-}
-
-
-/* THE FINAL GARDEN BLESSING */
-
-function unlockWishingFinale() {
-
-  const finale =
-    document.getElementById("wishingFinale");
-
-  finale.classList.add("show");
-
-  setTimeout(function() {
-
-    finale.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-
-  }, 900);
-
-  }
+    }
   
 </script>
 
