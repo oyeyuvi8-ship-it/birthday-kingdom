@@ -9390,7 +9390,11 @@ button{font:inherit;cursor:pointer}
 
 <section class="page crystal-ballroom-page"
   id="crystalBallroomPage">
-
+<audio id="ballroomMusic"
+  src="music/Khushi.mp3"
+  preload="auto"
+  loop>
+</audio>
   <!-- DARK BALLROOM ENTRANCE -->
 
   <div class="ballroom-darkness" id="ballroomDarkness">
@@ -11208,7 +11212,17 @@ function toggleBallroomLights() {
   const switchState = document.getElementById("ballroomSwitchState");
 
   ballroomLightsAreOn = !ballroomLightsAreOn;
-
+if (ballroomLightsAreOn) {
+  const music = document.getElementById("ballroomMusic");
+  if (music) {
+    music.volume = 0.65;
+    music.currentTime = 0;
+    music.play().catch(() => {
+      console.log("Music playback needs another tap.");
+    });
+  }
+}
+  
   if (ballroomLightsAreOn) {
 
     room.classList.add("celebration-visible");
@@ -11235,7 +11249,12 @@ setTimeout(() => {
     switchState.textContent = "ON";
     switchButton.setAttribute("aria-label", "Turn off ballroom lights");
 
-  } else { document.getElementById("royalCakeStage")
+  } else { const music = document.getElementById("ballroomMusic");
+if (music) {
+  music.pause();
+  music.currentTime = 0;
+}
+    document.getElementById("royalCakeStage")
   .classList.remove("cake-revealed");
     document.getElementById("birthdayWireArea")
   .classList.remove("birthday-letters-ready");
