@@ -1,1 +1,1140 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Game Arcade 🎮</title>
+
+<style>
+:root{
+  --pink:#f7d9e7;
+  --deep:#71334f;
+  --rose:#a64e70;
+  --gold:#d8b66f;
+  --cream:#fff9f3;
+  --lav:#e9ddf7;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Georgia,serif;
+  color:var(--deep);
+  background:
+    radial-gradient(circle at 10% 10%,#fff7fc,transparent 35%),
+    radial-gradient(circle at 90% 85%,#f2d5e7,transparent 40%),
+    linear-gradient(145deg,#f9e7f0,#f8e5e9,#fff4e9);
+}
+
+button{font-family:Georgia,serif;cursor:pointer}
+
+#arcade{
+  max-width:720px;
+  margin:auto;
+  padding:18px 14px 45px;
+  min-height:100vh;
+}
+
+header{
+  text-align:center;
+  padding:28px 10px 20px;
+}
+
+.crown{
+  font-size:46px;
+  animation:float 3s ease-in-out infinite;
+}
+
+.eyebrow{
+  font-size:10px;
+  letter-spacing:4px;
+  color:#a17b4d;
+  margin:12px 0;
+}
+
+h1{
+  font-size:clamp(34px,9vw,54px);
+  line-height:1.08;
+  margin:8px 0;
+  color:#793852;
+  text-shadow:0 4px 18px #e8b9cc;
+}
+
+.subtitle{
+  color:#986b80;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.gold-line{
+  width:75%;
+  height:1px;
+  margin:22px auto;
+  background:linear-gradient(90deg,transparent,#c9a45e,transparent);
+}
+
+.panel{
+  background:linear-gradient(145deg,#fffdf9ed,#fff0f6ed);
+  border:1px solid #dfc38e;
+  border-radius:25px;
+  padding:22px 16px;
+  margin:17px 0;
+  box-shadow:0 12px 35px #82425c20,inset 0 0 18px #fff;
+}
+
+.screen{display:none}
+.screen.active{
+  display:block;
+  animation:appear .45s ease both;
+}
+
+.heading{
+  text-align:center;
+  font-size:25px;
+  margin:5px 0 10px;
+}
+
+.description{
+  text-align:center;
+  color:#956c7e;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.game-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:15px;
+  margin-top:22px;
+}
+
+.game-card{
+  text-align:center;
+  padding:23px 16px;
+  border-radius:21px;
+  border:1px solid #dfc38e;
+  background:linear-gradient(140deg,#fff,#fff0f6);
+  box-shadow:0 7px 20px #8d45621c;
+  transition:transform .2s;
+}
+
+.game-card:active{transform:scale(.97)}
+
+.game-icon{
+  display:block;
+  font-size:48px;
+  margin-bottom:8px;
+}
+
+.game-card h3{
+  font-size:21px;
+  margin:7px 0;
+}
+
+.game-card p{
+  color:#986d80;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.btn{
+  border:1px solid #c9a466;
+  border-radius:30px;
+  padding:13px 22px;
+  color:#fffaf4;
+  background:linear-gradient(135deg,#ae5878,#71334f);
+  font-size:12px;
+  letter-spacing:1px;
+  box-shadow:0 5px 14px #71334f30;
+  margin-top:10px;
+}
+
+.btn.secondary{
+  background:linear-gradient(135deg,#fff,#f7e4ed);
+  color:#77334f;
+}
+
+.btn:active{transform:scale(.96)}
+
+.back{
+  display:block;
+  margin:20px auto 0;
+}
+
+.status{
+  text-align:center;
+  font-size:12px;
+  color:#a07b4d;
+  margin:15px 0 5px;
+}
+
+.stats{
+  display:flex;
+  gap:8px;
+  margin:18px 0;
+}
+
+.stat{
+  flex:1;
+  padding:12px 5px;
+  text-align:center;
+  border:1px solid #ead6b8;
+  background:#fff;
+  border-radius:14px;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.stat strong{
+  display:block;
+  font-size:23px;
+  margin-top:5px;
+  color:#984a68;
+}
+
+.arena{
+  position:relative;
+  height:350px;
+  overflow:hidden;
+  border-radius:20px;
+  border:1px solid #e4c8a2;
+  background:
+    radial-gradient(circle at 50% 5%,#fff,transparent 40%),
+    linear-gradient(#f8e5f1,#fff1e9);
+}
+
+.arena-hint{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:20px;
+  color:#956c7e;
+  font-size:14px;
+  pointer-events:none;
+}
+
+.balloon{
+  position:absolute;
+  bottom:-65px;
+  padding:0;
+  border:0;
+  background:none;
+  font-size:39px;
+  animation:rise var(--rise,4s) linear forwards;
+  filter:drop-shadow(0 5px 5px #75455a22);
+}
+
+.balloon:active{transform:scale(1.25)}
+
+.game-message{
+  min-height:43px;
+  text-align:center;
+  color:#945b75;
+  font-size:13px;
+  line-height:1.7;
+  margin:14px 0;
+}
+
+.cake-preview{
+  min-height:255px;
+  padding:20px 10px;
+  margin:20px 0;
+  border:1px solid #e5cba7;
+  border-radius:20px;
+  background:linear-gradient(#fff8fc,#f8e4ed);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.candle{font-size:37px;margin-bottom:-3px}
+.cake-tier{
+  width:70%;
+  min-height:55px;
+  display:grid;
+  place-items:center;
+  border:2px solid #ffffffbd;
+  border-radius:13px 13px 7px 7px;
+  color:#793852;
+  font-size:12px;
+  box-shadow:0 5px 10px #703b5222;
+  transition:background .4s;
+}
+.cake-tier.bottom{width:90%;min-height:68px}
+.cake-decor{font-size:28px;margin-top:10px}
+.cake-options{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:9px;
+  margin:16px 0;
+}
+.choice{
+  padding:11px 14px;
+  border:1px solid #d8b779;
+  border-radius:25px;
+  background:#fff;
+  color:#71334e;
+  font-size:12px;
+}
+.choice.selected{
+  background:#853e5b;
+  color:#fff;
+  border-color:#853e5b;
+}
+
+.memory-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:20px 0;
+}
+.memory-card{
+  aspect-ratio:1;
+  border:1px solid #d6b77b;
+  border-radius:13px;
+  background:linear-gradient(145deg,#a54e70,#71324f);
+  color:white;
+  font-size:26px;
+  box-shadow:0 4px 8px #71324f25;
+}
+.memory-card.open,
+.memory-card.matched{
+  background:#fff9f5;
+  color:#75334f;
+}
+.memory-card.matched{
+  border-color:#d7ad63;
+  opacity:.72;
+}
+
+.progress-track{
+  height:8px;
+  background:#f0dce5;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+.progress-fill{
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,#c77b9b,#d7b66f);
+  transition:width .4s;
+}
+
+.finale{text-align:center;padding:25px 10px}
+.finale-crown{font-size:72px;animation:float 2s infinite}
+.finale-title{
+  font-size:clamp(31px,8vw,45px);
+  color:#813d5b;
+  line-height:1.2;
+}
+.finale-message{
+  font-size:15px;
+  line-height:1.9;
+  color:#916078;
+}
+
+#popup{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:#381b2c99;
+  backdrop-filter:blur(7px);
+}
+#popup.show{display:flex}
+.popup-card{
+  width:min(100%,390px);
+  text-align:center;
+  padding:30px 20px;
+  border:1px solid #e4c58d;
+  border-radius:25px;
+  background:linear-gradient(145deg,#fffdf8,#ffeaf2);
+  box-shadow:0 15px 60px #35162955;
+  animation:appear .4s ease;
+}
+.popup-icon{font-size:55px}
+.popup-title{
+  font-size:29px;
+  color:#813d5b;
+  margin:12px 0;
+}
+.popup-text{
+  color:#95677d;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.confetti{
+  position:fixed;
+  top:-20px;
+  z-index:100;
+  pointer-events:none;
+  animation:confettiFall var(--duration) linear forwards;
+}
+
+.sparkle{
+  position:fixed;
+  z-index:90;
+  pointer-events:none;
+  animation:sparkle .9s ease-out forwards;
+}
+
+footer{
+  text-align:center;
+  color:#a17b8c;
+  font-size:11px;
+  margin:25px 0 5px;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(13px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes rise{
+  from{transform:translateY(0) rotate(-8deg)}
+  to{transform:translateY(-450px) rotate(12deg)}
+}
+@keyframes confettiFall{
+  to{transform:translateY(110vh) rotate(700deg);opacity:0}
+}
+@keyframes sparkle{
+  to{transform:translateY(-35px) scale(1.8);opacity:0}
+}
+
+@media(min-width:520px){
+  .game-grid{grid-template-columns:1fr 1fr}
+  .game-card:first-child{grid-column:1/-1}
+}
+</style>
+</head>
+
+<body>
+<div id="arcade">
+
+<header>
+  <div class="crown">👑</div>
+  <div class="eyebrow">A PRIVATE ROYAL EXPERIENCE</div>
+  <h1>KHUSHI'S<br>GAME PALACE</h1>
+  <p class="subtitle">
+    Three magical adventures.<br>
+    One very special birthday princess. 🎀
+  </p>
+  <div class="gold-line"></div>
+</header>
+
+<!-- LOBBY -->
+<section class="screen active" id="lobby">
+  <div class="panel">
+    <h2 class="heading">Welcome, Princess ✨</h2>
+    <p class="description">
+      Your royal adventure begins here.
+      Complete all three challenges to unlock
+      the secret celebration!
+    </p>
+
+    <div class="game-grid">
+      <div class="game-card">
+        <span class="game-icon">🎈</span>
+        <h3>Balloon Blitz</h3>
+        <p>Catch the floating balloons, build combos
+        and collect golden stars!</p>
+        <button class="btn" onclick="openGame('balloonScreen')">PLAY NOW</button>
+        <div class="status" id="balloonStatus">Not completed yet</div>
+      </div>
+
+      <div class="game-card">
+        <span class="game-icon">🎂</span>
+        <h3>Royal Cake Atelier</h3>
+        <p>Design a beautiful birthday cake
+        worthy of a princess.</p>
+        <button class="btn" onclick="openCake()">DESIGN CAKE</button>
+        <div class="status" id="cakeStatus">Not completed yet</div>
+      </div>
+
+      <div class="game-card">
+        <span class="game-icon">💎</span>
+        <h3>Secret Memory Room</h3>
+        <p>Discover eight matching pairs
+        hidden inside the royal cards.</p>
+        <button class="btn" onclick="openMemory()">ENTER ROOM</button>
+        <div class="status" id="memoryStatus">Not completed yet</div>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="overallProgress"></div>
+    </div>
+    <p class="description" id="overallText">0 of 3 royal challenges completed</p>
+
+    <button class="btn" id="finaleButton" style="display:none;width:100%"
+      onclick="openFinale()">UNLOCK THE GRAND FINALE ✨</button>
+  </div>
+</section>
+
+<!-- BALLOON BLITZ -->
+<section class="screen" id="balloonScreen">
+  <div class="panel">
+    <h2 class="heading">🎈 Balloon Blitz</h2>
+    <p class="description">Catch as many balloons as you can in 20 seconds!</p>
+
+    <div class="stats">
+      <div class="stat">TIME<strong id="time">20</strong></div>
+      <div class="stat">SCORE<strong id="score">0</strong></div>
+      <div class="stat">COMBO<strong id="combo">0</strong></div>
+    </div>
+
+    <div class="arena" id="arena">
+      <div class="arena-hint" id="arenaHint">
+        Your birthday balloon adventure awaits! 🎀
+      </div>
+    </div>
+
+    <p class="game-message" id="balloonMessage">
+      🎈 Regular balloons = 10 points. Golden stars = 50 points!
+    </p>
+
+    <button class="btn" id="startBalloon" onclick="startBalloon()">START CHALLENGE</button>
+    <button class="btn secondary back" onclick="goLobby()">BACK TO PALACE</button>
+  </div>
+</section>
+
+<!-- CAKE ATELIER -->
+<section class="screen" id="cakeScreen">
+  <div class="panel">
+    <h2 class="heading">🎂 Royal Cake Atelier</h2>
+    <p class="description">
+      Every princess deserves a cake made with a little magic.
+    </p>
+
+    <div class="cake-preview">
+      <div class="candle" id="cakeCandle">🕯️</div>
+      <div class="cake-tier" id="cakeTop">✨ KHUSHI ✨</div>
+      <div class="cake-tier bottom" id="cakeBottom">HAPPY BIRTHDAY</div>
+      <div class="cake-decor" id="cakeDecor">🌹 💎 🌹</div>
+    </div>
+
+    <h3 class="heading" id="cakeQuestion">Step 1 — Choose the cake colour</h3>
+    <div class="cake-options" id="cakeOptions"></div>
+    <p class="game-message" id="cakeMessage">Your masterpiece is waiting!</p>
+
+    <button class="btn" id="cakeNext" onclick="nextCake()">NEXT STEP</button>
+    <button class="btn secondary back" onclick="goLobby()">BACK TO PALACE</button>
+  </div>
+</section>
+
+<!-- MEMORY ROOM -->
+<section class="screen" id="memoryScreen">
+  <div class="panel">
+    <h2 class="heading">💎 Secret Memory Room</h2>
+    <p class="description">
+      Find all eight matching pairs. Every match brings you closer to the celebration!
+    </p>
+
+    <div class="stats">
+      <div class="stat">MOVES<strong id="moves">0</strong></div>
+      <div class="stat">MATCHED<strong id="matches">0/8</strong></div>
+    </div>
+
+    <div class="memory-grid" id="memoryGrid"></div>
+    <p class="game-message" id="memoryMessage">Turn over your first two cards!</p>
+
+    <button class="btn" onclick="startMemory()">SHUFFLE AGAIN</button>
+    <button class="btn secondary back" onclick="goLobby()">BACK TO PALACE</button>
+  </div>
+</section>
+
+<!-- GRAND FINALE -->
+<section class="screen" id="finaleScreen">
+  <div class="panel finale">
+    <div class="finale-crown">👑</div>
+    <div class="eyebrow">THE ROYAL CELEBRATION</div>
+    <h2 class="finale-title">YOU DID IT,<br>PRINCESS!</h2>
+    <p class="finale-message">
+      Three adventures completed.<br>
+      Three royal victories earned.<br><br>
+      Today, this entire kingdom celebrates
+      one very special person — YOU! 💗
+    </p>
+    <div style="font-size:42px;margin:22px 0">🎀 🎂 💎 🌹 ✨</div>
+    <h2 style="color:#9a4867">HAPPIEST BIRTHDAY, KHUSHI!</h2>
+    <p class="description">
+      May your days be filled with laughter,
+      beautiful surprises and endless magic.
+    </p>
+    <button class="btn" onclick="resetArcade()">PLAY ALL GAMES AGAIN</button>
+    <a class="btn secondary" href="princess.html"
+       style="display:inline-block;text-decoration:none;margin-top:16px">
+       RETURN TO ROYAL MAP
+    </a>
+  </div>
+</section>
+
+<footer>Made with birthday magic, just for Khushi. 🎀</footer>
+</div>
+
+<!-- CELEBRATION POPUP -->
+<div id="popup">
+  <div class="popup-card">
+    <div class="popup-icon" id="popupIcon">🎉</div>
+    <h2 class="popup-title" id="popupTitle">Wonderful!</h2>
+    <p class="popup-text" id="popupText"></p>
+    <button class="btn" id="popupButton" onclick="closePopup()">CONTINUE</button>
+  </div>
+</div>
+
+<script>
+/* ROYAL ARCADE ENGINE */
+
+const $=id=>document.getElementById(id);
+
+let completed={balloon:false,cake:false,memory:false};
+let audioCtx=null;
+let balloonTimer=null;
+let spawnTimer=null;
+let balloonRunning=false;
+let seconds=20;
+let score=0;
+let combo=0;
+let cakeStage=0;
+let cakeSelections=[];
+let memoryCards=[];
+let firstCard=null;
+let secondCard=null;
+let memoryLocked=false;
+let moves=0;
+let matched=0;
+let popupAction=null;
+
+function sound(freq=600,duration=.12){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!audioCtx)audioCtx=new AC();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    const now=audioCtx.currentTime;
+
+    osc.type="sine";
+    osc.frequency.setValueAtTime(freq,now);
+    gain.gain.setValueAtTime(.10,now);
+    gain.gain.exponentialRampToValueAtTime(.001,now+duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now+duration);
+  }catch(e){}
+}
+
+function celebration(){
+  const symbols=["✨","🎀","💗","⭐","🌸","👑","💎"];
+  for(let i=0;i<38;i++){
+    const el=document.createElement("div");
+    el.className="confetti";
+    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(15+Math.random()*19)+"px";
+    el.style.setProperty("--duration",(2.5+Math.random()*2)+"s");
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),5000);
+  }
+}
+
+function sparkleAt(x,y){
+  const el=document.createElement("div");
+  el.className="sparkle";
+  el.textContent="✨";
+  el.style.left=x+"px";
+  el.style.top=y+"px";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1000);
+}
+
+function popup(icon,title,message,button,action){
+  $("popupIcon").textContent=icon;
+  $("popupTitle").textContent=title;
+  $("popupText").textContent=message;
+  $("popupButton").textContent=button||"CONTINUE";
+  popupAction=action||null;
+  $("popup").classList.add("show");
+  celebration();
+  sound(850,.25);
+}
+
+function closePopup(){
+  $("popup").classList.remove("show");
+  const action=popupAction;
+  popupAction=null;
+  if(action)action();
+}
+
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openGame(id){
+  showScreen(id);
+  sound();
+}
+
+function goLobby(){
+  stopBalloon();
+  showScreen("lobby");
+  updateProgress();
+}
+
+function markComplete(game){
+  completed[game]=true;
+  updateProgress();
+}
+
+function updateProgress(){
+  const count=Object.values(completed).filter(Boolean).length;
+  $("overallProgress").style.width=(count/3*100)+"%";
+  $("overallText").textContent=count+" of 3 royal challenges completed";
+
+  $("balloonStatus").textContent=completed.balloon?"👑 Victory achieved!":"Not completed yet";
+  $("cakeStatus").textContent=completed.cake?"👑 Masterpiece completed!":"Not completed yet";
+  $("memoryStatus").textContent=completed.memory?"👑 All pairs discovered!":"Not completed yet";
+
+  $("finaleButton").style.display=count===3?"block":"none";
+}
+
+function openFinale(){
+  if(!Object.values(completed).every(Boolean))return;
+  showScreen("finaleScreen");
+  celebration();
+  sound(900,.3);
+}
+
+function resetArcade(){
+  completed={balloon:false,cake:false,memory:false};
+  updateProgress();
+  resetBalloon();
+  cakeStage=0;
+  cakeSelections=[];
+  renderCake();
+  startMemory();
+  showScreen("lobby");
+}
+
+/* BALLOON BLITZ */
+
+function stopBalloon(){
+  balloonRunning=false;
+  clearInterval(balloonTimer);
+  clearInterval(spawnTimer);
+  balloonTimer=null;
+  spawnTimer=null;
+}
+
+function resetBalloon(){
+  stopBalloon();
+  seconds=20;
+  score=0;
+  combo=0;
+  $("time").textContent="20";
+  $("score").textContent="0";
+  $("combo").textContent="0";
+  $("arenaHint").textContent="Your birthday balloon adventure awaits! 🎀";
+  $("balloonMessage").textContent="Catch regular balloons and golden stars!";
+  $("arena").querySelectorAll(".balloon").forEach(b=>b.remove());
+  $("startBalloon").textContent="START CHALLENGE";
+}
+
+function spawnBalloon(){
+  if(!balloonRunning)return;
+
+  const arena=$("arena");
+  const b=document.createElement("button");
+  const bonus=Math.random()<.15;
+  const normal=["🎈","💗","💜","🩷","🎈","🎈"];
+
+  b.className="balloon";
+  b.textContent=bonus?"⭐":normal[Math.floor(Math.random()*normal.length)];
+  b.style.left=(4+Math.random()*83)+"%";
+  b.style.setProperty("--rise",(3.5+Math.random()*2)+"s");
+  b.setAttribute("aria-label",bonus?"Golden star":"Balloon");
+
+  b.onclick=()=>{
+    if(!balloonRunning)return;
+    score+=bonus?50:10;
+    combo++;
+    $("score").textContent=score;
+    $("combo").textContent=combo;
+    $("balloonMessage").textContent=bonus?
+      "GOLDEN STAR BONUS! +50 ⭐":
+      combo>=5?"INCREDIBLE COMBO, PRINCESS! ✨":"Beautiful catch! +10 points!";
+    sound(bonus?1050:650,.1);
+    sparkleAt(b.getBoundingClientRect().left,b.getBoundingClientRect().top);
+    b.remove();
+  };
+
+  b.addEventListener("animationend",()=>{
+    if(b.isConnected)b.remove();
+    if(balloonRunning){
+      combo=0;
+      $("combo").textContent="0";
+    }
+  });
+
+  arena.appendChild(b);
+}
+
+function startBalloon(){
+  stopBalloon();
+  completed.balloon=false;
+  updateProgress();
+
+  seconds=20;
+  score=0;
+  combo=0;
+  balloonRunning=true;
+
+  $("time").textContent="20";
+  $("score").textContent="0";
+  $("combo").textContent="0";
+  $("arenaHint").textContent="";
+  $("balloonMessage").textContent="GO, PRINCESS! Catch those balloons!";
+  $("arena").querySelectorAll(".balloon").forEach(b=>b.remove());
+  $("startBalloon").textContent="CHALLENGE IN PROGRESS";
+
+  spawnBalloon();
+  spawnTimer=setInterval(spawnBalloon,520);
+
+  balloonTimer=setInterval(()=>{
+    seconds--;
+    $("time").textContent=seconds;
+    if(seconds<=0)endBalloon();
+  },1000);
+}
+
+function endBalloon(){
+  stopBalloon();
+  $("time").textContent="0";
+  $("arena").querySelectorAll(".balloon").forEach(b=>b.remove());
+  $("arenaHint").textContent="🎀 CHALLENGE COMPLETE 🎀";
+  $("startBalloon").textContent="PLAY AGAIN";
+
+  markComplete("balloon");
+
+  $("balloonMessage").textContent="Your final score: "+score+" points!";
+
+  popup(
+    "🎈",
+    "HAPPY BIRTHDAY, PRINCESS!",
+    "You collected "+score+" points! The royal kingdom is cheering for you. Your Balloon Blitz victory is complete!",
+    "CELEBRATE!",
+    ()=>{
+      $("balloonMessage").textContent="Victory achieved! You can replay or return to the palace.";
+    }
+  );
+}
+
+
+/* ROYAL CAKE ATELIER */
+
+const cakeSteps=[
+  {
+    question:"Step 1 — Choose your royal cake colour",
+    options:[
+      ["Rose Pink","linear-gradient(135deg,#f7b6ce,#e986aa)"],
+      ["Lavender","linear-gradient(135deg,#d8c5f3,#a78bda)"],
+      ["Champagne","linear-gradient(135deg,#f6dfad,#d9b66f)"],
+      ["Pearl White","linear-gradient(135deg,#fff,#e9dce9)"]
+    ]
+  },
+  {
+    question:"Step 2 — Choose the decoration",
+    options:[
+      ["🌹 Rose Garden","🌹 🌹 🌹"],
+      ["💎 Crystal Magic","💎 ✨ 💎"],
+      ["🦋 Butterfly Dream","🦋 🦋 🦋"],
+      ["🌸 Blossom","🌸 🌸 🌸"]
+    ]
+  },
+  {
+    question:"Step 3 — Choose the royal topper",
+    options:[
+      ["👑 Crown","👑"],
+      ["🎀 Ribbon","🎀"],
+      ["✨ Starlight","✨"],
+      ["🦢 Swan","🦢"]
+    ]
+  }
+];
+
+function openCake(){
+  cakeStage=0;
+  cakeSelections=[];
+  completed.cake=false;
+  renderCake();
+  showScreen("cakeScreen");
+  updateProgress();
+}
+
+function renderCake(){
+  const step=cakeSteps[cakeStage];
+  $("cakeQuestion").textContent=step.question;
+  $("cakeOptions").innerHTML="";
+
+  step.options.forEach((option,index)=>{
+    const btn=document.createElement("button");
+    btn.className="choice";
+    btn.textContent=option[0];
+
+    if(cakeSelections[cakeStage]===index){
+      btn.classList.add("selected");
+    }
+
+    btn.onclick=()=>{
+      cakeSelections[cakeStage]=index;
+      sound(700,.12);
+      renderCake();
+    };
+
+    $("cakeOptions").appendChild(btn);
+  });
+
+  const colour=cakeSteps[0].options[cakeSelections[0]??0][1];
+  $("cakeTop").style.background=colour;
+  $("cakeBottom").style.background=colour;
+
+  $("cakeDecor").textContent=
+    cakeSteps[1].options[cakeSelections[1]??0][1];
+
+  const topper=cakeSteps[2].options[cakeSelections[2]??0][1];
+  $("cakeCandle").textContent="✨";
+  $("cakeTop").textContent=topper+" KHUSHI "+topper;
+
+  $("cakeMessage").textContent="Design stage "+(cakeStage+1)+" of 3";
+  $("cakeNext").textContent=
+    cakeStage===2?"CREATE MY MASTERPIECE":"NEXT STEP";
+}
+
+function nextCake(){
+  if(cakeSelections[cakeStage]===undefined){
+    $("cakeMessage").textContent=
+      "Choose your favourite design first, princess! 🎀";
+    sound(220,.1);
+    return;
+  }
+
+  if(cakeStage<2){
+    cakeStage++;
+    renderCake();
+    sound(750,.15);
+  }else{
+    finishCake();
+  }
+}
+
+function finishCake(){
+  const topper=cakeSteps[2].options[cakeSelections[2]][1];
+
+  $("cakeTop").textContent=topper+" KHUSHI "+topper;
+  $("cakeCandle").textContent="🎆";
+  $("cakeQuestion").textContent="YOUR ROYAL MASTERPIECE!";
+  $("cakeOptions").innerHTML="";
+  $("cakeMessage").textContent=
+    "A beautiful birthday cake, designed especially for Khushi. 🎂";
+  $("cakeNext").textContent="DESIGN ANOTHER CAKE";
+
+  markComplete("cake");
+
+  $("cakeNext").onclick=()=>{
+    openCake();
+    $("cakeNext").onclick=nextCake;
+  };
+
+  popup(
+    "🎂",
+    "CAKE MASTERPIECE COMPLETE!",
+    "Your royal cake is ready! A one-of-a-kind birthday creation for the princess of this kingdom.",
+    "THAT'S BEAUTIFUL!",
+    ()=>{
+      $("cakeMessage").textContent=
+        "Your royal masterpiece is complete! 🎀";
+    }
+  );
+}
+
+/* SECRET MEMORY ROOM */
+
+const memorySymbols=[
+  "👑","🎀","🌹","💎","🦋","🎂","⭐","🩷"
+];
+
+function shuffle(array){
+  for(let i=array.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [array[i],array[j]]=[array[j],array[i]];
+  }
+  return array;
+}
+
+function openMemory(){
+  startMemory();
+  showScreen("memoryScreen");
+}
+
+function startMemory(){
+  memoryCards=shuffle([...memorySymbols,...memorySymbols]);
+  firstCard=null;
+  secondCard=null;
+  memoryLocked=false;
+  moves=0;
+  matched=0;
+
+  $("moves").textContent="0";
+  $("matches").textContent="0/8";
+  $("memoryMessage").textContent="Find all eight matching pairs!";
+  $("memoryGrid").innerHTML="";
+
+  memoryCards.forEach((symbol,index)=>{
+    const card=document.createElement("button");
+    card.className="memory-card";
+    card.textContent="?";
+    card.dataset.symbol=symbol;
+    card.dataset.index=index;
+    card.setAttribute("aria-label","Hidden memory card");
+
+    card.onclick=()=>flipCard(card);
+    $("memoryGrid").appendChild(card);
+  });
+}
+
+function flipCard(card){
+  if(
+    memoryLocked||
+    card.classList.contains("open")||
+    card.classList.contains("matched")
+  )return;
+
+  card.classList.add("open");
+  card.textContent=card.dataset.symbol;
+  sound(600,.1);
+
+  if(!firstCard){
+    firstCard=card;
+    return;
+  }
+
+  secondCard=card;
+  moves++;
+  $("moves").textContent=moves;
+
+  if(firstCard.dataset.symbol===secondCard.dataset.symbol){
+    firstCard.classList.add("matched");
+    secondCard.classList.add("matched");
+
+    matched++;
+    $("matches").textContent=matched+"/8";
+    $("memoryMessage").textContent=
+      "MATCH FOUND! Beautiful memory, princess! ✨";
+
+    sound(850,.15);
+
+    firstCard=null;
+    secondCard=null;
+
+    if(matched===8){
+      finishMemory();
+    }
+  }else{
+    memoryLocked=true;
+    $("memoryMessage").textContent=
+      "Not a match. Try another pair! 💗";
+
+    sound(230,.15);
+
+    setTimeout(()=>{
+      firstCard.classList.remove("open");
+      secondCard.classList.remove("open");
+
+      firstCard.textContent="?";
+      secondCard.textContent="?";
+
+      firstCard=null;
+      secondCard=null;
+      memoryLocked=false;
+    },850);
+  }
+}
+
+function finishMemory(){
+  markComplete("memory");
+
+  $("memoryMessage").textContent=
+    "ALL EIGHT PAIRS FOUND! YOU DID IT! 👑";
+
+  popup(
+    "💎",
+    "MEMORY MASTER!",
+    "Every hidden pair has been discovered! The Secret Memory Room has been conquered by the princess herself.",
+    "I DID IT!",
+    ()=>{
+      $("memoryMessage").textContent=
+        "Royal victory achieved! You may replay or return to the palace.";
+    }
+  );
+}
+
+/* GRAND ROYAL FINALE */
+
+function openFinale(){
+  if(!Object.values(completed).every(Boolean))return;
+
+  showScreen("finaleScreen");
+  celebration();
+  sound(900,.3);
+}
+
+function resetArcade(){
+  completed={
+    balloon:false,
+    cake:false,
+    memory:false
+  };
+
+  updateProgress();
+  resetBalloon();
+
+  cakeStage=0;
+  cakeSelections=[];
+  renderCake();
+
+  startMemory();
+
+  showScreen("lobby");
+}
+
+/* INITIALISE ARCADE */
+
+updateProgress();
+renderCake();
+startMemory();
+</script>
+</body>
+</html>
+
+
