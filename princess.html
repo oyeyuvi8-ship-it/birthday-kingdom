@@ -6155,9 +6155,9 @@ button{font:inherit;cursor:pointer}
   </button>
 
   <button class="destination" onclick="openDestination(3)">
-    <span class="number">DESTINATION 04</span>
-    <span class="dest-icon">💎</span>
-    <strong>Treasure Vault</strong>
+  <span class="number">DESTINATION 04</span>
+  <span class="dest-icon">🎮</span>
+  <strong>Royal Game Arcade</strong>
   </button>
 
   <button class="destination" onclick="openDestination(4)">
@@ -7953,7 +7953,7 @@ const destinations=[
   "Royal Palace",
   "Memory Garden",
   "Secret Library",
-  "Treasure Vault",
+  "Royal Game Arcade",
   "Wonder Tower",
   "Wishing Garden",
   "Royal Theatre",
@@ -7978,10 +7978,12 @@ function openDestination(index){
     return;
   }
 
+  
   if(index===3){
-    goTo("treasureVaultPage");
-    return;
+  window.location.href="rose.html";
+  return;
   }
+  
 if(index===4){
   goTo("wonderTowerPage");
   return;
