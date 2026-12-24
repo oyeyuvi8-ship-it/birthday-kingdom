@@ -8029,6 +8029,8 @@ function openLetter(){
 
   letterOpened=true;
 
+    playKingdomSound("envelope", 0.22);
+
   const envelope=document.getElementById("envelope");
   const hint=document.getElementById("envelopeHint");
   const continueButton=document.getElementById("continueLetter");
@@ -8048,7 +8050,7 @@ function openLetter(){
 /* ROYAL DECREE AND PROMISE */
 
 function showPopup(type){
-
+  playKingdomSound("sparkle", 0.18);
   const title=document.getElementById("popupTitle");
   const text=document.getElementById("popupText");
 
@@ -8072,6 +8074,7 @@ function showPopup(type){
 }
 
 function hidePopup(){
+  playKingdomSound("click", 0.12);
   document.getElementById("overlay").classList.remove("show");
 }
 
@@ -8095,6 +8098,8 @@ const destinations=[
 
 function openDestination(index){
 
+    playKingdomSound("transition", 0.18);
+  
   if(index===0){
     goTo("palacePage");
     return;
@@ -8163,6 +8168,7 @@ let memoriesReleased = false;
 
 
 function releaseMemories() {
+    playKingdomSound("sparkle", 0.20);
   const stage = document.getElementById("bubbleStage");
 
   stage.classList.add("active");
@@ -8224,6 +8230,7 @@ function revealSoloPhoto() {
 /* ENLARGE ANY MEMORY */
 
 function openPhoto(src) {
+    playKingdomSound("click", 0.15);
   const viewer = document.getElementById("photoLightbox");
   const image = document.getElementById("lightboxImage");
 
@@ -8236,13 +8243,14 @@ function closePhoto(event) {
     event.target.id === "photoLightbox" ||
     event.target.tagName === "BUTTON"
   ) {
+    playKingdomSound("click", 0.10);
+
     document.getElementById("photoLightbox")
       .classList.remove("show");
 
     document.getElementById("lightboxImage").src = "";
   }
 }
-  
 /* ==========================================
    SECRET LIBRARY — BOOK READING EXPERIENCE
    ========================================== */
@@ -8284,6 +8292,8 @@ let currentLibraryPage = 0;
 function openLibraryBook(index) {
   if (!libraryBooks[index]) return;
 
+  playKingdomSound("envelope", 0.16);
+
   currentLibraryBook = index;
   currentLibraryPage = 0;
 
@@ -8321,6 +8331,7 @@ function turnLibraryPage() {
 }
 
 function closeLibraryBook() {
+  playKingdomSound("click", 0.12);
   document.getElementById("libraryModal").classList.remove("show");
   document.body.style.overflow = "";
 }
@@ -8548,7 +8559,12 @@ function showWishScene(sceneId) {
 
   const target = document.getElementById(sceneId);
 
-  if (target) {
+    if (target) {
+
+    if (sceneId === "flowerGardenScene") {
+      playKingdomSound("garden", 0.20);
+    }
+
     target.style.display = "block";
     target.scrollIntoView({
       behavior: "smooth",
@@ -8575,7 +8591,7 @@ function followSecretPath() {
   if (!area || !svg || !path || !dots.length) return;
 
   gardenJourneyRunning = true;
-
+playKingdomSound("sparkle", 0.16);
   const length = path.getTotalLength();
   const duration = 4800;
   const startTime = performance.now();
@@ -8615,73 +8631,86 @@ function followSecretPath() {
 
     svg.appendChild(light);
   }
+/* SMOOTH GARDEN PATH ANIMATION */
 
-  function animateGarden(now) {
-    const progress = Math.min(
-      (now - startTime) / duration,
-      1
-    );
+// Calculate each golden dot's position only once
+const dotDistances = dots.map(dot => {
+  const cx = Number(dot.getAttribute("cx"));
+  const cy = Number(dot.getAttribute("cy"));
 
-    const distance = progress * length;
-    const point = path.getPointAtLength(distance);
+  let nearestGap = Infinity;
+  let dotDistance = 0;
 
-    // Draw the golden trail
-    path.style.strokeDashoffset = length - distance;
+  for (let sample = 0; sample <= length; sample += 2) {
+    const p = path.getPointAtLength(sample);
+    const gap = Math.hypot(p.x - cx, p.y - cy);
 
-    // Move the glowing light along the winding path
-    light.setAttribute("cx", point.x);
-    light.setAttribute("cy", point.y);
-
-    // Illuminate each golden dot as the light reaches it
-    dots.forEach((dot, index) => {
-      const cx = Number(dot.getAttribute("cx"));
-      const cy = Number(dot.getAttribute("cy"));
-
-      let dotDistance = 0;
-      let nearestGap = Infinity;
-
-      for (let sample = 0; sample <= length; sample += 3) {
-        const p = path.getPointAtLength(sample);
-        const gap = Math.hypot(p.x - cx, p.y - cy);
-
-        if (gap < nearestGap) {
-          nearestGap = gap;
-          dotDistance = sample;
-        }
-      }
-
-      if (distance >= dotDistance - 5) {
-        dot.classList.remove("active");
-        dot.classList.add("completed");
-
-        if (dots[index + 1]) {
-          dots[index + 1].classList.add("active");
-        }
-      }
-    });
-
-    if (progress < 1) {
-      requestAnimationFrame(animateGarden);
-    } else {
-      dots.forEach(dot => {
-        dot.classList.remove("active");
-        dot.classList.add("completed");
-      });
-
-      if (message) {
-        message.textContent = "THE WELL IS WAITING FOR YOU ✧";
-      }
-
-      setTimeout(() => {
-        gardenJourneyRunning = false;
-        showWishScene("wellJourneyScene");
-      }, 900);
+    if (gap < nearestGap) {
+      nearestGap = gap;
+      dotDistance = sample;
     }
   }
 
-  requestAnimationFrame(animateGarden);
+  return dotDistance;
+});
+
+function animateGarden(now) {
+
+  const progress = Math.min(
+    (now - startTime) / duration,
+    1
+  );
+
+  // Smooth continuous movement
+  const distance = length * progress;
+  const point = path.getPointAtLength(distance);
+
+  // Draw the golden trail
+  path.style.strokeDashoffset = length - distance;
+
+  // Move the glowing light
+  light.setAttribute("cx", point.x);
+  light.setAttribute("cy", point.y);
+
+  // Illuminate golden dots
+  dots.forEach((dot, index) => {
+
+    if (distance >= dotDistances[index] - 5) {
+      dot.classList.remove("active");
+      dot.classList.add("completed");
+
+      if (dots[index + 1]) {
+        dots[index + 1].classList.add("active");
+      }
+    }
+
+  });
+
+  if (progress < 1) {
+
+    requestAnimationFrame(animateGarden);
+
+  } else {
+
+    dots.forEach(dot => {
+      dot.classList.remove("active");
+      dot.classList.add("completed");
+    });
+
+    if (message) {
+      message.textContent = "THE WELL IS WAITING FOR YOU ✧";
+    }
+
+    setTimeout(() => {
+      gardenJourneyRunning = false;
+      showWishScene("wellJourneyScene");
+    }, 900);
+
+  }
 }
 
+requestAnimationFrame(animateGarden);
+  
 function approachWishingWell() {
   showWishScene("coinDiscoveryScene");
 
@@ -8995,7 +9024,7 @@ const royalTheatreActs = [
 let currentRoyalAct = 0;
 
 function showRoyalTheatreScene(sceneId) {
-
+  playKingdomSound("transition", 0.16);
   const scenes = [
     "theatreEntrance",
     "theatreAuditorium",
@@ -9142,7 +9171,7 @@ function finishRoyalAct() {
 
 /* SKIP PERFORMANCE */
 
-function skipRoyalAct() {
+function skipRoyalAct() {playKingdomSound("click", 0.10);
 
   const video = document.getElementById(
     "royalTheatreVideo"
@@ -9170,6 +9199,7 @@ function toggleBallroomLights() {
   const switchState = document.getElementById("ballroomSwitchState");
 
   ballroomLightsAreOn = !ballroomLightsAreOn;
+  playKingdomSound("sparkle", 0.22);
 if (ballroomLightsAreOn) {
   const music = document.getElementById("ballroomMusic");
   if (music) {
@@ -9411,7 +9441,7 @@ function completeRoyalCakeCut() {
   if (cakeCutCompleted) return;
 
   cakeCutCompleted = true;
-
+playKingdomSound("click", 0.20);
   document.querySelector(".royal-birthday-cake")
     .classList.add("cake-cut");
 
@@ -9429,7 +9459,7 @@ function startRoyalCakeCelebration() {
   const overlay = document.getElementById("cakeCelebrationOverlay");
 
   overlay.classList.add("celebration-show");
-
+playKingdomSound("celebration", 0.30);
   // Create magical falling golden and pink confetti
   const celebrationColors = [
     "#ffe2a2",
@@ -9469,17 +9499,22 @@ function startRoyalCakeCelebration() {
 
 }
   /* OPEN THE FINAL BIRTHDAY LETTER */
-
 function openFinalBirthdayLetter() {
   const letter = document.getElementById("finalBirthdayLetter");
 
   if (letter) {
+    playKingdomSound("envelope", 0.18);
     letter.classList.add("show");
   }
 }
+
   /* THE FINAL GOODBYE — CLOSE THE KINGDOM */
 
 function closeBirthdayKingdom() {
+
+  playKingdomSound("transition", 0.18);
+
+  
   const letter = document.getElementById("finalBirthdayLetter");
   const music = document.getElementById("ballroomMusic");
 
@@ -9525,6 +9560,113 @@ function closeBirthdayKingdom() {
     window.close();
   }, 1800);
 }
+
+/* =====================================
+   ROYAL KINGDOM — MAGICAL SOUND ENGINE
+===================================== */
+
+let kingdomSoundContext = null;
+
+function playKingdomSound(type, volume = 0.20) {
+
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) return;
+
+  if (!kingdomSoundContext) {
+    kingdomSoundContext = new AudioContextClass();
+  }
+
+  const ctx = kingdomSoundContext;
+
+  if (ctx.state === "suspended") {
+    ctx.resume().catch(() => {});
+  }
+
+  const sounds = {
+
+    click: [
+      { f: 620, t: 0, d: 0.07, v: 0.7 }
+    ],
+
+    sparkle: [
+      { f: 880, t: 0, d: 0.18, v: 0.55 },
+      { f: 1174, t: 0.09, d: 0.22, v: 0.45 },
+      { f: 1568, t: 0.17, d: 0.25, v: 0.30 }
+    ],
+
+    envelope: [
+      { f: 523, t: 0, d: 0.32, v: 0.35 },
+      { f: 659, t: 0.12, d: 0.38, v: 0.35 },
+      { f: 784, t: 0.24, d: 0.45, v: 0.30 }
+    ],
+
+    transition: [
+      { f: 587, t: 0, d: 0.20, v: 0.4 },
+      { f: 784, t: 0.13, d: 0.28, v: 0.4 },
+      { f: 988, t: 0.26, d: 0.35, v: 0.35 }
+    ],
+
+    celebration: [
+      { f: 523, t: 0, d: 0.35, v: 0.35 },
+      { f: 659, t: 0.12, d: 0.38, v: 0.35 },
+      { f: 784, t: 0.24, d: 0.42, v: 0.35 },
+      { f: 1046, t: 0.38, d: 0.65, v: 0.40 },
+      { f: 1318, t: 0.52, d: 0.75, v: 0.30 }
+    ],
+
+    garden: [
+      { f: 784, t: 0, d: 0.35, v: 0.35 },
+      { f: 1046, t: 0.20, d: 0.50, v: 0.30 },
+      { f: 1318, t: 0.42, d: 0.60, v: 0.22 }
+    ]
+
+  };
+
+  const pattern = sounds[type];
+
+  if (!pattern) return;
+
+  const safeVolume = Math.max(0, Math.min(volume, 0.5));
+
+  pattern.forEach(note => {
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    const start = ctx.currentTime + note.t;
+    const end = start + note.d;
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(
+      note.f,
+      start
+    );
+
+    gain.gain.setValueAtTime(0.0001, start);
+
+    gain.gain.linearRampToValueAtTime(
+      safeVolume * note.v,
+      start + 0.015
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      end
+    );
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start(start);
+    oscillator.stop(end + 0.03);
+
+  });
+
+}
+  
 </script>
 
 </body>
