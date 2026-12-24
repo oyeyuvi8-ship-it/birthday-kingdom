@@ -7834,6 +7834,7 @@ for(let i=0;i<14;i++){
   ambient.appendChild(h);
 }
 
+
 /* PAGE NAVIGATION */
 
 function goTo(id){
@@ -7841,10 +7842,25 @@ function goTo(id){
     page.classList.remove("active");
   });
 
-  document.getElementById(id).classList.add("active");
+  const target = document.getElementById(id);
+
+  if(target){
+    target.classList.add("active");
+  }
 
   window.scrollTo({top:0,behavior:"smooth"});
 }
+
+/* OPEN KINGDOM MAP DIRECTLY FROM ARCADE */
+
+window.addEventListener("DOMContentLoaded", function(){
+
+  if(window.location.hash === "#mapPage"){
+    goTo("mapPage");
+  }
+
+});
+  
 
 /* ENVELOPE OPENING SEQUENCE */
 
