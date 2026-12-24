@@ -7961,8 +7961,8 @@ button{font:inherit;cursor:pointer}
       <span>sher♡</span>
     </div>
 
-    <button class="final-letter-close" onclick="goTo('mapPage')">
-      RETURN TO OUR LITTLE KINGDOM ✨
+    <button class="final-letter-close" onclick="closeBirthdayKingdom()">
+  CLOSE THE KINGDOM 🎀
     </button>
 
   </div>
@@ -9482,6 +9482,54 @@ function openFinalBirthdayLetter() {
   if (letter) {
     letter.classList.add("show");
   }
+}
+  /* THE FINAL GOODBYE — CLOSE THE KINGDOM */
+
+function closeBirthdayKingdom() {
+  const letter = document.getElementById("finalBirthdayLetter");
+  const music = document.getElementById("ballroomMusic");
+
+  if (music) {
+    music.pause();
+    music.currentTime = 0;
+  }
+
+  letter.innerHTML = `
+    <div class="final-letter-card">
+      <div class="final-letter-sparkle">✧ ♡ ✧</div>
+      <div class="final-letter-envelope">🏰</div>
+
+      <p class="final-letter-kicker">THE END OF OUR LITTLE FAIRYTALE</p>
+
+      <h2>Kingdom Closed ✨</h2>
+
+      <div class="final-letter-divider">───── ♡ ─────</div>
+
+      <p class="final-letter-message">
+        Every door has closed, every surprise has been revealed,
+        and our little kingdom is now resting.
+        <br><br>
+        But the memories will always stay.
+        <br><br>
+        Happiest birthday once again, Madamji. 🎀❤️
+      </p>
+
+      <div class="final-letter-signature">
+        Until our next fairytale...<br>
+        <span>Dudu ♡</span>
+      </div>
+
+      <p class="final-letter-kicker">
+        YOU MAY NOW CLOSE THIS BROWSER TAB.
+      </p>
+    </div>
+  `;
+
+  window.scrollTo(0, 0);
+
+  setTimeout(() => {
+    window.close();
+  }, 1800);
 }
 </script>
 
