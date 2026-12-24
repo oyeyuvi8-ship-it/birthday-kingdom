@@ -4,10 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Madamji's Birthday Kingdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=block" rel="stylesheet">
+  <title>Madamji's Birthday Kingdom</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
 
 :root{
   --pink:#f2d6df;
@@ -250,12 +253,20 @@ button{font:inherit;cursor:pointer}
   line-height:1.12;
   color:#754052;
   text-shadow:0 3px 0 #fff8ef,0 8px 25px #9d607344;
-  animation:titleReveal 1.5s ease both;
+  animation:titleReveal 1.2s ease-out both;
+  letter-spacing:0;
+  will-change:transform,opacity;
 }
 
 @keyframes titleReveal{
-  from{opacity:0;transform:translateY(18px);letter-spacing:5px}
-  to{opacity:1;transform:translateY(0);letter-spacing:0}
+  from{
+    opacity:0;
+    transform:translateY(12px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 .welcome-sub{
