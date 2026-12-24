@@ -6115,10 +6115,9 @@ button{font:inherit;cursor:pointer}
         Some deserve an entire kingdom.
       </p>
 
-      <button class="royal-btn" onclick="goTo('letterPage')">
+    <button class="royal-btn" onclick="document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('letterPage').classList.add('active')">
   ENTER THE CELEBRATION ♛
-      </button>
-        
+    </button>
 
       <div class="small-note">
         Your special little world awaits...
