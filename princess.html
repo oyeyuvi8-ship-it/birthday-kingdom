@@ -8040,33 +8040,10 @@ window.addEventListener("DOMContentLoaded", function(){
   
 
 /* ENVELOPE OPENING SEQUENCE */
-
-let letterOpened=false;
-
 function openLetter(){
-alert("OPEN LETTER FUNCTION CALLED");
-  const envelope = document.getElementById("envelope");
-  const hint = document.getElementById("envelopeHint");
-  const continueButton = document.getElementById("continueLetter");
-
-  if (!envelope || !hint || !continueButton) {
-    alert("A letter element is missing!");
-    return;
-  }
-
-  if (letterOpened) return;
-
-  letterOpened = true;
-
-  envelope.classList.add("open");
-
-  hint.textContent = "Your letter is being revealed...";
-
-  setTimeout(() => {
-    hint.textContent = "A little message, written especially for you.";
-    continueButton.style.display = "inline-block";
-  }, 2900);
+  alert("NEW FUNCTION WORKS");
 }
+
 
 /* ROYAL DECREE AND PROMISE */
 
