@@ -7987,8 +7987,7 @@ button{font:inherit;cursor:pointer}
 
 /* AMBIENT DECORATIONS */
 
-const ambient=document.getElementById("ambient");
-
+const ambient = document.getElementById("ambient") || document.createElement("div");
 for(let i=0;i<35;i++){
   const s=document.createElement("span");
   s.className="sparkle";
