@@ -8039,10 +8039,32 @@ window.addEventListener("DOMContentLoaded", function(){
 
 /* ENVELOPE OPENING SEQUENCE */
 function openLetter(){
-  alert("NEW FUNCTION WORKS");
+  const envelope = document.getElementById("envelope");
+  const hint = document.getElementById("envelopeHint");
+  const continueButton = document.getElementById("continueLetter");
+
+  if (!envelope || !hint || !continueButton) return;
+
+  if (envelope.classList.contains("open")) return;
+
+  envelope.classList.add("open");
+  hint.textContent = "Your letter is being revealed...";
+
+  playKingdomSound("envelope", 0.18);
+
+  setTimeout(() => {
+    hint.textContent = "A little message, written especially for you.";
+    continueButton.style.display = "inline-block";
+  }, 2900);
 }
 
+document.addEventListener("DOMContentLoaded", () => {
+  const envelope = document.getElementById("envelope");
 
+  if (envelope) {
+    envelope.addEventListener("click", openLetter);
+  }
+});
 /* ROYAL DECREE AND PROMISE */
 
 function showPopup(type){
