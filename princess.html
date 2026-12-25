@@ -9211,8 +9211,8 @@ function skipRoyalAct() {playKingdomSound("click", 0.10);
    CRYSTAL BALLROOM — LIGHT CONTROL
 ===================================== */
 
-let ballroomLightsAreOn = false;
 
+let ballroomLightsAreOn = false;
 
 function toggleBallroomLights() {
 
@@ -9220,68 +9220,74 @@ function toggleBallroomLights() {
   const room = document.getElementById("ballroomCelebration");
   const switchButton = document.getElementById("ballroomLightSwitch");
   const switchState = document.getElementById("ballroomSwitchState");
+  const music = document.getElementById("ballroomMusic");
 
   ballroomLightsAreOn = !ballroomLightsAreOn;
+
   playKingdomSound("sparkle", 0.22);
-if (ballroomLightsAreOn) {
-  const music = document.getElementById("ballroomMusic");
-  if (music) {
-    music.volume = 0.65;
-    music.currentTime = 0;
-    music.play().catch(() => {
-      console.log("Music playback needs another tap.");
-    });
-  }
-}
-  
+
   if (ballroomLightsAreOn) {
 
+    // LIGHTS ON + MUSIC START TOGETHER
+    darkness.classList.add("lights-on");
     room.classList.add("celebration-visible");
     room.classList.add("ballroom-fully-lit");
-    document.getElementById("birthdayWireArea")
-  .classList.remove("birthday-letters-ready");
 
-setTimeout(() => {
-  if (ballroomLightsAreOn) {
-    document.getElementById("birthdayWireArea")
-      .classList.add("birthday-letters-ready");
-  }
-}, 6500);
-    setTimeout(() => {
-  if (ballroomLightsAreOn) {
-    document.getElementById("royalCakeStage")
-      .classList.add("cake-revealed");
-  }
-}, 9000);
-
-    darkness.classList.add("lights-on");
     switchButton.classList.add("is-on");
-
     switchState.textContent = "ON";
     switchButton.setAttribute("aria-label", "Turn off ballroom lights");
 
-  } else { const music = document.getElementById("ballroomMusic");
-if (music) {
-  music.pause();
-  music.currentTime = 0;
-}
-    document.getElementById("royalCakeStage")
-  .classList.remove("cake-revealed");
+    if (music) {
+      music.volume = 0.65;
+      music.currentTime = 0;
+      music.play().catch(() => {
+        console.log("Music playback needs another tap.");
+      });
+    }
+
     document.getElementById("birthdayWireArea")
-  .classList.remove("birthday-letters-ready");
+      .classList.remove("birthday-letters-ready");
+
+    setTimeout(() => {
+      if (ballroomLightsAreOn) {
+        document.getElementById("birthdayWireArea")
+          .classList.add("birthday-letters-ready");
+      }
+    }, 6500);
+
+    setTimeout(() => {
+      if (ballroomLightsAreOn) {
+        document.getElementById("royalCakeStage")
+          .classList.add("cake-revealed");
+      }
+    }, 9000);
+
+  } else {
+
+    // LIGHTS OFF + MUSIC STOP
+    if (music) {
+      music.pause();
+      music.currentTime = 0;
+    }
+
+    document.getElementById("royalCakeStage")
+      .classList.remove("cake-revealed");
+
+    document.getElementById("birthdayWireArea")
+      .classList.remove("birthday-letters-ready");
 
     room.classList.remove("celebration-visible");
     room.classList.remove("ballroom-fully-lit");
-
     darkness.classList.remove("lights-on");
-    switchButton.classList.remove("is-on");
 
+    switchButton.classList.remove("is-on");
     switchState.textContent = "OFF";
     switchButton.setAttribute("aria-label", "Turn on ballroom lights");
-
   }
-
 }
+  
+
+
   let candleAudioContext = null;
 let candleMicrophoneStream = null;
 let candleListening = false;
