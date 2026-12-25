@@ -469,8 +469,12 @@ button{font:inherit;cursor:pointer}
   50%{opacity:.5}
 }
 
-.continue-letter{display:none;margin-top:18px}
-
+.continue-letter{
+  display:none;
+  margin-top:18px;
+  position:relative;
+  z-index:20;
+}
 /* PALACE PAGE */
 
 #palacePage{justify-content:center}
@@ -6080,6 +6084,9 @@ button{font:inherit;cursor:pointer}
   .final-letter-message {
     font-size: 14px;
   }
+  }
+  .envelope {
+  isolation: isolate;
   }
 </style>
 
