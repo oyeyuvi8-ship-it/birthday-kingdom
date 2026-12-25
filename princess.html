@@ -468,12 +468,11 @@ button{font:inherit;cursor:pointer}
 @keyframes hintPulse{
   50%{opacity:.5}
 }
-
 .continue-letter{
   display:none;
-  margin-top:18px;
   position:relative;
-  z-index:20;
+  margin:25px auto 0;
+  z-index:30;
 }
 /* PALACE PAGE */
 
@@ -6203,11 +6202,10 @@ onclick="this.classList.add('open'); document.getElementById('envelopeHint').tex
     <div class="envelope-hint" id="envelopeHint">
       ✧ TAP THE ENVELOPE TO OPEN ✧
     </div>
-
-    <button class="royal-btn continue-letter" id="continueLetter"
-      onclick="goTo('palacePage')">
-      CONTINUE TO YOUR KINGDOM ♛
-    </button>
+<button class="royal-btn continue-letter" id="continueLetter"
+  onclick="document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('palacePage').classList.add('active'); window.scrollTo(0,0);">
+  CONTINUE TO YOUR KINGDOM ♛
+</button>
 
   </div>
 </section>
