@@ -6138,7 +6138,7 @@ button{font:inherit;cursor:pointer}
       <div class="envelope" id="envelope"
            role="button" tabindex="0"
            aria-label="Open your birthday letter"
-           onclick="alert('Envelope tapped')"
+           onclick="openLetter()"
            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
 
         <div class="envelope-back"></div>
@@ -8025,26 +8025,27 @@ let letterOpened=false;
 
 function openLetter(){
 
-  if(letterOpened) return;
-alert("Envelope function is working");
-  letterOpened=true;
+  const envelope = document.getElementById("envelope");
+  const hint = document.getElementById("envelopeHint");
+  const continueButton = document.getElementById("continueLetter");
 
-    
+  if (!envelope || !hint || !continueButton) {
+    alert("A letter element is missing!");
+    return;
+  }
 
-  const envelope=document.getElementById("envelope");
-  const hint=document.getElementById("envelopeHint");
-  const continueButton=document.getElementById("continueLetter");
+  if (letterOpened) return;
 
-  hint.textContent="Your letter is being revealed...";
+  letterOpened = true;
 
-  // Seal fades, then flap opens and the letter rises.
   envelope.classList.add("open");
 
-  // Show the next button after the letter has emerged.
-  setTimeout(()=>{
-    hint.textContent="A little message, written especially for you.";
-    continueButton.style.display="inline-block";
-  },2900);
+  hint.textContent = "Your letter is being revealed...";
+
+  setTimeout(() => {
+    hint.textContent = "A little message, written especially for you.";
+    continueButton.style.display = "inline-block";
+  }, 2900);
 }
 
 /* ROYAL DECREE AND PROMISE */
