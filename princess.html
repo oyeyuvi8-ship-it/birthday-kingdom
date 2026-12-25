@@ -8058,8 +8058,18 @@ function openLetter(){
   }, 2900);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+window.addEventListener("load", function () {
   const envelope = document.getElementById("envelope");
+
+  alert("PAGE LOADED: " + !!envelope);
+
+  if (envelope) {
+    envelope.onclick = function () {
+      alert("ENVELOPE EVENT RECEIVED");
+      openLetter();
+    };
+  }
+});
 
   if (envelope) {
     envelope.addEventListener("click", openLetter);
