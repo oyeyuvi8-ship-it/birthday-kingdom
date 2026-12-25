@@ -8058,23 +8058,9 @@ function openLetter(){
   }, 2900);
 }
 
-window.addEventListener("load", function () {
-  const envelope = document.getElementById("envelope");
 
-  alert("PAGE LOADED: " + !!envelope);
 
-  if (envelope) {
-    envelope.onclick = function () {
-      alert("ENVELOPE EVENT RECEIVED");
-      openLetter();
-    };
-  }
-});
-
-  if (envelope) {
-    envelope.addEventListener("click", openLetter);
-  }
-});
+  
 /* ROYAL DECREE AND PROMISE */
 
 function showPopup(type){
@@ -9694,9 +9680,7 @@ function playKingdomSound(type, volume = 0.20) {
   });
 
 }
-  <script>
-alert("SEPARATE SCRIPT WORKS");
-</script>
+
 </script>
 
 </body>
