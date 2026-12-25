@@ -6158,7 +6158,7 @@ button{font:inherit;cursor:pointer}
       <div class="envelope" id="envelope"
            role="button" tabindex="0"
            aria-label="Open your birthday letter"
-           onclick="openLetter()"
+           onclick="this.classList.add('open'); document.getElementById('envelopeHint').textContent='Your letter is being revealed...'; setTimeout(function(){document.getElementById('envelopeHint').textContent='A little message, written especially for you.'; document.getElementById('continueLetter').style.display='inline-block';},2900)"
            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
 
         <div class="envelope-back"></div>
